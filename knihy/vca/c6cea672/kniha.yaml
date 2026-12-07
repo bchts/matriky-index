@@ -4,3 +4,18 @@ nazev: "Sbírka matrik Východočeského kraje, sign.: 1298 (poř.č. 6454), 9.1
 obsah: "N (kniha F), Litomyšl a okolí; sloupce Křtil, Den, Dítě, Otec, Matka, Místo, Kmotrové; sn. 10 = pag. 8/9 (X–XI 1717), 13 = 14/15 (XII 1717), 110 = 208/210 (VIII 1722); pag. ≈ 2 × snímek − 12; snímek = pořadí snímku v ARON"
 url: "https://aron.vychodoceskearchivy.cz/apu/c6cea672-c97b-4968-8a1b-9620e3c7e3f7"
 poznamka: "zápisy přečtené při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"
+import:
+  prefix: "n1298"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "60c0cb6f-629b-4f30-9f82-8c503c6f19c4"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-07"
+  export: "vca-litomysl-n-1298-sn14-120.pagexml.zip"
+  snimky: "14–120"
+  stranek: 107
+  radku: 24603
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
