@@ -1,0 +1,25 @@
+archiv: "vca"
+kniha: "7e0b2967"
+nazev: "Sbírka matrik Východočeského kraje, sign.: 1314 (poř.č. 6452), 1625-1691 – Litomyšl ZEMŘELÝCH, ODDANÝCH"
+druh: "matrika"
+farnost: "Litomyšl"
+roky: "1625–1691"
+obsah: "O IX 1625 – VIII 1691 chronologicky, česky (Z 1641–1650, 1653–1654, 1660–1663); O: snímek 120 = pag. 232/233 (1658), 140 = 272/273 (1663–1664), 160 = 312/313 (1672), 180 = 354/355 (1678), 195 = 384/385 (XI 1681 – I 1682), 203 = 400/401 (1683), 207 = 408/409 (1685), 213 = 420/421 (XI 1686 – I 1687), 240 = 474/475 (II 1691); stránka vlevo ≈ 2 × snímek − 6; od snímku ~250 Z; rejstřík O 1625–1691 v sign. 1337 jen pro A–F; snímek = pořadí snímku v ARON"
+url: "https://aron.vychodoceskearchivy.cz/apu/7e0b2967-e0cf-4650-8828-35f1b3492858"
+poznamka: "jen vybrané zápisy; OCR jen snímky 195–243"
+import:
+  prefix: "p1314"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "87da2a83-6887-4e51-af1e-71d5bcd8a4c1"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-07"
+  export: "vca-litomysl-o-1314-sn195-243.pagexml.zip"
+  snimky: "195–243"
+  stranek: 49
+  radku: 6388
+  radku: 6388
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
