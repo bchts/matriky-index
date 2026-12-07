@@ -75,7 +75,8 @@ nikdo další. Stačí pull request s novými řádky v `knihy/<archiv>/<kniha>/
 ```
 knihy/<archiv>/<kniha>/
   kniha.yaml      popis knihy: archiv, název, farnost, roky, obsah (které snímky jsou N/O/Z), odkaz na portál,
-                  volitelně mapa (odkaz na mapu knihy v Mapě matrik, github.com/ondrnovy/mapa-matrik), jak se
+                  volitelně mapa (odkaz na mapu knihy v Mapě matrik, github.com/ondrnovy/mapa-matrik), snimku
+                  (počet snímků knihy na portálu; kontrola podle něj pozná snímek za koncem knihy), jak se
                   z čísla souboru dostat na snímek, a seznam ocr – u každého strojového čtení soubor, nástroj,
                   dokument, model, nastavení (rozbor rozložení, jazykový model, rozlišení), datum, snímky
   ocr-pero.tsv    strojový text z PERO: snímek, soubor, strana (L/R), řádek, obdélník x/y/šířka/výška v pixelech

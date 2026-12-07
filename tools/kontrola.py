@@ -577,13 +577,16 @@ def posouzeni_pr(zaklad, zmeny, pridane, h):
                 meta = (yaml.safe_load(ky.read_text(encoding="utf-8")) or {}) if ky.exists() else {}
             except yaml.YAMLError:
                 meta = {}  # chybu už nahlásila kontrola_knihy
-            snimky = [int(s[0]) for p in d.glob("stranky*.tsv") for s in tsv_radky(p)[1:] if s and s[0].isdigit()]
+            # Konec knihy jen ze známého počtu snímků na portálu (`snimku` v kniha.yaml): strojové čtení často pokrývá
+            # jen část knihy, takže jeho poslední snímek konec knihy neurčuje.
+            snimku = meta.get("snimku") if isinstance(meta, dict) else None
+            posledni_snimek = snimku if isinstance(snimku, int) and snimku > 0 else None
             p = d / "precteno.tsv"
             nove = pridane.get(rel(p), set())
             # Shodné čtení od jiného čtenáře je potvrzení zápisu, ne duplicita (cteni.py).
             stare = {tuple(x.strip() for x in (s[0], s[1], s[2], s[4])) + (kdo_cetl(s[7]) if len(s) >= 8 else "",)
                      for i, s in enumerate(tsv_radky(p)[1:], start=2) if i not in nove and len(s) >= 5}
-            knihy[d] = (roky(meta.get("roky") if isinstance(meta, dict) else None), max(snimky, default=None), stare)
+            knihy[d] = (roky(meta.get("roky") if isinstance(meta, dict) else None), posledni_snimek, stare)
         roky_knihy, posledni, stare = knihy[d]
         for jmeno in lide_v_cetl(cetl):
             if jmeno not in znami and jmeno not in nahlaseni:

@@ -26,9 +26,12 @@ POZNAMKA = re.compile(r"\bvýřez\w*", re.I)
 def ctenar(cetl):
     """Jméno člověka v cetl, bez modelu, data a poznámky v závorce („Jan Novák + claude-opus-5-5/xhigh 2026-11-05“
     → „Jan Novák“); prázdné, když řádek četl jen model. Závorka může být neuzavřená, když „ověřil“ uvnitř ní
-    rozdělilo cetl („model (z rodokmenu, přeneseno …, ověřil model …)“)."""
+    rozdělilo cetl („model (z rodokmenu, přeneseno …, ověřil model …)“). Rozsah dat („2026-11-06 až 2026-12-04“,
+    „2026-11-06–2026-12-04“) zmizí celý, spojka rozsahu jménem není."""
     t = re.sub(r"\([^)]*(?:\)|$)", " ", MODEL_EFFORT.sub(" ", cetl))
-    t = PRODUKT.sub(" ", POZNAMKA.sub(" ", re.sub(r"\d{4}(?:-\d{2}){0,2}", " ", t)))
+    datum = r"\d{4}(?:-\d{2}){0,2}"
+    t = re.sub(rf"{datum}(?:\s*(?:až|–|—|-)\s*{datum})?", " ", t)
+    t = PRODUKT.sub(" ", POZNAMKA.sub(" ", t))
     return " ".join(t.replace("+", " ").replace(",", " ").replace(")", " ").split())
 
 
