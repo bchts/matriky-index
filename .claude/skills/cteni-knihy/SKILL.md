@@ -88,7 +88,7 @@ Skeny se jmenují číslem snímku (`0207.jpg`) a leží v `<prace>/skeny/`. Sta
    s doporučením „bez tréninku“ (shoda aspoň 85 %) se nepřepisuje, přečte ji startovní model:
    `ocr.py dokonci <archiv>/<kniha> <ruka> --bez-treninku` (čtení `ocr-pp6start-…`). Hranice je z Deštného 24-4:
    shoda 86 % = startovní model 89,8 % znaků, doladění přidalo 0,8 bodu; shoda 74 % = start 82,6 %, doladění
-   +5,8 bodu. Ušetří to celý přepis ruky (5–9 USD). Po opravě `useky.tsv` spusť shodu znovu:
+   +5,8 bodu; shoda 73 % = start 75,5 %, doladění +13,1 bodu. Ušetří to celý přepis ruky (5–9 USD). Po opravě `useky.tsv` spusť shodu znovu:
    `python tools/ocr/shoda.py <pracovní složka knihy> <startovní model>`.
 
 ## 6. Přepis řádků
@@ -155,8 +155,10 @@ v `kniha.yaml` a `tools/kontrola.py`.
 Naměřeno na latinské matrice Deštné 24-4 (VČA, 12/2026): ruka v tabulce (66 řádků, 19 otevřených obrázků) 5,6 milionu
 tokenů, 3,2 USD, 11 min; souvislý text (70 řádků, 30 obrázků) 9,2 milionu, 5,3 USD, 19 min. Oba agenti dohromady
 ubrali na plánu Team asi 1 bod týdenního a 9 bodů pětihodinového limitu. Hlavní sezení (výběr knihy, hranice,
-zadání, kontrola, k tomu opravy nástrojů) spotřebovalo 33 milionů tokenů, 10 USD. Každé volání znovu čte celý kontext
-sezení (na začátku asi 90 tisíc tokenů, s každým souborem, obrázkem a výpisem roste), takže hlavní sezení drž štíhlé:
+zadání, kontrola, k tomu opravy nástrojů) spotřebovalo 33 milionů tokenů, 10 USD. Třetí ruka téže knihy podle zásad
+níže: agent 12,2 milionu, 5,8 USD, 22 min (79 volání, 30 obrázků), hlavní sezení jen 2,5 milionu, 1,2 USD (22 volání).
+Každé volání znovu čte celý kontext sezení (na začátku asi 90 tisíc tokenů, s každým souborem, obrázkem a výpisem
+roste), takže hlavní sezení drž štíhlé:
 - kód nástrojů nečti, stačí `--help` a tento skill;
 - obrázky (ukázky písma, `hranice_*.jpg`) otevírej v agentovi, který vrátí jen závěr, ne v hlavním sezení;
 - dlouhé kroky (`priprav`, `dokonci` pro všechny ruce za sebou) spusť jedním příkazem na pozadí a čekej na oznámení
