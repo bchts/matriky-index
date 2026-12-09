@@ -51,8 +51,9 @@ Odeslání výsledku (pull request) potvrzuje člověk vždy.
 - Knihu vybírá člověk, obvykle podle vesnice svého rodu; Claude ji jen navrhne, když o to požádá.
 - Kniha ještě nemá čtení `ocr-pp6-…` v `kniha.yaml` a nikdo ji nečte: `gh issue list --repo pe-pan/matriky-index
   --search "Čtu: <archiv>/<kniha>"`. Nabídni založení issue „Čtu: <archiv>/<kniha>“ (se souhlasem).
-- Ověřeno na české kurzívě 17.–18. století; latina a kurent nejsou vyzkoušené. Kontrola v oddílu 7 ukáže, jestli
-  model vede; výsledek zapiš do issue knihy.
+- Ověřeno na české kurzívě 17.–18. století a na latině 18. století (Deštné 24-4: souvislý text o 6 bodů znaků lépe
+  než startovní model; úhlednou ruku v tabulce čte už startovní model kolem 90 % a doladění přidá málo); kurent
+  vyzkoušený není. Kontrola v oddílu 7 ukáže, jestli model vede; výsledek zapiš do issue knihy.
 - Kniha, kterou index ještě nemá: založ `knihy/<archiv>/<kniha>/kniha.yaml` podle AGENTS.md („Nová kniha“).
 - Do indexu se zapisuje jen to, co dovolují pravidla AGENTS.md; skripty sami dodržují limity archivů.
 
@@ -123,10 +124,18 @@ v `kniha.yaml` a `tools/kontrola.py`.
 
 | krok | čas | tokeny Clauda |
 |---|---|---|
-| stažení, řádky, úseky (celá kniha, 300 snímků) | 35 min stažení (VČA), 5 min řádky | – |
-| kontrola hranic Claudem | – | malé (desítky obrázků řádků) |
-| přepis 70 řádků Claudem (Opus 5.5, xhigh) | 25–45 min | 6–20 milionů, z toho 95 % čtení z mezipaměti; v cenách API 4–9 USD |
-| trénink, kontrola, čtení | asi 1 h na 16 jádrech | – |
+| instalace (jednou) | asi 10 min | – |
+| stažení, řádky, úseky (celá kniha) | VČA 3–35 min (184 snímků 3 min, 284 snímků 35 min), řádky a úseky 5–10 min | – |
+| kontrola hranic Claudem | – | malé (`hranice_*.jpg`, obrázek na dvě hranice) |
+| přepis 70 řádků Claudem (Opus 5.5, xhigh) | 11–45 min | 5–20 milionů, z toho 95 % čtení z mezipaměti; v cenách API 3–9 USD |
+| trénink, kontrola, čtení | 45–60 min na 16 jádrech (z toho trénink 35–40 min) | – |
+| hlavní sezení, které práci řídí | po celou dobu | roste s délkou sezení; viz níže |
+
+Naměřeno na latinské matrice Deštné 24-4 (VČA, 12/2026): ruka v tabulce (66 řádků, 19 otevřených obrázků) 5,6 milionu
+tokenů, 3,2 USD, 11 min; souvislý text (70 řádků, 30 obrázků) 9,2 milionu, 5,3 USD, 19 min. Oba agenti dohromady
+ubrali na plánu Team asi 1 bod týdenního a 9 bodů pětihodinového limitu. Hlavní sezení (výběr knihy, hranice,
+zadání, kontrola, k tomu opravy nástrojů) spotřebovalo 33 milionů tokenů, 10 USD: dlouhé sezení stojí víc než přepis
+sám, proto skripty pouštěj na pozadí a výstupy čti jen v potřebném rozsahu.
 
 Tokeny agenta sečti z jeho přepisu (`usage` všech volání); číslo, které vrátí nástroj Agent, je jen kontext
 posledního volání (u přepisu asi 0,3 milionu). Uživateli s předplatným řekni stav limitu před přepisem a po něm.

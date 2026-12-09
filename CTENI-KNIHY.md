@@ -48,8 +48,9 @@ Přečti knihu <archiv>/<kniha> doladěným modelem
 
 Skill `cteni-knihy` ([.claude/skills/cteni-knihy/](.claude/skills/cteni-knihy/)) se nejdřív zeptá, co chcete dělat
 vlastníma rukama (výběr knihy, kontrola hranic písařů, přepis řádků), řekne odhad času a tokenů a pak provede
-instalaci i všechny kroky cesty 2. Přepis řádků jednoho písaře Claudem (Opus 5.5) zpracuje 6–20 milionů tokenů,
-většinou levné čtení z mezipaměti; v cenách API to dělá 4–9 dolarů. Kolik to ubere z limitu vašeho předplatného,
+instalaci i všechny kroky cesty 2. Přepis řádků jednoho písaře Claudem (Opus 5.5) zpracuje 5–20 milionů tokenů,
+většinou levné čtení z mezipaměti; v cenách API to dělá 3–9 dolarů. Další tokeny spotřebuje sezení, které práci řídí
+(u latinské knihy se dvěma písaři 33 milionů, 10 dolarů). Kolik to ubere z limitu vašeho předplatného,
 ukáže [claude.ai/settings/usage](https://claude.ai/settings/usage).
 
 ## Cesta 2: se skripty
@@ -139,9 +140,14 @@ jsou startem pro další knihy a správce indexu o ně může požádat.
 
 ## Jaké písmo
 
-Postup je ověřený na české kurzívě 17.–18. století (čtyři knihy z Plzeňska a východních Čech). Latinu, německý
-kurent a pozdější písmo zatím nikdo nezkusil; startovní model PP-OCRv6 umí 44 jazyků, takže by doladění mělo
-fungovat i tam – kontrola v kroku 5 ukáže, jestli model vede. Kdo to zkusí, napište výsledek do issue knihy.
+Postup je ověřený na české kurzívě 17.–18. století (čtyři knihy z Plzeňska a východních Čech) a na latině
+18. století. V matrice Deštné v Orlických horách 1756–1784 (VČA, sign. 24-4) přečetl model doladěný na 41 řádcích
+souvislého latinského textu jedné ruky 88,4 % znaků kontrolních řádků (startovní model 82,6 %, TužkaOCR 74,7 %)
+a 54 % slov s velkým písmenem (startovní model 38 %, TužkaOCR 28 %). Úhlednou ruku téže knihy v latinské tabulce
+četl už startovní model na 89,8 % a doladění na 43 řádcích přidalo jen 0,8 bodu (90,6 %, TužkaOCR 88,0 %), jména
+nečetlo lépe. PERO tahle kniha nemá, srovnání s ním chybí. Německý kurent a pozdější písmo zatím nikdo nezkusil;
+startovní model PP-OCRv6 umí 44 jazyků – kontrola v kroku 5 ukáže, jestli model vede. Kdo to zkusí, napište
+výsledek do issue knihy.
 
 ## Kontrola mimo vaše počítače
 
