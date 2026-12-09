@@ -92,7 +92,7 @@ tools/ocr/ocr.py`; `<kniha>` = `<archiv>/<složka knihy>` jako v `knihy/`.
 |---|---|---|---|---|---|
 | 1 | výběr knihy | 🧑 | podle oddílu [Výběr knihy](#výběr-knihy) | issue „Čtu: <archiv>/<kniha>“ | |
 | 2 | stažení, řádky, úseky písařů, podklady | 🤖 | `ocr.py priprav <kniha>` | `~/matriky-ocr/<kniha>/`: `useky.html`, `useky.tsv`, `shoda.tsv`, `ruce/<ruka>/prepis.html`, `arch_*.jpg` | stažení desítky minut, řádky 5 min / 130 snímků |
-| 3 | kontrola hranic písařů | 🧑 💬 | `useky.html`: je na hranici opravdu jiná ruka? Opravy v `useky.tsv` (sloupec `ruka` sloučí úseky, `od`/`do` posune hranici, `ladit`), pak `ocr.py archy <kniha> <ruka>` | potvrzené ruce | 10–20 min |
+| 3 | kontrola hranic písařů | 🧑 💬 | `useky.html`: je na hranici opravdu jiná ruka? Opravy v `useky.tsv` (sloupec `ruka` sloučí úseky, `od`/`do` posune hranici, `ladit`), pak `ocr.py archy <kniha> <ruka>`. Kniha řazená po obcích střídá písaře v každém oddílu znovu a jinou ruku uvnitř úseku hranice neukážou: projděte i snímky, kde se mění hustota řádků (výpis `priprav`) nebo rok skočí zpět | potvrzené ruce | 10–20 min |
 | 4 | přepis 50 + 20 řádků každé ruky, kterou `shoda.tsv` doporučuje doladit | 🧑 💬 | `prepis.html` v prohlížeči (oddíl [Cesta 3](#cesta-3-jen-přepis-řádků)); `prepis.tsv` patří do `ruce/<ruka>/` | `prepis.tsv` | 1–2 h člověk / 25–45 min Claude |
 | 5 | trénink, kontrola, čtení, zápis | 🤖 | `ocr.py dokonci <kniha> <ruka> --prepsal "<jméno>"` | `knihy/<kniha>/ocr-pp6-…tsv` a položka v `kniha.yaml`; nebo „model nevede“ a nic se nezapíše. Ruka „bez tréninku“: `ocr.py dokonci <kniha> <ruka> --bez-treninku` zapíše čtení startovním modelem (`ocr-pp6start-…tsv`) | asi 1 h na 16 jádrech, 2 h na 4 |
 | 6 | zápisy přečtené při přepisu | 🧑 💬 | celé zápisy, které čtenář při přepisu přečetl, do `precteno.tsv` podle [README](README.md#precteno-tsv--zápisy-přečtené-očima) | nové řádky `precteno.tsv` | |
@@ -156,9 +156,16 @@ souvislého latinského textu jedné ruky 88,4 % znaků kontrolních řádků (s
 a 54 % slov s velkým písmenem (startovní model 38 %, TužkaOCR 28 %); jiná ruka téže knihy 88,6 % znaků (startovní
 model 75,5 %, TužkaOCR 74,6 %) a 50 % slov s velkým písmenem (startovní model i TužkaOCR 9 %). Úhlednou ruku téže knihy v latinské tabulce
 četl už startovní model na 89,8 % a doladění na 43 řádcích přidalo jen 0,8 bodu (90,6 %, TužkaOCR 88,0 %), jména
-nečetlo lépe. PERO tahle kniha nemá, srovnání s ním chybí. Německý kurent a pozdější písmo zatím nikdo nezkusil;
-startovní model PP-OCRv6 umí 44 jazyků – kontrola v kroku 5 ukáže, jestli model vede. Kdo to zkusí, napište
-výsledek do issue knihy.
+nečetlo lépe. PERO tahle kniha nemá, srovnání s ním chybí.
+
+Na německém kurentu doladěný model nevedl. V matrice oddaných Rokytnice v Orlických horách 1812–1857 (VČA,
+sign. 138-11) píše farář F. Schmid 1835–1857 rychlý, silně skloněný kurent v tabulce. Na 18 kontrolních řádcích
+přečetl startovní model 55,5 % znaků, model doladěný na 45 řádcích 63,1 %, TužkaOCR 63,8 % a PERO 65,8 %; na 8
+řádcích, jejichž přepisem si byl Claude jistý, doladěný 67,6 % a TužkaOCR 69,3 %. Doladění přidalo 7,6 bodu, ale
+start na kurentu je tak nízko, že 45 řádků nestačí; kurent zatím čte nejlépe PERO. Přepis byl nejistý u 29 ze 63
+řádků (jména a místa) a šikmé písmo dává do výřezu kus sousedního řádku. Jestli pomůže víc tréninkových řádků nebo
+přepis od člověka, který kurent čte, zatím nikdo nezkusil. Pozdější písmo (latinku 19. století) zatím nikdo
+nezkusil; kontrola v kroku 5 ukáže, jestli model vede. Kdo to zkusí, napište výsledek do issue knihy.
 
 ## Kontrola mimo vaše počítače
 
