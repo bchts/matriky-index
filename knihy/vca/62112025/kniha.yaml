@@ -1,6 +1,29 @@
 archiv: "vca"
 kniha: "62112025"
 nazev: "Sbírka matrik Východočeského kraje, sign.: 24-4 (poř.č. 1629), 1756-4.1784 – Deštné v Orlických horách NOZ (farnost Deštné, Dříš, Jedlová …)"
+druh: "matrika"
+farnost: "Deštné v Orlických horách"
+roky: "1756–1784"
 obsah: "NOZ 1756–4/1784 latinsky; stránkováno (p. 52–69 = 8/1764–3/1767, p. 99 = 1772, p. 151 = 1780); snímek = pořadí snímku v ARON"
 url: "https://aron.vychodoceskearchivy.cz/apu/62112025-c223-45e1-930d-5bba354316cc"
+mapa: "https://ondrnovy.github.io/mapa-matrik/v1/svazky/soa-zamrsk/62112025-c223-45e1-930d-5bba354316cc.json"
 poznamka: "jen jednotlivé stránky"
+ocr:
+- soubor: "ocr-pp6-62112025-r1772.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
+  model: "pp6-62112025-r1772: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na jedné ruce této knihy; soubor modelu sha256 c579727085e06590"
+  nastaveni: "doladěno na 43 řádcích (strany 71L, 85R, 137L; přepis pe-pan + claude-opus-5-5/xhigh) od modelu sha256 3108259779f5abfe, 20 epoch; na 17 kontrolních řádcích přesnost znaků 90,6 %; úsek ruky určený podle stylu písma"
+  datum: "2026-12-09"
+  snimky: "50–95, 122–149, 173–184"
+  stranek: 86
+  radku: 18179
+  poznamka: "jen úseky jedné ruky (50R – 66R; 67L – 82R; 82R – 88R; 88R – 95L; 122R – 149L; 173L – 184R); souřadnice v pixelech obrázku (viz stranky-pp6-62112025-r1772.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
+- soubor: "ocr-pp6-62112025-r6.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
+  model: "pp6-62112025-r6: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na jedné ruce této knihy; soubor modelu sha256 d79cdd31dcc77f4e"
+  nastaveni: "doladěno na 41 řádcích (strany 36R, 48R, 161L; přepis pe-pan + claude-opus-5-5/xhigh) od modelu sha256 3108259779f5abfe, 20 epoch; na 14 kontrolních řádcích přesnost znaků 88,4 %; úsek ruky určený podle stylu písma"
+  datum: "2026-12-09"
+  snimky: "28–50, 113–122, 159–172"
+  stranek: 47
+  radku: 6035
+  poznamka: "jen úseky jedné ruky (28R – 31R; 32L – 50L; 113L – 122L; 159R – 172R); souřadnice v pixelech obrázku (viz stranky-pp6-62112025-r6.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
