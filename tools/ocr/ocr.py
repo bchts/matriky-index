@@ -1,0 +1,179 @@
+"""Čtení celé knihy modely doladěnými na jednotlivé ruce (písaře): hlavní příkaz, který spojuje kroky do bloků.
+
+    python tools/ocr/ocr.py over                         prostředí: Python, TužkaOCR, kraken, překladač, model
+    python tools/ocr/ocr.py priprav <archiv/kniha>       stažení, řádky, úseky písařů, podklady k přepisu
+    python tools/ocr/ocr.py archy <archiv/kniha> <ruka>  znovu podklady ruky (po opravě useky.tsv)
+    python tools/ocr/ocr.py dokonci <archiv/kniha> <ruka> --prepsal <kdo>
+                                                         trénink, kontrola přesnosti, čtení úseků, zápis do indexu
+    python tools/ocr/ocr.py stav <archiv/kniha>
+
+Mezi bloky pracuje člověk nebo Claude: po „priprav“ zkontroluje úseky (useky.html, oprava v useky.tsv) a přepíše
+řádky ruky (ruce/<ruka>/prepis.html nebo arch_*.jpg do prepis.tsv). Pracovní složka knihy je
+~/matriky-ocr/<archiv>/<kniha> (jinak --prace nebo OCR_PRACE); v indexu z ní končí jen ocr-<čtení>.tsv,
+stranky-<čtení>.tsv a položka v kniha.yaml. Každý blok jde přerušit a spustit znovu, hotové kroky přeskočí.
+Startovní model: --model, OCR_START_MODEL, jinak <pracovní kořen>/modely/start.safetensors.
+"""
+import argparse
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from spolecne import INDEX, OCR, Stav, bez_uspani, prace, python_pro, spust  # noqa: E402
+
+
+def koren(a):
+    return Path(a.prace or os.environ.get("OCR_PRACE") or Path.home() / "matriky-ocr")
+
+
+def start_model(a):
+    m = Path(a.model or os.environ.get("OCR_START_MODEL") or koren(a) / "modely" / "start.safetensors")
+    if not m.exists():
+        sys.exit(f"startovní model {m} neexistuje (instalační skript ho stáhne; jinak --model <soubor.safetensors>)")
+    return m
+
+
+def verze(cast, balik):
+    r = subprocess.run([python_pro(cast), "-c", f"import importlib.metadata as m; print(m.version('{balik}'))"],
+                       capture_output=True, text=True)
+    return r.stdout.strip() or None
+
+
+def over(a):
+    ok = True
+    print(f"Python {sys.version.split()[0]} ({sys.executable})")
+    for cast, balik in (("tuzka", "tuzkaocr"), ("kraken", "kraken"), ("kraken", "torch")):
+        v = verze(cast, balik)
+        print(f"  {balik:9s} {v or 'CHYBÍ'}" + (f"  ({python_pro(cast)})" if os.environ.get(f"OCR_PYTHON_{cast.upper()}")
+                                              else ""))
+        ok &= bool(v)
+    r = subprocess.run([python_pro("kraken"), str(OCR / "kraken_krok.py"), "prekladac"], capture_output=True, text=True)
+    prekl = r.stdout.strip() == "ok"
+    print(f"  překladač C++ (jen trénink): {'ano' if prekl else 'CHYBÍ – trénink nepůjde, čtení ano'}")
+    m = Path(a.model or os.environ.get("OCR_START_MODEL") or koren(a) / "modely" / "start.safetensors")
+    print(f"  startovní model: {m if m.exists() else 'CHYBÍ (' + str(m) + ')'}")
+    ok &= m.exists()
+    if ok:
+        r = subprocess.run([python_pro("kraken"), str(OCR / "zkouska.py"), str(m)], env=dict(os.environ, PYTHONUTF8="1"))
+        r2 = subprocess.run([python_pro("tuzka"), str(OCR / "zkouska.py"), "--tuzka"],
+                            env=dict(os.environ, PYTHONUTF8="1"))
+        ok &= r.returncode == 0 and r2.returncode == 0
+    print("prostředí je připravené" if ok else "prostředí není kompletní, viz výše")
+    sys.exit(0 if ok else 1)
+
+
+def priprav(a):
+    d = prace(a.kniha, koren(a))
+    stav = Stav(d)
+    skeny = d / "skeny"
+    args = [a.kniha, skeny, "--sirka", a.sirka] + (["--snimky", a.snimky] if a.snimky else []) \
+        + (["--kod", a.kod] if a.kod else []) + (["--sign", a.sign] if a.sign else [])
+    if not stav["stazeno"]:
+        spust("kraken", "stahni.py", *args)
+        stav["stazeno"] = True
+    if not stav["radky"]:
+        with bez_uspani("řádky"):
+            spust("tuzka", "radky.py", skeny, d / "radky")
+        stav["radky"] = True
+    if not stav["useky"] or a.znovu:
+        prec = INDEX / "knihy" / a.kniha / "precteno.tsv"
+        spust("tuzka", "useky.py", d, "--lambda", a.lam, "--min-radku", a.min_radku,
+              *(["--precteno", prec] if prec.exists() else []))
+        stav["useky"] = True
+    import csv
+    ruce = sorted({u["ruka"] for u in csv.DictReader(open(d / "useky.tsv", encoding="utf-8"), delimiter="\t")
+                   if u["ladit"] == "ano"})
+    for r in ruce:
+        if not (d / "ruce" / r / "prepis.tsv").exists():
+            spust("tuzka", "archy.py", d, r)
+    stav["ruce"] = ruce
+    print(f"\nhotovo: {d}\n1. zkontrolujte úseky v useky.html (opravy v useky.tsv, pak 'ocr.py archy' pro změněné ruce)"
+          f"\n2. přepište řádky rukou {', '.join(ruce) or '(žádná ruka není dost dlouhá)'}: ruce/<ruka>/prepis.html "
+          f"nebo arch_*.jpg do prepis.tsv\n3. ocr.py dokonci {a.kniha} <ruka> --prepsal <kdo>")
+
+
+def archy(a):
+    d = prace(a.kniha, koren(a))
+    spust("tuzka", "archy.py", d, a.ruka, "--trenink", a.trenink, "--kontrola", a.kontrola)
+
+
+def dokonci(a):
+    d = prace(a.kniha, koren(a))
+    ruka = d / "ruce" / a.ruka
+    if not (ruka / "prepis.tsv").exists():
+        sys.exit(f"chybí {ruka / 'prepis.tsv'}; nejdřív ocr.py priprav a přepis řádků")
+    model = ruka / "model.safetensors"
+    start = start_model(a)
+    if not model.exists() or (ruka / "prepis.tsv").stat().st_mtime > model.stat().st_mtime:
+        with bez_uspani("trénink"):
+            spust("kraken", "kraken_krok.py", "trenuj", ruka, start, "--epochy", a.epochy)
+    spust("kraken", "kraken_krok.py", "cti", model, "model", ruka / "kontrola", "--procesu", "1")
+    spust("kraken", "kraken_krok.py", "cti", start, "start", ruka / "kontrola", "--procesu", "1")
+    r = subprocess.run([python_pro("tuzka"), str(OCR / "presnost.py"), str(d), a.ruka, "--index",
+                        str(INDEX / "knihy" / a.kniha)], env=dict(os.environ, PYTHONUTF8="1"))
+    if r.returncode == 3 and not a.presto:
+        sys.exit("model nevede; zkuste jiné řádky tréninku (ocr.py archy) nebo ruku nechte PERO a Tužce")
+    if r.returncode not in (0, 3):
+        sys.exit("měření přesnosti selhalo")
+    import csv
+    useky = [u for u in csv.DictReader(open(d / "useky.tsv", encoding="utf-8"), delimiter="\t") if u["ruka"] == a.ruka]
+    snimky = sorted({s for u in useky for s in range(int(u["od"][:4]), int(u["do"][:4]) + 1)})
+    slozky = [d / "radky" / f"{s:04d}" for s in snimky if (d / "radky" / f"{s:04d}").exists()]
+    with bez_uspani("čtení"):
+        spust("kraken", "kraken_krok.py", "cti", model, a.ruka, *slozky, "--procesu", a.procesu)
+    nazev = a.nazev or f"pp6-{Path(a.kniha).name[:12].lower()}-{a.ruka}"
+    spust("tuzka", "do_indexu.py", d, a.ruka, a.kniha, nazev, "--prepsal", a.prepsal, "--start", start,
+          "--kraken", verze("kraken", "kraken") or "?", "--tuzka", verze("tuzka", "tuzkaocr") or "?",
+          "--epochy", a.epochy)
+    subprocess.run([sys.executable, str(INDEX / "tools/kontrola.py"), "--zmeny", "HEAD"], cwd=INDEX,
+                   env=dict(os.environ, PYTHONUTF8="1"))
+    Stav(d)[f"ruka {a.ruka}"] = {"nazev": nazev, **json.loads((ruka / "presnost.json").read_text(encoding="utf-8"))}
+    print(f"\nhotovo: čtení ruky {a.ruka} je v knihy/{a.kniha}/ocr-{nazev}.tsv; zkontrolujte a pošlete pull request")
+
+
+def stav(a):
+    d = prace(a.kniha, koren(a))
+    print(json.dumps(Stav(d).data, ensure_ascii=False, indent=1))
+    for r in sorted((d / "ruce").glob("*")) if (d / "ruce").exists() else []:
+        hotovo = [n for n in ("prepis.tsv", "model.safetensors", "presnost.json") if (r / n).exists()]
+        print(f"ruka {r.name}: {', '.join(hotovo) or 'nic'}")
+
+
+ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+ap.add_argument("--prace", help="pracovní kořen (výchozí ~/matriky-ocr nebo OCR_PRACE)")
+ap.add_argument("--model", help="startovní model .safetensors")
+sub = ap.add_subparsers(dest="prikaz", required=True)
+p = sub.add_parser("over")
+p.set_defaults(fn=over)
+p = sub.add_parser("priprav")
+p.add_argument("kniha")
+p.add_argument("--snimky")
+p.add_argument("--sirka", type=int, default=2400)
+p.add_argument("--kod")
+p.add_argument("--sign")
+p.add_argument("--lambda", dest="lam", type=float, default=3000)
+p.add_argument("--min-radku", type=int, default=400)
+p.add_argument("--znovu", action="store_true", help="znovu rozdělit na úseky (přepíše useky.tsv)")
+p.set_defaults(fn=priprav)
+p = sub.add_parser("archy")
+p.add_argument("kniha")
+p.add_argument("ruka")
+p.add_argument("--trenink", type=int, default=50)
+p.add_argument("--kontrola", type=int, default=20)
+p.set_defaults(fn=archy)
+p = sub.add_parser("dokonci")
+p.add_argument("kniha")
+p.add_argument("ruka")
+p.add_argument("--prepsal", required=True, help="kdo přepsal řádky: jméno nebo model Clauda (claude-opus-5-5/xhigh)")
+p.add_argument("--nazev", help="název čtení v indexu (výchozí pp6-<kniha>-<ruka>)")
+p.add_argument("--epochy", type=int, default=20)
+p.add_argument("--procesu", type=int, default=2)
+p.add_argument("--presto", action="store_true", help="zapsat čtení, i když model nevede")
+p.set_defaults(fn=dokonci)
+p = sub.add_parser("stav")
+p.add_argument("kniha")
+p.set_defaults(fn=stav)
+a = ap.parse_args()
+a.fn(a)

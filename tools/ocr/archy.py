@@ -1,0 +1,143 @@
+"""Vybere řádky ruky k přepisu (trénink a kontrola) a připraví podklady: archy JPG po 10 řádcích pro Clauda,
+formulář prepis.html pro člověka a prázdný prepis.tsv.
+
+    python archy.py <pracovní složka knihy> <ruka> [--trenink 50] [--kontrola 20]
+
+Trénink je z 3 stran rozložených po úseku ruky, kontrola z 2 dalších stran téhož úseku, aby přesnost měřila čtení
+stran, které model neviděl. Bere jen řádky aspoň 300 px široké (bez okrajových zlomků).
+"""
+import argparse
+import base64
+import csv
+import html
+import json
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+ap = argparse.ArgumentParser()
+ap.add_argument("prace")
+ap.add_argument("ruka")
+ap.add_argument("--trenink", type=int, default=50)
+ap.add_argument("--kontrola", type=int, default=20)
+ap.add_argument("--min-sirka", type=int, default=300)
+a = ap.parse_args()
+prace = Path(a.prace)
+
+vsechny = {}
+for f in sorted((prace / "radky").glob("*/radky.json")):
+    for r in json.loads(f.read_text(encoding="utf-8"))["radky"]:
+        vsechny[r["id"]] = r
+
+
+def misto(rid):
+    r = vsechny[rid]
+    return r["snimek"], r["strana"], r["y"]
+
+
+useky = [u for u in csv.DictReader(open(prace / "useky.tsv", encoding="utf-8"), delimiter="\t") if u["ruka"] == a.ruka]
+if not useky:
+    raise SystemExit(f"ruka {a.ruka} v useky.tsv není")
+v_ruce = [r for r in vsechny.values()
+          if any(misto(u["od"]) <= (r["snimek"], r["strana"], r["y"]) <= misto(u["do"]) for u in useky)]
+strany = {}
+for r in v_ruce:
+    if r["x1"] - r["x0"] >= a.min_sirka:
+        strany.setdefault((r["snimek"], r["strana"]), []).append(r)
+strany = {k: sorted(v, key=lambda r: r["y"]) for k, v in sorted(strany.items()) if len(v) >= 10}
+if len(strany) < 5:
+    raise SystemExit(f"ruka {a.ruka} má jen {len(strany)} stran s aspoň 10 řádky; na doladění je to málo")
+klice = list(strany)
+
+
+def vyber(podily, pocet, zakazane):
+    vybrane, poradi = [], [round(p * (len(klice) - 1)) for p in podily]
+    na_stranu = -(-pocet // len(poradi))
+    for i in poradi:
+        while klice[i] in zakazane and i + 1 < len(klice):
+            i += 1
+        zakazane.add(klice[i])
+        vybrane += strany[klice[i]][:na_stranu]
+    return vybrane[:pocet]
+
+
+pouzite = set()
+trenink = vyber([0.2, 0.5, 0.8], a.trenink, pouzite)
+kontrola = vyber([0.35, 0.65], a.kontrola, pouzite)
+cil = prace / "ruce" / a.ruka
+cil.mkdir(parents=True, exist_ok=True)
+polozky = [(r, "trenink") for r in trenink] + [(r, "kontrola") for r in kontrola]
+
+
+def obraz(r):
+    return cv2.imread(str(prace / "radky" / f"{r['snimek']:04d}" / f"{r['id']}.png"), cv2.IMREAD_GRAYSCALE)
+
+
+# archy pro Clauda: 10 řádků, vlevo id
+for k in range(0, len(polozky), 10):
+    casti = []
+    for r, _ in polozky[k:k + 10]:
+        g = obraz(r)
+        if g.shape[1] > 1100:
+            g = cv2.resize(g, (1100, int(g.shape[0] * 1100 / g.shape[1])))
+        g = np.hstack([g, np.full((g.shape[0], 1100 - g.shape[1]), 255, np.uint8)]) if g.shape[1] < 1100 else g
+        stitek = np.full((g.shape[0], 150), 255, np.uint8)
+        cv2.putText(stitek, r["id"], (4, g.shape[0] // 2 + 8), cv2.FONT_HERSHEY_SIMPLEX, 0.6, 0, 2)
+        casti.append(np.hstack([stitek, g]))
+    cv2.imwrite(str(cil / f"arch_{k // 10 + 1:02d}.jpg"), np.vstack(casti), [cv2.IMWRITE_JPEG_QUALITY, 88])
+
+with open(cil / "prepis.tsv", "w", encoding="utf-8", newline="") as f:
+    w = csv.writer(f, delimiter="\t", lineterminator="\n")
+    w.writerow(["radek", "ucel", "text", "jistota", "vyradit", "poznamka"])
+    for r, ucel in polozky:
+        w.writerow([r["id"], ucel, "", "", "", ""])
+
+radky_html = []
+for r, ucel in polozky:
+    ok, buf = cv2.imencode(".jpg", obraz(r), [cv2.IMWRITE_JPEG_QUALITY, 88])
+    radky_html.append(
+        f'<div class="r" data-id="{r["id"]}" data-ucel="{ucel}"><div class="id">{r["id"]} · {ucel}</div>'
+        f'<img src="data:image/jpeg;base64,{base64.b64encode(buf).decode()}">'
+        f'<input class="t" placeholder="přepis řádku" spellcheck="false">'
+        f'<label><input type="checkbox" class="n"> nejisté</label> '
+        f'<label><input type="checkbox" class="v"> vyřadit (škrt, cizí text, špatný výřez)</label> '
+        f'<input class="p" placeholder="poznámka"></div>')
+stranka = f"""<!doctype html><meta charset="utf-8"><title>Přepis řádků – ruka {html.escape(a.ruka)}</title>
+<style>body{{font-family:sans-serif;margin:16px;max-width:1150px}}.r{{margin:14px 0;padding-bottom:8px;
+border-bottom:1px solid #ddd}}img{{max-width:100%;display:block}}.t{{width:100%;font-size:18px;padding:4px;
+margin:4px 0}}.p{{width:60%}}.id{{color:#777;font-size:12px}}button{{font-size:16px;padding:6px 14px}}</style>
+<h1>Přepis řádků – ruka {html.escape(a.ruka)}</h1>
+<p>Přepište každý řádek přesně, jak je napsán: stará ortografie (w, g za j, y, ss, cz, rz), velká a malá písmena
+a interpunkce podle rukopisu, zkratky nerozvádějte a pište i s tečkou, dlouhé s jako „s“, dělicí znaménko na konci
+řádku vynechte. Co nepřečtete jistě, označte „nejisté“ a do poznámky napište proč. Řádek, ve kterém je přeškrtnutý
+nebo cizí text nebo který je špatně vyříznutý, označte „vyřadit“. Rozpracovaný přepis se ukládá v tomto
+prohlížeči; hotový uložte tlačítkem a soubor <b>prepis.tsv</b> pošlete dál.</p>
+<button onclick="ulozit()">Uložit prepis.tsv</button>
+{''.join(radky_html)}
+<button onclick="ulozit()">Uložit prepis.tsv</button>
+<script>
+const KLIC = "prepis-" + {json.dumps(a.ruka)} + "-" + location.pathname;
+const radky = [...document.querySelectorAll(".r")];
+function stav() {{ return radky.map(r => ({{id: r.dataset.id, ucel: r.dataset.ucel,
+  t: r.querySelector(".t").value, n: r.querySelector(".n").checked, v: r.querySelector(".v").checked,
+  p: r.querySelector(".p").value}})); }}
+try {{ const s = JSON.parse(localStorage.getItem(KLIC) || "[]");
+  s.forEach((x, i) => {{ const r = radky[i]; if (!r || r.dataset.id !== x.id) return;
+    r.querySelector(".t").value = x.t; r.querySelector(".n").checked = x.n; r.querySelector(".v").checked = x.v;
+    r.querySelector(".p").value = x.p; }}); }} catch (e) {{}}
+document.addEventListener("input", () => {{ try {{ localStorage.setItem(KLIC, JSON.stringify(stav())); }} catch (e) {{}} }});
+function cisty(s) {{ return s.replace(/[\\t\\r\\n]+/g, " ").trim(); }}
+function ulozit() {{
+  const t = ["radek\\tucel\\ttext\\tjistota\\tvyradit\\tpoznamka"].concat(stav().map(x =>
+    [x.id, x.ucel, cisty(x.t), x.n ? "nejistá" : (x.t ? "jistá" : ""), x.v ? "ano" : "", cisty(x.p)].join("\\t")));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([t.join("\\n") + "\\n"], {{type: "text/tab-separated-values"}}));
+  a.download = "prepis.tsv"; a.click();
+}}
+</script>"""
+(cil / "prepis.html").write_text(stranka, encoding="utf-8")
+print(f"ruka {a.ruka}: trénink {len(trenink)} řádků ze stran "
+      + ", ".join(sorted({f"{r['snimek']}{r['strana']}" for r in trenink}))
+      + f"; kontrola {len(kontrola)} ze stran " + ", ".join(sorted({f"{r['snimek']}{r['strana']}" for r in kontrola})))
+print(f"podklady: {cil / 'prepis.html'} (člověk), {cil}/arch_*.jpg a prepis.tsv (Claude)")
