@@ -2,3 +2,4 @@ kraken==7.3.*
 tuzkaocr @ https://github.com/moravianlibrary/TuzkaOCR/archive/refs/tags/v1.13.1.zip
 pyyaml>=6
 pillow
+httpx[http2]

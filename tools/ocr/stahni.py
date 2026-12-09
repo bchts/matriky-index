@@ -3,8 +3,10 @@ Hotové soubory přeskočí. Všechny dotazy jdou přes tools/scan/slusne.py (sd
 
     python stahni.py <archiv/kniha> <složka skenů> [--snimky 1-50,60] [--sirka 2400] [--kod KÓD --sign SIGN]
 
-Umí Porta fontium (tools/scan/pfl.py) a VČA (zip knihy po částech). Jiné archivy: skeny stáhněte podle pravidel
-archivu ručně do složky skenů, pojmenované číslem snímku (0001.jpg, 0002.jpg …).
+Umí Porta fontium (tools/scan/pfl.py), VČA (zip knihy po částech), Acta Publica MZA (tools/scan/mza.py, kniha =
+id z adresy matrika/detail/<id>) a eBadatelnu SOA Praha (tools/scan/ebget.py, kniha = matrikaId; počet snímků je
+třeba zadat v --snimky). Jiné archivy: skeny stáhněte podle pravidel archivu ručně do složky skenů, pojmenované
+číslem snímku (0001.jpg, 0002.jpg …).
 """
 import argparse
 import io
@@ -78,6 +80,25 @@ if archiv == "vca":
         im.save(p, "JPEG", quality=85)
         print(p.name, flush=True)
     sys.exit(0)
+
+if archiv == "mza":
+    bid = Path(a.kniha).name
+    sys.path.insert(0, str(INDEX / "tools/scan"))
+    import mza
+    pocet = len(mza.info(bid, quiet=True)["iiif"])
+    spec = a.snimky or f"1-{pocet}"
+    r = subprocess.run([sys.executable, "-I", str(INDEX / "tools/scan/mza.py"), "snimek", bid, spec, str(out),
+                        str(a.sirka)])
+    sys.exit(r.returncode)
+
+if archiv == "soapraha":
+    if not a.snimky:
+        sys.exit("eBadatelna: zadejte --snimky 1-<počet snímků knihy> (počet je v prohlížeči knihy na portálu)")
+    r = subprocess.run([sys.executable, "-I", str(INDEX / "tools/scan/ebget.py"), Path(a.kniha).name, "x", str(out),
+                        *a.snimky.split(",")])
+    for nahled in out.glob("*_s.jpg"):
+        nahled.unlink()
+    sys.exit(r.returncode)
 
 sys.exit(f"archiv {archiv} skript nestahuje: skeny stáhněte podle pravidel archivu ručně do {out}, "
          "pojmenované číslem snímku (0001.jpg, 0002.jpg …), a spusťte příkaz znovu")

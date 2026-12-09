@@ -56,7 +56,8 @@ def to40(g):
     return cv2.resize(g, (max(1, int(g.shape[1] * 40 / g.shape[0])), 40), interpolation=cv2.INTER_AREA)
 
 
-skeny = sorted(p for p in src.iterdir() if p.suffix.lower() in (".jpg", ".jpeg", ".png", ".tif", ".tiff"))
+skeny = sorted(p for p in src.iterdir() if p.suffix.lower() in (".jpg", ".jpeg", ".png", ".tif", ".tiff")
+               and not p.stem.endswith("_s"))  # _s = zmenšený náhled ze stahovacích skriptů
 for img_path in skeny:
     sn = cislo_snimku(img_path.stem)
     if sn is None:
