@@ -6,37 +6,52 @@ a přečtěte ji s námi. Stačí kousek práce: přepsat 70 řádků jednoho p�
 na pár hodin svůj počítač. Zbytek knihy přečte model, který se ten rukopis naučí, a výsledek najde každý, kdo bude
 hledat po vás.
 
-Skripty jsou v [`tools/ocr/`](tools/ocr/), s Claude Code je vše v jednom skillu `cteni-knihy`
-([.claude/skills/cteni-knihy/](.claude/skills/cteni-knihy/)).
+## Kterou cestou
 
-> **Hledáme dobrovolníky:** čtenáře staré kurzívy, majitele Claude Code a počítače na trénink. A hlavně někoho, kdo
-> postup vyzkouší na **macOS** a **Linuxu** – automatická zkouška tam prochází, ale ručně to tam ještě nikdo nedělal.
-> Ozvěte se v [Issues](../../issues).
+| | máte | uděláte | návod |
+|---|---|---|---|
+| **1** | Claude Code | celou knihu s Claudem; instalaci i všechny kroky obstará skill `cteni-knihy` | [Cesta 1](#cesta-1-s-claudem) |
+| **2** | počítač a chuť instalovat nástroje a spouštět skripty | celou knihu sami, přepis řádků sami nebo s někým | [Cesta 2](#cesta-2-se-skripty) |
+| **3** | jen prohlížeč a umíte číst staré písmo | přepis 70 řádků jednoho písaře; zbytek udělá někdo s počítačem | [Cesta 3](#cesta-3-jen-přepis-řádků) |
+
+> **Hledáme dobrovolníky** pro všechny tři cesty – a hlavně někoho, kdo cestu 2 vyzkouší na **macOS** a **Linuxu**:
+> automatická zkouška tam prochází, ale ručně to tam ještě nikdo nedělal. Ozvěte se v [Issues](../../issues).
 
 ## Proč to stojí za to
 
-Obecné modely (PERO, Transkribus, TužkaOCR) přečtou ze slov s velkým písmenem v těchto knihách zhruba čtvrtinu až
-polovinu. Model **PP-OCRv6 doladěný na 50 řádcích jedné ruky** čte tu ruku o 10–15 bodů přesnosti znaků lépe a najde
-o 14–27 bodů víc jmen než PERO; spolu s PERO najde nejvíc. Na jiného písaře se zisk přenese, jen když píše podobně,
-proto se kniha dělí na úseky podle rukou a model se ladí na každou ruku zvlášť. Výsledek se do indexu zapíše jako
-další strojové čtení (`ocr-pp6-<kniha>-<ruka>.tsv`) vedle PERO a hledá se v něm `tools/hledej.py` jako dosud.
+Obecné modely – [PERO OCR](https://pero-ocr.fit.vutbr.cz/) (FIT VUT Brno), [Transkribus](https://www.transkribus.org/)
+(model Czech Handwriting M1) a [TužkaOCR](https://github.com/moravianlibrary/TuzkaOCR) (Moravská zemská knihovna) –
+přečtou ze slov s velkým písmenem v těchto knihách zhruba čtvrtinu až polovinu. Zkoušeli jsme i
+[TrOCR pro kurent](https://huggingface.co/dh-unibe/trocr-kurrent-XVI-XVII) a německý model nástroje
+[kraken](https://kraken.re/); na české kurzívě čtou hůř než PERO.
 
-## Role
+Model [PP-OCRv6](https://zenodo.org/records/21788405) (kraken, Apache-2.0) **doladěný na 50 řádcích jedné ruky** čte
+tu ruku o 10–15 bodů přesnosti znaků lépe a najde o 14–27 bodů víc jmen než PERO; spolu s PERO najde nejvíc. Na
+jiného písaře se zisk přenese, jen když píše podobně, proto se kniha dělí na úseky podle rukou a model se ladí na
+každou ruku zvlášť. Výsledek se do indexu zapíše jako další strojové čtení (`ocr-pp6-<kniha>-<ruka>.tsv`) vedle PERO
+a hledá se v něm `tools/hledej.py` jako dosud.
 
-Značky v tabulkách: 🤖 dělá počítač (skript), 🧑 dělá člověk, 💬 může místo člověka udělat Claude.
+## Výběr knihy
 
-| role | co potřebuje | co dělá |
-|---|---|---|
-| 🧑 **Čtenář** | prohlížeč, umět číst kurzívu 17.–18. stol. | přepíše 50 + 20 řádků jedné ruky ve formuláři `prepis.html`, asi 1–2 hodiny |
-| 💬 **Claude** | Claude Code (předplatné Pro nebo Max) | přepíše řádky nebo zkontroluje hranice písařů; asi 0,3 mil. tokenů na ruku |
-| 🤖 **Počítač** | počítač se 4 a více jádry, 8 GB paměti, asi 3 GB disku (+1–2 GB na knihu); instalace podle oddílu níže | stáhne knihu, rozdělí ji na řádky a ruce, natrénuje modely, přečte knihu, připraví zápis do indexu |
-| 🧑 **Správce** | | radí s hranicemi rukou, schvaluje pull requesty, schovává modely |
+Knihu si vyberete sami, nejčastěji podle vesnice, odkud pochází váš rod. Stačí, že ji ještě nikdo nečte (issue
+„Čtu: <archiv>/<kniha>“, formulář „Čtu knihu“ v [Issues](../../issues/new/choose)) a nemá doladěné čtení
+(`ocr-pp6-…` v `knihy/<archiv>/<kniha>/kniha.yaml`).
 
-Knihu si vybírá ten, kdo ji chce přečíst – nejčastěji podle vesnice, odkud pochází jeho rod. Stačí, že ji ještě
-nikdo nečte (issue „Čtu: …“) a nemá doladěné čtení (`ocr-pp6-…` v `kniha.yaml`). Role se dají kombinovat i dělit:
-majitel počítače připraví podklady, čtenář je přepíše, majitel počítače dokončí.
+## Cesta 1: s Claudem
 
-## Instalace (role Počítač, jednou)
+V Claude Code ve složce klonu indexu (`git clone https://github.com/pe-pan/matriky-index`) napište:
+
+```
+Přečti knihu <archiv>/<kniha> doladěným modelem
+```
+
+Skill `cteni-knihy` ([.claude/skills/cteni-knihy/](.claude/skills/cteni-knihy/)) se nejdřív zeptá, co chcete dělat
+vlastníma rukama (výběr knihy, kontrola hranic písařů, přepis řádků), řekne odhad času a tokenů a pak provede
+instalaci i všechny kroky cesty 2. Přepis řádků Claudem stojí asi 0,3 milionu tokenů na jednoho písaře.
+
+## Cesta 2: se skripty
+
+### Instalace (jednou)
 
 Máte-li Git a Python 3.12, stačí v příkazové řádce:
 
@@ -47,9 +62,6 @@ powershell -ExecutionPolicy Bypass -File tools\ocr\install.ps1     (Windows)
 bash tools/ocr/install.sh                                           (macOS, Linux)
 ```
 
-Nebo v Claude Code ve složce `matriky-index` napište „Přečti knihu <archiv>/<kniha> doladěným modelem“: skill
-`cteni-knihy` instalaci i všechny další kroky provede sám a na začátku se zeptá, co chcete dělat vlastníma rukama.
-
 Co je k tomu potřeba podle systému:
 
 | krok | Windows | macOS | Linux |
@@ -57,77 +69,76 @@ Co je k tomu potřeba podle systému:
 | Git | `winget install Git.Git` | `xcode-select --install` (přinese i překladač) | `sudo apt install git` |
 | Python 3.12 | `winget install Python.Python.3.12` nebo [python.org](https://www.python.org/downloads/) („Add to PATH“) | [python.org](https://www.python.org/downloads/) nebo `brew install python@3.12` | `sudo apt install python3.12 python3.12-venv` |
 | překladač C++ (jen trénink) | `winget install Microsoft.VisualStudio.2022.BuildTools --override "--quiet --wait --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"` (několik GB) | z `xcode-select --install` | `sudo apt install build-essential` |
-| klon indexu | `git clone https://github.com/pe-pan/matriky-index` | totéž | totéž |
-| 🤖 prostředí a model | `powershell -ExecutionPolicy Bypass -File tools\ocr\install.ps1` | `bash tools/ocr/install.sh` | `bash tools/ocr/install.sh` |
-| 🤖 kontrola | spustí ji instalační skript (`ocr.py over`) | totéž | totéž |
 
 Instalační skript vytvoří prostředí v `~/matriky-ocr/venv` (asi 1,7 GB balíků: kraken s PyTorchem pro procesor,
-TužkaOCR) a stáhne startovní model PP-OCRv6 (13 MB, Zenodo, Apache-2.0). Grafická karta není potřeba. Další příkazy
-spouštějte Pythonem z prostředí: `~/matriky-ocr/venv/bin/python` (Windows `%USERPROFILE%\matriky-ocr\venv\Scripts\python.exe`).
+TužkaOCR), stáhne startovní model PP-OCRv6 (13 MB) a na konci prostředí vyzkouší. Stačí počítač se 4 a více jádry,
+8 GB paměti a asi 3 GB disku (+1–2 GB na knihu); grafická karta není potřeba. Další příkazy spouštějte Pythonem
+z prostředí: `~/matriky-ocr/venv/bin/python` (Windows `%USERPROFILE%\matriky-ocr\venv\Scripts\python.exe`).
 
-## Postup po krocích
+### Postup po krocích
 
-`ocr.py` = `<python z prostředí> tools/ocr/ocr.py`; `<kniha>` = `<archiv>/<složka knihy>` jako v `knihy/`.
+🤖 dělá počítač (skript), 🧑 dělá člověk, 💬 může místo člověka udělat Claude. `ocr.py` = `<python z prostředí>
+tools/ocr/ocr.py`; `<kniha>` = `<archiv>/<složka knihy>` jako v `knihy/`.
 
 | # | krok | kdo | jak | výsledek | čas |
 |---|---|---|---|---|---|
-| 1 | výběr knihy | 🧑 | vaše kniha; nikdo ji nečte, nemá `ocr-pp6-…` v `kniha.yaml`, archiv dovoluje stažení (tabulka níže), zápisy starší než 100 let (narození) a 75 let (sňatky, úmrtí) | issue „Čtu: <archiv>/<kniha>“ (formulář „Čtu knihu“) | |
+| 1 | výběr knihy | 🧑 | podle oddílu [Výběr knihy](#výběr-knihy) | issue „Čtu: <archiv>/<kniha>“ | |
 | 2 | stažení, řádky, úseky písařů, podklady | 🤖 | `ocr.py priprav <kniha>` | `~/matriky-ocr/<kniha>/`: `useky.html`, `useky.tsv`, `ruce/<ruka>/prepis.html`, `arch_*.jpg` | stažení desítky minut, řádky 5 min / 130 snímků |
 | 3 | kontrola hranic písařů | 🧑 💬 | `useky.html`: je na hranici opravdu jiná ruka? Opravy v `useky.tsv` (sloupec `ruka` sloučí úseky, `od`/`do` posune hranici, `ladit`), pak `ocr.py archy <kniha> <ruka>` | potvrzené ruce | 10–20 min |
-| 4 | přepis 50 + 20 řádků každé ruky | 🧑 💬 | `prepis.html` v prohlížeči → tlačítko „Uložit prepis.tsv“; soubor patří do `ruce/<ruka>/` | `prepis.tsv` | 1–2 h člověk / 25–45 min Claude |
-| 5 | trénink, kontrola, čtení, zápis | 🤖 | `ocr.py dokonci <kniha> <ruka> --prepsal "<jméno>"` (s Claudem `"<jméno> + claude-opus-5-5/xhigh"`) | `knihy/<kniha>/ocr-pp6-…tsv` a položka v `kniha.yaml`; nebo „model nevede“ a nic se nezapíše | asi 1 h na 16 jádrech, 2 h na 4 |
+| 4 | přepis 50 + 20 řádků každé ruky | 🧑 💬 | `prepis.html` v prohlížeči (oddíl [Cesta 3](#cesta-3-jen-přepis-řádků)); `prepis.tsv` patří do `ruce/<ruka>/` | `prepis.tsv` | 1–2 h člověk / 25–45 min Claude |
+| 5 | trénink, kontrola, čtení, zápis | 🤖 | `ocr.py dokonci <kniha> <ruka> --prepsal "<jméno>"` | `knihy/<kniha>/ocr-pp6-…tsv` a položka v `kniha.yaml`; nebo „model nevede“ a nic se nezapíše | asi 1 h na 16 jádrech, 2 h na 4 |
 | 6 | zápisy přečtené při přepisu | 🧑 💬 | celé zápisy, které čtenář při přepisu přečetl, do `precteno.tsv` podle [README](README.md#precteno-tsv--zápisy-přečtené-očima) | nové řádky `precteno.tsv` | |
-| 7 | kontrola a odeslání | 🧑 | `python tools/kontrola.py`, pull request podle [CONTRIBUTING](CONTRIBUTING.md); do popisu ruce, přesnost z kontroly, model | pull request | |
+| 7 | odeslání | 🧑 | `python tools/kontrola.py`, pull request podle [CONTRIBUTING](CONTRIBUTING.md); do popisu ruce, přesnost z kontroly, model | pull request | |
 
 Každý krok jde přerušit a spustit znovu; hotové části se přeskočí. Stav knihy: `ocr.py stav <kniha>`.
 
-**Jaké písmo:** postup je ověřený na české kurzívě 17.–18. století (čtyři knihy z Plzeňska a východních Čech).
-Latinu, německý kurent a pozdější písmo zatím nikdo nezkusil; startovní model PP-OCRv6 umí 44 jazyků, takže by
-doladění mělo fungovat i tam – kontrola v kroku 5 ukáže, jestli model vede. Kdo to zkusí, napište výsledek do issue
-knihy. Hranice 100 a 75 let není o písmu: chrání žijící lidi a platí pro celý index.
-
 **Když model nevede** (krok 5 skončí bez zápisu): zkuste jiné tréninkové strany (`ocr.py archy` po úpravě
-`useky.tsv`), sloučení s podobnou rukou, nebo ruku nechte PERO. Model, který čte hůř než obecné modely, se do
-indexu nedává.
+`useky.tsv`), sloučení s podobnou rukou, nebo ruku nechte PERO.
 
-## Stažení podle archivu
+### Stažení podle archivu
 
-Pravidla [Ohleduplnosti k archivům](README.md#ohleduplnost-k-archivům) platí plně: celou knihu stahujte jen tehdy,
-když ji opravdu budete číst, a vždy přes `tools/scan/slusne.py`. Ověření „nejste robot“ nikdy neobcházejte.
+Skripty stahují přes `tools/scan/slusne.py`, který sám dodržuje limity archivů.
 
-| archiv | jak | kdo |
-|---|---|---|
-| Porta fontium (SOA Plzeň) | `ocr.py priprav` stáhne sám | 🤖 |
-| VČA (SOA Zámrsk) | `ocr.py priprav` stáhne sám (případně `--kod` a `--sign` z názvu souboru v ARON) | 🤖 |
-| eBadatelna SOA Praha | skriptům odpovídá 403: knihu otevřít v Chromu, do karty vložit [`tools/ocr/prohlizec.js`](tools/ocr/prohlizec.js), `stahniEbadatelna(<id>, <od>, <do>)` (15 s na snímek, Chrome se napoprvé zeptá na automatické stahování), pak `stahni.py soapraha/<id> <skeny> --ze-stazenych` a `ocr.py priprav <kniha> --bez-stazeni` | 🧑 🤖 |
-| Acta Publica (MZA) | jen jednotlivé snímky; po desítkách dotazů na dlaždice archiv blokuje IP. Celé knihy ne. | 🧑 |
-| ZA Opava, FamilySearch | ručně podle pravidel archivu, snímky pojmenované číslem (`0001.jpg`) do `~/matriky-ocr/<kniha>/skeny/`, pak `--bez-stazeni` | 🧑 |
-| DigiArchiv SOA Třeboň | ne: podmínky zakazují nástroje AI i hromadné stahování | – |
+| archiv | jak |
+|---|---|
+| [Porta fontium](https://www.portafontium.eu/) (SOA Plzeň) | `ocr.py priprav` stáhne sám |
+| [VČA – ARON](https://aron.vychodoceskearchivy.cz/) (SOA Zámrsk) | `ocr.py priprav` stáhne sám (případně `--kod` a `--sign` z názvu souboru snímku) |
+| [eBadatelna SOA Praha](https://ebadatelna.soapraha.cz/) | v Chromu: otevřít knihu, do karty vložit [`tools/ocr/prohlizec.js`](tools/ocr/prohlizec.js), `stahniEbadatelna(<id>, <od>, <do>)` (15 s na snímek; Chrome se napoprvé zeptá na automatické stahování), pak `stahni.py soapraha/<id> <skeny> --ze-stazenych` a `ocr.py priprav <kniha> --bez-stazeni` |
+| [Acta Publica](https://www.mza.cz/actapublica/) (MZA Brno) | v prohlížeči jen po jednotlivých snímcích (`stahniMza`); při rychlém stahování archiv dočasně blokuje IP |
+| [Digitální badatelna ZA Opava](https://digi.archives.cz/da/), [FamilySearch](https://www.familysearch.org/) | ručně; snímky pojmenované číslem (`0001.jpg`) do `~/matriky-ocr/<kniha>/skeny/`, pak `--bez-stazeni` |
+| [DigiArchiv SOA Třeboň](https://digi.ceskearchivy.cz/) | skripty ho nestahují |
 
-## Přepis řádků (role Čtenář)
+## Cesta 3: jen přepis řádků
 
 **Chcete přepisovat?** [Přihlaste se formulářem „Přepíšu řádky“](../../issues/new?template=prepisu-radky.yml), nebo si
 vyberte knihu, která čtenáře hledá: [knihy hledající čtenáře](../../issues?q=is%3Aissue+is%3Aopen+label%3A%22hled%C3%A1+%C4%8Dten%C3%A1%C5%99e%22).
 
-Dostanete soubor `prepis.html` (otevřete ho v prohlížeči, nic se neinstaluje). U každého řádku je výřez a pole:
+Dostanete soubor `prepis.html` (otevřete ho v prohlížeči, nic se neinstaluje). Nahoře jsou dva vzorové řádky,
+jeden přepsaný správně a jeden s chybou, kterou si můžete zkusit opravit. U každého řádku knihy je výřez a pole:
 
 - přepište doslovně, jak je napsáno: stará ortografie (w, g za j, y, ss, cz, rz, au), velká a malá písmena
   a interpunkce podle rukopisu; zkratky nerozvádějte a pište i s tečkou; dlouhé s jako „s“; dělicí znaménko na
   konci řádku vynechte;
 - co nepřečtete jistě, označte „nejisté“ a do poznámky napište proč; řádek s přeškrtnutým nebo cizím textem nebo
   špatně vyříznutý označte „vyřadit“;
-- práce se ukládá průběžně v prohlížeči; hotovou uložte tlačítkem „Uložit prepis.tsv“ a pošlete zpět (příloha
-  v issue knihy, zabalená do zipu). Tlačítkem „načíst“ otevřete i rozpracovaný nebo Claudův přepis k opravě.
+- práce se ukládá průběžně v prohlížeči; hotovou uložte tlačítkem „Uložit prepis.tsv“ a přiložte do issue knihy
+  (zabalenou do zipu). Tlačítkem „načíst“ otevřete i rozpracovaný nebo Claudův přepis k opravě.
 
-Výřezy řádků jsou ze skenů archivu a slouží jen k přepisu pro tento index; dál je nešiřte.
+Trénink a čtení zbytku knihy pak provede ten, kdo knihu připravil (cesta 1 nebo 2). Chystáme, aby to šlo
+automaticky na GitHubu, bez cizího počítače.
 
-## Předávání mezi rolemi
+## Předávání mezi cestami
 
-Vše běží přes issue „Čtu: <archiv>/<kniha>“: majitel počítače tam napíše, které ruce hledají čtenáře, přidá štítek
-„hledá čtenáře“ a přiloží zip s `prepis.html`; čtenář přiloží zip s hotovým `prepis.tsv`; výsledek přijde jako pull
-request s `Closes #<issue>`.
-Model ruky (`ruce/<ruka>/model.safetensors`, 13 MB) a `prepis.tsv` si nechte; správce o ně může požádat, protože
-jsou startem pro další knihy.
+Vše běží přes issue „Čtu: <archiv>/<kniha>“: kdo knihu připravil, napíše tam, které ruce hledají čtenáře, přidá
+štítek „hledá čtenáře“ a přiloží zip s `prepis.html`; čtenář přiloží zip s hotovým `prepis.tsv`; výsledek přijde jako
+pull request s `Closes #<issue>`. Model ruky (`ruce/<ruka>/model.safetensors`, 13 MB) a `prepis.tsv` si nechte;
+jsou startem pro další knihy a správce indexu o ně může požádat.
+
+## Jaké písmo
+
+Postup je ověřený na české kurzívě 17.–18. století (čtyři knihy z Plzeňska a východních Čech). Latinu, německý
+kurent a pozdější písmo zatím nikdo nezkusil; startovní model PP-OCRv6 umí 44 jazyků, takže by doladění mělo
+fungovat i tam – kontrola v kroku 5 ukáže, jestli model vede. Kdo to zkusí, napište výsledek do issue knihy.
 
 ## Kontrola mimo vaše počítače
 

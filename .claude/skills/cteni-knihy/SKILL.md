@@ -48,11 +48,13 @@ Odeslání výsledku (pull request) potvrzuje člověk vždy.
 
 ## 3. Výběr knihy
 
-- Česká kurzíva 17.–18. století. Latinu a kurent model nezkoušel; ty nech PERO.
-- Nic mladšího než 100 let u narození a 75 let u sňatků a úmrtí (AGENTS.md).
+- Knihu vybírá člověk, obvykle podle vesnice svého rodu; Claude ji jen navrhne, když o to požádá.
 - Kniha ještě nemá čtení `ocr-pp6-…` v `kniha.yaml` a nikdo ji nečte: `gh issue list --repo pe-pan/matriky-index
   --search "Čtu: <archiv>/<kniha>"`. Nabídni založení issue „Čtu: <archiv>/<kniha>“ (se souhlasem).
-- Archiv musí dovolovat stažení (oddíl 4). Kniha v archivu, který nejde, je kniha pro PERO nebo pro čtení očima.
+- Ověřeno na české kurzívě 17.–18. století; latina a kurent nejsou vyzkoušené. Kontrola v oddílu 7 ukáže, jestli
+  model vede; výsledek zapiš do issue knihy.
+- Kniha, kterou index ještě nemá: založ `knihy/<archiv>/<kniha>/kniha.yaml` podle AGENTS.md („Nová kniha“).
+- Do indexu se zapisuje jen to, co dovolují pravidla AGENTS.md; skripty sami dodržují limity archivů.
 
 ## 4. Stažení skenů
 

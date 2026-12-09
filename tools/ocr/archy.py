@@ -105,22 +105,50 @@ for r, ucel in polozky:
         f'<label><input type="checkbox" class="n"> nejisté</label> '
         f'<label><input type="checkbox" class="v"> vyřadit (škrt, cizí text, špatný výřez)</label> '
         f'<input class="p" placeholder="poznámka"></div>')
+
+
+def vzor(jmeno):
+    return base64.b64encode((Path(__file__).resolve().parent / "vzor" / jmeno).read_bytes()).decode()
+
+
+# Vzory z Malého Boru 02: první přepsaný správně, druhý převedený do dnešní češtiny k opravě.
+VZOR_SPRAVNE = "ditie Dorotha, Bartholomiege Kossnarze, zewsy"
+VZOR_CIL = "Trzebomyslyczkeho, a Dorothy Mž. geho. Kmotrowe"
+VZOR_CHYBA = "Třebomyslického, a Doroty manželky jeho. Kmotrové"
 stranka = f"""<!doctype html><meta charset="utf-8"><title>Přepis řádků – ruka {html.escape(a.ruka)}</title>
 <style>body{{font-family:sans-serif;margin:16px;max-width:1150px}}.r{{margin:14px 0;padding-bottom:8px;
 border-bottom:1px solid #ddd}}img{{max-width:100%;display:block}}.t{{width:100%;font-size:18px;padding:4px;
-margin:4px 0}}.p{{width:60%}}.id{{color:#777;font-size:12px}}button{{font-size:16px;padding:6px 14px}}</style>
+margin:4px 0}}.p{{width:60%}}.id{{color:#777;font-size:12px}}button{{font-size:16px;padding:6px 14px}}
+.vzor{{background:#f6f8fa;border:1px solid #d0d7de;padding:8px 12px;margin:12px 0}}.ok{{color:#1a7f37}}
+.chyba{{color:#cf222e}}</style>
 <h1>Přepis řádků – ruka {html.escape(a.ruka)}</h1>
 <p>Přepište každý řádek přesně, jak je napsán: stará ortografie (w, g za j, y, ss, cz, rz), velká a malá písmena
 a interpunkce podle rukopisu, zkratky nerozvádějte a pište i s tečkou, dlouhé s jako „s“, dělicí znaménko na konci
 řádku vynechte. Co nepřečtete jistě, označte „nejisté“ a do poznámky napište proč. Řádek, ve kterém je přeškrtnutý
 nebo cizí text nebo který je špatně vyříznutý, označte „vyřadit“. Rozpracovaný přepis se ukládá v tomto
 prohlížeči; hotový uložte tlačítkem a soubor <b>prepis.tsv</b> pošlete dál.</p>
+<div class="vzor"><b>Vzor</b> (z jiné knihy, do přepisu se neukládá)
+<img src="data:image/png;base64,{vzor('spravne.png')}">
+<input class="t" value="{VZOR_SPRAVNE}" readonly>
+<div class="ok">✓ Správně: slova jsou přepsaná tak, jak je písař napsal (ditie, Bartholomiege, Kossnarze, zewsy dohromady).</div>
+<img src="data:image/png;base64,{vzor('chyba.png')}">
+<input class="t" id="vzor" value="{VZOR_CHYBA}" spellcheck="false">
+<div id="vzorZprava" class="chyba">✗ Tento řádek je převedený do dnešní češtiny. Přepisujte doslova: rz místo ř, y místo
+i, g místo j, w místo v, zkratku „Mž.“ nerozvádějte. Zkuste ho opravit.</div></div>
 <button onclick="ulozit()">Uložit prepis.tsv</button>
 <label> nebo načíst rozpracovaný prepis.tsv (třeba přepis Clauda k opravě):
 <input type="file" accept=".tsv,.txt" onchange="nacist(this.files[0])"></label>
 {''.join(radky_html)}
 <button onclick="ulozit()">Uložit prepis.tsv</button>
 <script>
+// vzor se hodnotí jen podle písmen: interpunkce a mezery v přepisu kontroly nikdo neověřil
+const pismena = s => s.toLowerCase().replace(/[^\\p{{L}}]/gu, "");
+const VZOR_CIL = {json.dumps(VZOR_CIL, ensure_ascii=False)};
+document.getElementById("vzor").addEventListener("input", e => {{
+  const z = document.getElementById("vzorZprava");
+  if (pismena(e.target.value) === pismena(VZOR_CIL)) {{ z.className = "ok"; z.textContent = "✓ Správně, takhle se přepisuje."; }}
+  else {{ z.className = "chyba"; z.textContent = "✗ Ještě ne: přepisujte doslova, jak je napsáno (rz, y, g, w, zkratka Mž.)."; }}
+}});
 const KLIC = "prepis-" + {json.dumps(a.ruka)} + "-" + location.pathname;
 const radky = [...document.querySelectorAll(".r")];
 function stav() {{ return radky.map(r => ({{id: r.dataset.id, ucel: r.dataset.ucel,
