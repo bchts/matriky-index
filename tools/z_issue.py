@@ -20,7 +20,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 KNIHY = ROOT / "knihy"
-HLAVICKA = ["snimek", "datum", "typ", "obec", "osoby", "ostatni", "jistota", "cetl", "odkaz"]
+HLAVICKA = ["snimek", "datum", "typ", "obec", "osoby", "ostatni", "jistota", "cetl", "odkaz", "text"]
 POLE_ZAPISY = "Knihy a zápisy"
 POLE_CETL = "Kdo a čím četl"
 MAX_ZAPISU = 10000
@@ -107,9 +107,9 @@ def nacti(zapisy, znamo):
                 continue
             if kniha is None:
                 chyby.append(f"řádek {n}: zápis bez knihy – nad zápisy patří řádek s odkazem na knihu")
-            elif len(bunky) != 7:
-                chyby.append(f"řádek {n}: {len(bunky)} sloupců místo 7 (snimek, datum, typ, obec, osoby, ostatni, "
-                             f"jistota): {radek[:80]}")
+            elif len(bunky) not in (7, 8):
+                chyby.append(f"řádek {n}: {len(bunky)} sloupců místo 7 nebo 8 (snimek, datum, typ, obec, osoby, "
+                             f"ostatni, jistota, doslovný text): {radek[:80]}")
             else:
                 kniha["radky"].append([b.strip() for b in bunky])
             continue
@@ -174,7 +174,10 @@ def zapis(knihy, cetl, cislo):
             obsah = tsv.read_text(encoding="utf-8")
             if not obsah.endswith("\n"):
                 obsah += "\n"
-            obsah += "".join("\t".join(r + [cetl, ""]) + "\n" for r in nove)
+            bez_textu = "\t".join(HLAVICKA[:-1]) + "\n"
+            if any(len(r) > 7 for r in nove) and obsah.startswith(bez_textu):
+                obsah = "\t".join(HLAVICKA) + "\n" + obsah[len(bez_textu):]
+            obsah += "".join("\t".join(r[:7] + [cetl, ""] + r[7:]).rstrip("\t") + "\n" for r in nove)
             tsv.write_text(obsah, encoding="utf-8", newline="\n")
         vysledek[(k["archiv"], k["kniha"])] = (len(nove), len(k["radky"]) - len(nove))
     return vysledek

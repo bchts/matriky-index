@@ -25,7 +25,9 @@ pull requestu, který knihu dočte, napište `Closes #<číslo issue>`; GitHub i
 - `precteno.tsv` – zápisy přečtené očima, jeden řádek na zápis, doslovně, nejistá místa s `[?]`; formát v
   [README](README.md#precteno-tsv--zápisy-přečtené-očima). Do `cetl` napište, kdo četl a kdy, např.
   `Jan Novák 2026-11-05`; s jazykovým modelem i jeho id a effort, např.
-  `Jan Novák + claude-opus-5-5/xhigh 2026-11-05` (viz [Kdo četl](README.md#kdo-četl)).
+  `Jan Novák + claude-opus-5-5/xhigh 2026-11-05` (viz [Kdo četl](README.md#kdo-četl)). Když můžete, přidejte
+  do sloupce `text` celý zápis doslovně s koncem každého řádku značeným `|`: pomůže doladit model na ruku písaře
+  a přečíst zbytek knihy ([CTENI-KNIHY.md](CTENI-KNIHY.md)). U čtení jazykovým modelem je `text` povinný.
 - `ocr-pero.tsv`, `stranky.tsv` – strojový text z PERO; postup v [PERO.md](PERO.md). Strojový text z jiného
   nástroje nebo modelu (Transkribus, ScribbleSense) jako další čtení `ocr-<cteni>.tsv` a `stranky-<cteni>.tsv` vedle
   něj – stávající čtení se nemaže ani nepřepisuje; nástroj, model, nastavení a snímky do `ocr` v `kniha.yaml`.

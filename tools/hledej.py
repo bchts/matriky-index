@@ -189,7 +189,9 @@ def main():
         stavy = {k: st for k, (_, st, _) in skupiny_cteni(rows).items()}
         for row in rows:
             st = stavy[(row["snimek"], row["datum"], row.get("typ", ""))]
-            text = " | ".join(row.get(k, "") for k in ("datum", "typ", "obec", "osoby", "ostatni"))
+            text = " | ".join(row.get(k) or "" for k in ("datum", "typ", "obec", "osoby", "ostatni"))
+            if row.get("text"):
+                text += f" | „{row['text']}“"
             entries.setdefault((row["snimek"], row["datum"]), text)
             villages.setdefault((row["snimek"], row["datum"]), row.get("obec", ""))
             note = "".join(f" [výklad: {v['udaj']} „{v['napsano']}“ → „{v['spravne']}“]"

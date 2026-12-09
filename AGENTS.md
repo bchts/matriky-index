@@ -25,6 +25,10 @@ skončilo i v původním repozitáři, ne jen v tomto klonu. Postupuj takto.
   názvem, `jistota` vysoká/střední/nízká, `cetl` = jméno uživatele (zeptej se ho, jak chce být
   uveden) + id modelu a effort + datum, např. `Jan Novák + claude-opus-5-5/xhigh 2026-11-05`. Effort je v záznamu
   sezení Claude Code (`~/.claude/projects/<projekt>/<sezení>.jsonl`, pole `effort`); samotné „Claude“ kontrola odmítne.
+- Do sloupce `text` vždy napiš celý zápis doslovně, jak ho písař napsal: bez převodu do dnešního pravopisu, zkratky
+  nerozvedené, `[?]` u nejistého, `…` u nepřečteného, konec každého řádku zápisu `|` (rozdělené slovo `Gete|nowicz`).
+  Pravidla jsou v README u `precteno.tsv`; soubor s hlavičkou bez `text` dostane `text` na konec hlavičky. Text slouží
+  k doladění čtecího modelu na ruku písaře, proto nesmí nic opravovat ani doplňovat.
 - Nová kniha: `kniha.yaml` s poli `archiv`, `kniha`, `nazev`, `url`, `roky`, `farnost`, `obsah`; `mapa`, pokud knihu má
   Mapa matrik.
 - Strojový text z PERO importuj nástrojem `tools/pero_import.py`; popis exportu (`import` s prefixem a dělitelem,

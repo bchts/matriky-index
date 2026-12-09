@@ -218,6 +218,16 @@ první řádek hlavička:
 | jistota | `vysoká`, `střední`, `nízká` (smí následovat vysvětlení v závorce); nejisté čtení v textu značit `[?]` |
 | cetl | kdo a kdy: jazykový model jako `model/effort datum` (`claude-sonnet-5-5/xhigh 2026-11-03`, ověření `…, ověřil claude-opus-5-5/xhigh 2026-11-04`), člověk jménem a datem (viz [Kdo četl](#kdo-četl)) |
 | odkaz | volitelně odkaz na zpracovaný záznam jinde (např. v rodokmenu) |
+| text | volitelně celý zápis doslovně, viz níže; povinně u zápisů přečtených jazykovým modelem |
+
+Sloupec `text` je doslovné znění celého zápisu, znak po znaku, jak je napsaný: bez převodu do dnešního pravopisu
+(`cz`, `rz`, `w`, `g` za j, `y`, `ss` zůstanou), zkratky nerozvedené a s tečkou (`Mž.`, `Pokrz.`), dlouhé s jako `s`,
+nejistá místa `[?]`, nepřečtené kusy `…`. **Konec každého řádku zápisu se značí `|`** (bez mezer kolem); slovo
+rozdělené na dva řádky se píše s `|` uprostřed (`Gete|nowicz`) a dělicí znaménko se vynechá. Podle `|` se zápis spáruje
+s řádky skenu, takže každý takový zápis poslouží i k doladění čtecího modelu na ruku písaře
+([CTENI-KNIHY.md](CTENI-KNIHY.md)), a `tools/hledej.py` v něm najde i jména, která `osoby` a `ostatni` vynechávají.
+Hlavička bez `text` platí také; kdo do takového souboru přidává první zápis s textem, připíše `text` na konec hlavičky. Prázdné
+poslední sloupce (`odkaz`, `text`) smí v řádku chybět.
 
 ## vyklad.tsv – chyby písaře
 

@@ -18,8 +18,8 @@ body:
         Na samostatný řádek odkaz na knihu na portálu archivu; u knihy, která v indexu ještě není, za něj název
         a roky. Pod něj zápisy té knihy, jeden na řádek, sloupce oddělené tabulátorem (tabulka zkopírovaná
         z Excelu): snímek, datum, typ (N/O/Z/P/S/K/J), obec a číslo domu, osoby, ostatní, jistota
-        (vysoká/střední/nízká). Pak další kniha a její zápisy. Nejistá místa označte [?]. Formát sloupců je
-        v README (precteno.tsv).
+        (vysoká/střední/nízká) a volitelně doslovný text celého zápisu, konec každého řádku zápisu značený |.
+        Pak další kniha a její zápisy. Nejistá místa označte [?]. Formát sloupců je v README (precteno.tsv).
       placeholder: "https://ebadatelna.soapraha.cz/d/4478/ Bykáň 35, N 1784–1883\n78R\t1815-09-24\tN\tKřesetice 24\tdítě: Antonín; otec: Josef Polák, familiant; matka: Anna\tkmotři Jan Kříž[?] a Anna Kovinická[?]\tstřední\nhttps://www.mza.cz/actapublica/matrika/detail/5136\n333L\t1839-07-01\tN\tVacenovice 74\tdítě: Peter; otec: Joseph Domanský; matka: Josepha\tkmotři Karl Joch, Barbara\tvysoká"
     validations:
       required: true

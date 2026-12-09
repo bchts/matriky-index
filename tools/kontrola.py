@@ -28,7 +28,7 @@ from cteni import MODEL_EFFORT, PRODUKT, ctenar, kdo_cetl, lide_v_cetl, muzske_j
 ROOT = Path(__file__).resolve().parent.parent
 KNIHY = ROOT / "knihy"
 HLAVICKY = {
-    "precteno.tsv": ["snimek", "datum", "typ", "obec", "osoby", "ostatni", "jistota", "cetl", "odkaz"],
+    "precteno.tsv": ["snimek", "datum", "typ", "obec", "osoby", "ostatni", "jistota", "cetl", "odkaz", "text"],
     "ocr-pero.tsv": ["snimek", "soubor", "strana", "radek", "x", "y", "sirka", "vyska", "jistota", "text"],
     "stranky.tsv": ["snimek", "soubor", "sirka_obrazku", "vyska_obrazku", "radku"],
     "opravy.tsv": ["snimek", "soubor", "strana", "x", "y", "sirka", "vyska", "puvodne", "spravne", "kdo", "jistota"],
@@ -50,6 +50,9 @@ LHUTA = {"N": 100, "S": 100, "O": 75, "Z": 75}
 # Soubory, ve kterých se cizí řádky nesmí mazat ani měnit. Strojová čtení (ocr-*.tsv) se nepřepisují jinými nástroji:
 # každé čtení má vlastní soubor a import ho přepíše jen celé, novým exportem téhož čtení.
 NEPREPISOVAT = ("precteno.tsv", "opravy.tsv", "vyklad.tsv")
+# Sloupec text (doslovné znění zápisu) je volitelný: hlavička bez něj platí také a smí se o něj rozšířit.
+HLAVICKA_BEZ_TEXTU = "\t".join(HLAVICKY["precteno.tsv"][:-1])
+HLAVICKA_S_TEXTEM = "\t".join(HLAVICKY["precteno.tsv"])
 # Doklad výkladu: zápis v precteno.tsv, „<archiv>/<kniha>/<snimek> <datum> (popis)“; víc dokladů oddělených „; “.
 DOKLAD = re.compile(r"^([^/\s]+)/([^/\s]+)/([^/\s]+) (\S+)(?: \((.+)\))?$")
 # Výklad s nízkou jistotou je domněnka, ne doložená chyba písaře.
@@ -386,17 +389,24 @@ def kontrola_tsv(p, hlavicka, h, pridane=None):
     if not radky:
         h.chyba(rel(p), "prázdný soubor")
         return
+    if p.name == "precteno.tsv" and radky[0] == hlavicka[:-1]:
+        hlavicka = hlavicka[:-1]
     if radky[0] != hlavicka:
         h.chyba(rel(p), "hlavička musí být: " + "\t".join(hlavicka))
         return
+    # Prázdné poslední sloupce smí chybět: odkaz, v precteno.tsv i text.
+    nejmene = 8 if p.name == "precteno.tsv" else len(hlavicka) - 1
     letos = datetime.date.today().year
     for i, r in enumerate(radky[1:], start=2):
         kde = f"{rel(p)}:{i}"
         if not any(r):
             continue
-        # Prázdný poslední sloupec (odkaz) smí chybět.
-        if len(r) not in (len(hlavicka), len(hlavicka) - 1):
-            h.chyba(kde, f"{len(r)} sloupců místo {len(hlavicka)} (oddělovač je tabulátor)")
+        if not nejmene <= len(r) <= len(hlavicka):
+            if p.name == "precteno.tsv" and len(r) == len(hlavicka) + 1:
+                h.chyba(kde, "10. sloupec je doslovný text zápisu: hlavička pak musí být "
+                             + HLAVICKA_S_TEXTEM.replace("\t", " "))
+            else:
+                h.chyba(kde, f"{len(r)} sloupců místo {len(hlavicka)} (oddělovač je tabulátor)")
             continue
         if p.name in NEPREPISOVAT and (i in pridane or not pridane_rezim):
             if m := next(filter(None, (OSOBNI.search(c) for c in r)), None):
@@ -425,6 +435,9 @@ def kontrola_tsv(p, hlavicka, h, pridane=None):
             h.varuj(kde, "prázdné osoby")
         if i in pridane:
             kontrola_pridaneho(kde, typ, datum, obec, jistota, h)
+            text = r[9] if len(r) > 9 else ""
+            if len(text) > 100 and "|" not in text:
+                h.varuj(kde, "doslovný text bez konců řádků – konec každého řádku zápisu se značí „|“")
         elif jistota and not jistota.startswith(JISTOTA):
             h.varuj(kde, f"jistota „{jistota}“ nezačíná vysoká/střední/nízká")
         rok = rok_udalosti(datum)
@@ -470,6 +483,9 @@ def projdi_diff(zaklad, h):
     odebrane, nove = [], []
 
     def uzavri_usek():
+        if (Path(soubor).name == "precteno.tsv" and odebrane[:1] == [HLAVICKA_BEZ_TEXTU]
+                and nove[:1] == [HLAVICKA_S_TEXTEM]):
+            del odebrane[0], nove[0]
         doplnene = []
         if odebrane and len(odebrane) == len(nove) and Path(soubor).name == "precteno.tsv":
             doplnene = [doplnena_poznamka(a, b) for a, b in zip(odebrane, nove)]
