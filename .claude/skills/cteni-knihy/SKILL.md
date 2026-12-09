@@ -52,8 +52,9 @@ Odeslání výsledku (pull request) potvrzuje člověk vždy.
 - Kniha ještě nemá čtení `ocr-pp6-…` v `kniha.yaml` a nikdo ji nečte: `gh issue list --repo pe-pan/matriky-index
   --search "Čtu: <archiv>/<kniha>"`. Nabídni založení issue „Čtu: <archiv>/<kniha>“ (se souhlasem).
 - Ověřeno na české kurzívě 17.–18. století a na latině 18. století (Deštné 24-4: souvislý text o 6 bodů znaků lépe
-  než startovní model; úhlednou ruku v tabulce čte už startovní model kolem 90 % a doladění přidá málo); kurent
-  vyzkoušený není. Kontrola v oddílu 7 ukáže, jestli model vede; výsledek zapiš do issue knihy.
+  než startovní model; úhlednou ruku v tabulce čte už startovní model kolem 90 % a doladění přidá málo). Na německém
+  kurentu (Rokytnice 138-11, tabulka) doladěný model na 45 řádcích nevedl: 63,1 % proti TužkaOCR 63,8 % a PERO
+  65,8 %; kurent zatím nechte PERO. Kontrola v oddílu 7 ukáže, jestli model vede; výsledek zapiš do issue knihy.
 - Kniha, kterou index ještě nemá: založ `knihy/<archiv>/<kniha>/kniha.yaml` podle AGENTS.md („Nová kniha“).
 - Do indexu se zapisuje jen to, co dovolují pravidla AGENTS.md; skripty sami dodržují limity archivů.
 
@@ -80,7 +81,12 @@ Skeny se jmenují číslem snímku (`0207.jpg`) a leží v `<prace>/skeny/`. Sta
    Jde přerušit a spustit znovu.
 2. Hranice ověř vždy, styl je jen návrh: na Litomyšli s λ 10000 slil čtyři ruce do jednoho úseku. Claude prohlédne
    `hranice/hranice_*.jpg` (u každé hranice v `useky.tsv` 3 řádky před a 3 po, dvě hranice na obrázek) a podle tvarů
-   písmen rozhodne, jestli jde o jinou ruku. Úsek o pár desítkách řádků bývá prosáklý text z rubu nebo nadpis. Oprava: v `useky.tsv` přejmenuj `ruka` (sloučení), posuň `od`/`do` (id řádků), `ladit` ano/ne.
+   písmen rozhodne, jestli jde o jinou ruku. Úsek o pár desítkách řádků bývá prosáklý text z rubu nebo nadpis.
+   Obrázky ukážou jen hranice, které stroj našel, ne jinou ruku uvnitř úseku. V knize řazené po obcích (každý oddíl
+   začíná znovu prvním rokem) se písaři střídají v každém oddílu znovu: v Rokytnici 138-11 (VČA) skryl úsek faráře
+   Schmida pět oddílů starší ruky. Napoví hustota řádků, kterou `priprav` vypíše u `radky.py` (snímek, řádků vlevo,
+   vpravo; starší ruka 130–180 řádků na stranu, Schmid 55–90), a roky stran; podezřelé snímky otevře agent celé.
+   Oprava: v `useky.tsv` přejmenuj `ruka` (sloučení), rozděl úsek, posuň `od`/`do` (id řádků), `ladit` ano/ne.
    Po změně `python tools/ocr/ocr.py archy <archiv>/<kniha> <ruka>`.
 3. Ruka na tréninkových a kontrolních stranách (`archy.py` je vypíše) musí být táž; jinak vyber jiné strany.
 4. Ne každou ruku má smysl dolaďovat. `priprav` po úsecích nechá startovní model přečíst 3 strany každé ruky
@@ -88,7 +94,7 @@ Skeny se jmenují číslem snímku (`0207.jpg`) a leží v `<prace>/skeny/`. Sta
    s doporučením „bez tréninku“ (shoda aspoň 85 %) se nepřepisuje, přečte ji startovní model:
    `ocr.py dokonci <archiv>/<kniha> <ruka> --bez-treninku` (čtení `ocr-pp6start-…`). Hranice je z Deštného 24-4:
    shoda 86 % = startovní model 89,8 % znaků, doladění přidalo 0,8 bodu; shoda 74 % = start 82,6 %, doladění
-   +5,8 bodu; shoda 73 % = start 75,5 %, doladění +13,1 bodu. Ušetří to celý přepis ruky (5–9 USD). Po opravě `useky.tsv` spusť shodu znovu:
+   +5,8 bodu; shoda 73 % = start 75,5 %, doladění +13,1 bodu. Ušetří to celý přepis ruky (5–9 USD). Po opravě `useky.tsv` spusť shodu znovu (počítá jen ruce s `ladit` ano):
    `python tools/ocr/shoda.py <pracovní složka knihy> <startovní model>`.
 
 ## 6. Přepis řádků
@@ -108,6 +114,8 @@ Pravidla přepisu (stejná pro člověka i Clauda):
 - latina: u/v, i/j/y a ij jak jsou psané (Vxor, Antonij), spřežka æ a e s ocáskem ę jak jsou psané, nadepsaná písmena
   do řádku (Stæ), zkracovací čárku a kličku za zkratkou vynechat (oes, hort:), et-značku psát et, přízvuky ponechat
   (Deschnâ, quòd);
+- němčina (kurent): ß jako ß, přehlásky jen napsané, oblouček nad u nepsat, čárku zdvojení nad m a n vynechat
+  (jedno písmeno, jak je napsané), slova psaná latinkou bez označení, dělicí znaménko `=` vynechat;
 - zkratky nerozvádět, přepsat i s tečkou; dlouhé s jako „s“; dělicí znaménko na konci řádku vynechat;
 - bez závorek a otazníků v textu; nejisté místo → `jistota nejistá` a poznámka; škrt, dva řádky v jednom výřezu,
   cizí text nebo useknuté písmeno ve výřezu → `vyradit ano`. Výřez, který začíná nebo končí čistě mezi písmeny
@@ -160,6 +168,9 @@ tokenů, 3,2 USD, 11 min; souvislý text (70 řádků, 30 obrázků) 9,2 milionu
 ubrali na plánu Team asi 1 bod týdenního a 9 bodů pětihodinového limitu. Hlavní sezení (výběr knihy, hranice,
 zadání, kontrola, k tomu opravy nástrojů) spotřebovalo 33 milionů tokenů, 10 USD. Třetí ruka téže knihy podle zásad
 níže: agent 12,2 milionu, 5,8 USD, 22 min (79 volání, 30 obrázků), hlavní sezení jen 2,5 milionu, 1,2 USD (22 volání).
+Kurent (Rokytnice 138-11, 12/2026) s agentem na effortu high a obrázky po několika: přepis 70 řádků 1,1 milionu,
+1,7 USD, 8 min (10 volání, 17 obrázků); kontrola hranic agentem 1,3 milionu, 1,15 USD; hlavní sezení 8,4 milionu,
+3,15 USD (53 volání, nejvíc výběr knihy z výpisů indexu). Limit Team: pětihodinový +2 body, týdenní +1 bod.
 Každé volání znovu čte celý kontext sezení (na začátku asi 90 tisíc tokenů, s každým souborem, obrázkem a výpisem
 roste), takže hlavní sezení drž štíhlé:
 - kód nástrojů nečti, stačí `--help` a tento skill;

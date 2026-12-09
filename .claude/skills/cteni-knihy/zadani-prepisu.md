@@ -39,7 +39,9 @@ Pravidla přepisu:
   nevíš, piš e), přízvuky ponechej (Deschnâ, quòd);
 - zkratky nerozváděj, přepiš je i s tečkou nebo dvojtečkou (Lev:, Test:, Mž.); nadepsaná písmena piš do řádku
   (Stæ); zkracovací čárku a kličku za zkratkou vynech; et-značku piš et;
-- dlouhé s jako s, ß jako ß, přehlásky jen tam, kde jsou napsané; dělicí znaménko na konci i na začátku řádku vynech;
+- dlouhé s jako s, ß jako ß, přehlásky jen tam, kde jsou napsané; kurent: oblouček nad u nepiš (prosté u), čárku
+  zdvojení nad m a n vynech a piš jedno písmeno, slova psaná latinkou piš bez označení; dělicí znaménko (v kurentu
+  `=`) na konci i na začátku řádku vynech;
   čísla a data číslicemi, jak jsou; text z okraje, je-li ve výřezu, tam, kde leží (zleva doprava);
 - bez závorek a otazníků v textu. Nejisté místo → `nejistá` a do poznámky proč. Řádek s jedním sporným písmenem
   smí do tréninku: `jistá` a sporné písmeno do poznámky;
