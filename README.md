@@ -91,6 +91,9 @@ knihy/<archiv>/<kniha>/
   snimky.tsv      jen Porta fontium: snímek (pořadí na portálu) a soubor obrázku; z tools/scan/pf_snimky.py
   opravy.tsv      opravy strojového čtení (viz Vrstvy a opravy)
   vyklad.tsv      chyby písaře doložené jinými zápisy (formát níže)
+  doladeni.tsv    pokusy o doladění čtecího modelu na ruku písaře (tools/ocr, CTENI-KNIHY.md), i neúspěšné:
+                  datum, ruka, úseky, řádků tréninku a kontroly, přesnost znaků doladěného a startovního modelu,
+                  TužkyOCR a jiných čtení, náskok, výsledek (zapsáno, nevede, bez tréninku), čtení, kdo přepsal
 knihy/testy/      pokusná OCR (výřezy)
 ciselniky/        části obcí z RÚIAN (okres stejnojmenných obcí pro web), převzato z Mapy matrik
 tools/

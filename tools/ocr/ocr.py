@@ -26,7 +26,7 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # konzole Windows neumí češtinu v cp1252
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from spolecne import INDEX, OCR, Stav, bez_uspani, prace, python_pro, spust  # noqa: E402
+from spolecne import INDEX, OCR, Stav, bez_uspani, prace, python_pro, spust, zapis_doladeni  # noqa: E402
 
 
 def koren(a):
@@ -144,12 +144,37 @@ def cist_a_zapsat(a, d, model, nazev, *volby):
                    env=dict(os.environ, PYTHONUTF8="1"))
 
 
+def pokus(a, d, vysledek, cteni="", poznamka=""):
+    """Zapíše pokus o ruku do doladeni.tsv knihy (i neúspěšný), aby další čtenář věděl, co se zkoušelo."""
+    import csv
+    from datetime import date
+    ruka = d / "ruce" / a.ruka
+    useky = [u for u in csv.DictReader(open(d / "useky.tsv", encoding="utf-8"), delimiter="\t") if u["ruka"] == a.ruka]
+    pj = ruka / "presnost.json"
+    p = json.loads(pj.read_text(encoding="utf-8")) if pj.exists() else {}
+    pr = p.get("presnost", {})
+    jina = "; ".join(f"{k} {v}" for k, v in pr.items() if k not in ("model", "start", "tz"))
+    zapis_doladeni(a.kniha, {
+        "datum": date.today().isoformat(), "ruka": a.ruka,
+        "useky": "; ".join(f"{u['od'][:4].lstrip('0')}{u['od'][4]}–{u['do'][:4].lstrip('0')}{u['do'][4]}" for u in useky),
+        "trenink": len(list((ruka / "trenink").glob("*.gt.txt"))) if vysledek != "bez tréninku" else "",
+        "kontrola": p.get("radku", ""), "doladeny": "" if vysledek == "bez tréninku" else pr.get("model", ""),
+        "startovni": pr.get("start", ""), "tuzka": pr.get("tz", ""), "jina_cteni": jina,
+        "naskok": "" if vysledek == "bez tréninku" else p.get("naskok", ""), "vysledek": vysledek, "cteni": cteni,
+        "prepsal": a.prepsal or "", "poznamka": poznamka})
+
+
 def dokonci(a):
     d = prace(a.kniha, koren(a))
     ruka = d / "ruce" / a.ruka
     if a.bez_treninku:
         nazev = a.nazev or f"pp6start-{Path(a.kniha).name[:12].lower()}-{a.ruka}"
         cist_a_zapsat(a, d, start_model(a), nazev, "--bez-treninku")
+        import csv
+        shoda = {r["ruka"]: r["shoda"] for r in csv.DictReader(open(d / "shoda.tsv", encoding="utf-8"), delimiter="\t")} \
+            if (d / "shoda.tsv").exists() else {}
+        pokus(a, d, "bez tréninku", f"ocr-{nazev}.tsv",
+              f"shoda startovního modelu s TužkouOCR {shoda[a.ruka]} %" if shoda.get(a.ruka) else "")
         Stav(d)[f"ruka {a.ruka}"] = {"nazev": nazev, "bez_treninku": True}
         print(f"\nhotovo: čtení ruky {a.ruka} startovním modelem je v knihy/{a.kniha}/ocr-{nazev}.tsv; zkontrolujte "
               "a pošlete pull request")
@@ -169,15 +194,18 @@ def dokonci(a):
                         str(INDEX / "knihy" / a.kniha), "--min-naskok", str(a.min_naskok)],
                        env=dict(os.environ, PYTHONUTF8="1"))
     if r.returncode == 3 and not a.presto:
+        pokus(a, d, "nevede")
         p = json.loads((ruka / "presnost.json").read_text(encoding="utf-8"))["presnost"]
         start_vede = p.get("start", 0) >= max(v for c, v in p.items() if c != "model")
-        sys.exit("model nevede; zkuste jiné řádky tréninku (ocr.py archy) nebo ruku nechte PERO a Tužce"
+        sys.exit("model nevede (zapsáno do doladeni.tsv, commitněte ho); zkuste jiné řádky tréninku (ocr.py archy) "
+                 "nebo ruku nechte PERO a Tužce"
                  + (f"; startovní model tu čte nejlépe z ostatních ({p['start']} %), jeho čtení zapíše "
                     f"ocr.py dokonci {a.kniha} {a.ruka} --bez-treninku" if start_vede else ""))
     if r.returncode not in (0, 3):
         sys.exit("měření přesnosti selhalo")
     nazev = a.nazev or f"pp6-{Path(a.kniha).name[:12].lower()}-{a.ruka}"
     cist_a_zapsat(a, d, model, nazev, "--prepsal", a.prepsal, "--epochy", a.epochy)
+    pokus(a, d, "zapsáno" if r.returncode == 0 else "zapsáno, ač nevede (--presto)", f"ocr-{nazev}.tsv")
     Stav(d)[f"ruka {a.ruka}"] = {"nazev": nazev, **json.loads((ruka / "presnost.json").read_text(encoding="utf-8"))}
     print(f"\nhotovo: čtení ruky {a.ruka} je v knihy/{a.kniha}/ocr-{nazev}.tsv; zkontrolujte a pošlete pull request")
 

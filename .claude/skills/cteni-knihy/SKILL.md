@@ -147,7 +147,10 @@ v `kniha.yaml` a `tools/kontrola.py`.
 
 - Model vede, když je na kontrolních řádcích aspoň o 2 body přesnosti znaků lepší než startovní model, TužkaOCR
   i každé čtení v indexu (`--min-naskok`, výchozí 2): na 15–20 řádcích je menší rozdíl náhoda.
-- Když doladěný model nevede, skript skončí bez zápisu. Řekni výsledek a navrhni: jiné tréninkové řádky
+- Každý pokus o ruku, i neúspěšný, zapíše `dokonci` jako řádek do `knihy/<archiv>/<kniha>/doladeni.tsv` (přesnost
+  doladěného a startovního modelu, TužkyOCR a ostatních čtení, náskok, výsledek); commitni ho i bez čtení, ať další
+  čtenář ruku nezkouší znovu. `kandidati.py` pokusy vypíše.
+- Když doladěný model nevede, skript skončí bez zápisu čtení. Řekni výsledek a navrhni: jiné tréninkové řádky
   (`ocr.py archy` s jinými stranami), sloučení s podobnou rukou, ruku nechat PERO, nebo čtení startovním modelem
   (`--bez-treninku`), když startovní model čte lépe než TužkaOCR a čtení v indexu (skript to vypíše). Čte-li už startovní model
   kolem 90 % (úhledná ruka, Deštné 24-4 r1772: start 89,8 %, doladěný 90,6 %), doladění nepomůže. `--presto` jen na

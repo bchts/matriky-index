@@ -95,13 +95,14 @@ tools/ocr/ocr.py`; `<kniha>` = `<archiv>/<složka knihy>` jako v `knihy/`.
 | 2 | stažení, řádky, úseky písařů, podklady | 🤖 | `ocr.py priprav <kniha>` | `~/matriky-ocr/<kniha>/`: `useky.html`, `useky.tsv`, `shoda.tsv`, `ruce/<ruka>/prepis.html`, `arch_*.jpg` | stažení desítky minut, řádky 5 min / 130 snímků |
 | 3 | kontrola hranic písařů | 🧑 💬 | `useky.html`: je na hranici opravdu jiná ruka? Opravy v `useky.tsv` (sloupec `ruka` sloučí úseky, `od`/`do` posune hranici, `ladit`), pak `ocr.py archy <kniha> <ruka>`. Kniha řazená po obcích střídá písaře v každém oddílu znovu a jinou ruku uvnitř úseku hranice neukážou: projděte i snímky, kde se mění hustota řádků (výpis `priprav`) nebo rok skočí zpět | potvrzené ruce | 10–20 min |
 | 4 | přepis 50 + 20 řádků každé ruky, kterou `shoda.tsv` doporučuje doladit | 🧑 💬 | `prepis.html` v prohlížeči (oddíl [Cesta 3](#cesta-3-jen-přepis-řádků)); `prepis.tsv` patří do `ruce/<ruka>/` | `prepis.tsv` | 1–2 h člověk / 25–45 min Claude |
-| 5 | trénink, kontrola, čtení, zápis | 🤖 | `ocr.py dokonci <kniha> <ruka> --prepsal "<jméno>"` | `knihy/<kniha>/ocr-pp6-…tsv` a položka v `kniha.yaml`; nebo „model nevede“ a nic se nezapíše. Ruka „bez tréninku“: `ocr.py dokonci <kniha> <ruka> --bez-treninku` zapíše čtení startovním modelem (`ocr-pp6start-…tsv`) | asi 1 h na 16 jádrech, 2 h na 4 |
+| 5 | trénink, kontrola, čtení, zápis | 🤖 | `ocr.py dokonci <kniha> <ruka> --prepsal "<jméno>"` | `knihy/<kniha>/ocr-pp6-…tsv` a položka v `kniha.yaml`; nebo „model nevede“ a zapíše se jen řádek pokusu do `doladeni.tsv`. Ruka „bez tréninku“: `ocr.py dokonci <kniha> <ruka> --bez-treninku` zapíše čtení startovním modelem (`ocr-pp6start-…tsv`) | asi 1 h na 16 jádrech, 2 h na 4 |
 | 6 | zápisy přečtené při přepisu | 🧑 💬 | celé zápisy, které čtenář při přepisu přečetl, do `precteno.tsv` podle [README](README.md#precteno-tsv--zápisy-přečtené-očima) | nové řádky `precteno.tsv` | |
 | 7 | odeslání | 🧑 | `python tools/kontrola.py`, pull request podle [CONTRIBUTING](CONTRIBUTING.md); do popisu ruce, přesnost z kontroly, model | pull request | |
 
 Každý krok jde přerušit a spustit znovu; hotové části se přeskočí. Stav knihy: `ocr.py stav <kniha>`.
 
-**Když model nevede** (krok 5 skončí bez zápisu; vést znamená být na kontrolních řádcích aspoň o 2 body přesnosti
+**Když model nevede** (krok 5 zapíše jen pokus do `doladeni.tsv`, čtení ne; i ten řádek pošlete, ať knihu nikdo
+nezkouší znovu stejně; vést znamená být na kontrolních řádcích aspoň o 2 body přesnosti
 znaků lepší než startovní model, TužkaOCR i čtení v indexu): zkuste jiné tréninkové strany (`ocr.py archy` po úpravě
 `useky.tsv`), sloučení s podobnou rukou, nebo ruku nechte PERO. Úhlednou ruku, kterou startovní model čte kolem 90 %,
 doladění nezlepší; takovou ruku pozná už krok 2 (`shoda.tsv`: startovní model a TužkaOCR se shodují aspoň na 85 %)

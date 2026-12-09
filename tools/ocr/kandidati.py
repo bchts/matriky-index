@@ -5,10 +5,12 @@ jeden řádek na knihu, jen z dat indexu (bez dotazů na archivy). Kniha s čten
 
 Sloupce: kniha (<archiv>/<kniha> pro ocr.py), farnost nebo název, roky, snímků, jazyk a písmo podle popisu knihy
 (lat, něm, čes, kurent, tab = tabulka), strojová čtení v indexu, zápisy očima. Jazyk a počet snímků jsou jen
-v části knih; prázdné pole znamená „nezjištěno“, ne „není“. Kdo knihu čte, ukáže issue „Čtu: <archiv>/<kniha>“
+v části knih; prázdné pole znamená „nezjištěno“, ne „není“. Pokusy o doladění, i neúspěšné, jsou v doladeni.tsv
+knihy (vypíše je sloupec „dolaďováno“). Kdo knihu čte, ukáže issue „Čtu: <archiv>/<kniha>“
 (gh issue list --repo pe-pan/matriky-index --search "Čtu").
 """
 import argparse
+import csv
 import re
 import sys
 import unicodedata
@@ -80,10 +82,13 @@ for archiv in ([a.archiv] if a.archiv else ARCHIVY):
         r = roky_knihy(d)
         if od_do and (not r or r[1] < od_do[0] or r[0] > od_do[1]):
             continue
+        dol = y.parent / "doladeni.tsv"
+        pokusy = [f"{x['ruka']} {x['vysledek']}" for x in csv.DictReader(open(dol, encoding="utf-8"), delimiter="\t")] \
+            if dol.exists() else []
         vypis.append((f"{archiv}/{y.parent.name}", farnost[:45], f"{r[0]}–{r[1]}" if r else "", snimku(y.parent, d),
-                      ",".join(znacky), ",".join(cteni), ocima))
+                      ",".join(znacky), ",".join(cteni), ocima, "; ".join(pokusy)))
 
-for kniha, farnost, roky, sn, znacky, cteni, ocima in vypis[:a.limit]:
+for kniha, farnost, roky, sn, znacky, cteni, ocima, pokusy in vypis[:a.limit]:
     print(f"{kniha:28s} {farnost:45s} {roky:9s} {str(sn or ''):>4s} sn.  {znacky:14s} {cteni or '–':10s} "
-          f"očima {ocima}")
+          f"očima {ocima}" + (f"  dolaďováno: {pokusy} (doladeni.tsv)" if pokusy else ""))
 print(f"({len(vypis)} knih" + (f", vypsáno {a.limit}" if len(vypis) > a.limit else "") + ")")

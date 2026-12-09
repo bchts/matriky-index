@@ -142,3 +142,23 @@ def bez_uspani(proc="trénink"):
                 ctypes.windll.kernel32.SetThreadExecutionState(0x80000000)
         if pomocny:
             pomocny.terminate()
+
+
+DOLADENI = ["datum", "ruka", "useky", "trenink", "kontrola", "doladeny", "startovni", "tuzka", "jina_cteni", "naskok",
+            "vysledek", "cteni", "prepsal", "poznamka"]
+
+
+def zapis_doladeni(kniha, radek):
+    """Přidá do knihy/<archiv>/<kniha>/doladeni.tsv řádek o pokusu ruky (slovník se sloupci DOLADENI), i neúspěšném,
+    aby další čtenář nezkoušel totéž. Stejný výsledek téže ruky se podruhé nezapíše."""
+    import csv
+    p = INDEX / "knihy" / kniha / "doladeni.tsv"
+    novy = [str(radek.get(k, "")).replace("\t", " ") for k in DOLADENI]
+    if p.exists():
+        for r in csv.DictReader(open(p, encoding="utf-8", newline=""), delimiter="\t"):
+            if [r.get(k, "") for k in DOLADENI[1:12]] == novy[1:12]:
+                return
+    with open(p, "a", encoding="utf-8", newline="") as f:
+        if not p.stat().st_size:
+            f.write("\t".join(DOLADENI) + "\r\n")
+        f.write("\t".join(novy) + "\r\n")

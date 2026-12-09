@@ -34,6 +34,8 @@ HLAVICKY = {
     "opravy.tsv": ["snimek", "soubor", "strana", "x", "y", "sirka", "vyska", "puvodne", "spravne", "kdo", "jistota"],
     "vyklad.tsv": ["snimek", "datum", "udaj", "napsano", "spravne", "doklady", "kdo", "jistota"],
     "snimky.tsv": ["snimek", "soubor"],
+    "doladeni.tsv": ["datum", "ruka", "useky", "trenink", "kontrola", "doladeny", "startovni", "tuzka", "jina_cteni",
+                     "naskok", "vysledek", "cteni", "prepsal", "poznamka"],
 }
 TYPY = {"N", "O", "Z", "P", "S", "K", "J"}
 JISTOTA = ("vysoká", "střední", "nízká")
@@ -49,7 +51,7 @@ JAZYKOVY_MODEL = re.compile(r"\b(claude|agent|opus|sonnet|haiku|gpt|chatgpt|code
 LHUTA = {"N": 100, "S": 100, "O": 75, "Z": 75}
 # Soubory, ve kterých se cizí řádky nesmí mazat ani měnit. Strojová čtení (ocr-*.tsv) se nepřepisují jinými nástroji:
 # každé čtení má vlastní soubor a import ho přepíše jen celé, novým exportem téhož čtení.
-NEPREPISOVAT = ("precteno.tsv", "opravy.tsv", "vyklad.tsv")
+NEPREPISOVAT = ("precteno.tsv", "opravy.tsv", "vyklad.tsv", "doladeni.tsv")
 # Sloupec text (doslovné znění zápisu) je volitelný: hlavička bez něj platí také a smí se o něj rozšířit.
 HLAVICKA_BEZ_TEXTU = "\t".join(HLAVICKY["precteno.tsv"][:-1])
 HLAVICKA_S_TEXTEM = "\t".join(HLAVICKY["precteno.tsv"])
@@ -68,8 +70,8 @@ OBEC_S_OSOBAMI = re.compile(r"^\s*(ženich|nevěsta|dítě|zemřel[áý]?|otec|m
 # Hlavička hunku diffu: +<první řádek>[,<počet>]; počet chybí, když je řádek jeden.
 HUNK = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@")
 # Kniha smí obsahovat jen tyto soubory; skeny a celé exporty se do indexu nedávají.
-POVOLENE = re.compile(r"^(kniha\.yaml|precteno\.tsv|opravy\.tsv|vyklad\.tsv|snimky\.tsv|ocr-[a-z0-9-]+\.tsv|"
-                      r"stranky(?:-[a-z0-9-]+)?\.tsv)$")
+POVOLENE = re.compile(r"^(kniha\.yaml|precteno\.tsv|opravy\.tsv|vyklad\.tsv|snimky\.tsv|doladeni\.tsv|"
+                      r"ocr-[a-z0-9-]+\.tsv|stranky(?:-[a-z0-9-]+)?\.tsv)$")
 # Konec názvu obrázku Porta fontium: číslo souboru a přípona (…_0100-o). Číslo souboru není číslo snímku.
 SOUBOR_PF = re.compile(r"(\d{4})(-[a-z]+)?$")
 # E-mail, telefon nebo cesta na disk přispěvatele do veřejného indexu nepatří. Písmeno s dvojtečkou za písmenem je
@@ -175,10 +177,10 @@ def kontrola_knihy(d, h, prisne, pridane=None, nova=False):
     for p in sorted(d.iterdir()):
         if p.is_dir():
             h.chyba(rel(p), "podsložka – kniha obsahuje jen soubory kniha.yaml, precteno.tsv, opravy.tsv, vyklad.tsv, "
-                            "ocr-*.tsv a stranky*.tsv")
+                            "doladeni.tsv, ocr-*.tsv a stranky*.tsv")
         elif not POVOLENE.match(p.name):
             h.chyba(rel(p), "soubor sem nepatří – kniha obsahuje jen kniha.yaml, precteno.tsv, opravy.tsv, vyklad.tsv, "
-                            "ocr-*.tsv a stranky*.tsv; skeny a celé exporty se do indexu nedávají")
+                            "doladeni.tsv, ocr-*.tsv a stranky*.tsv; skeny a celé exporty se do indexu nedávají")
     archiv, kniha = d.parent.name, d.name
     ky = d / "kniha.yaml"
     if not ky.exists():
