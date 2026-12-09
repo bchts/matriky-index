@@ -26,11 +26,31 @@ ap.add_argument("--snimky", help="rozsah snímků, např. 1-50,60; bez něj cel�
 ap.add_argument("--sirka", type=int, default=2400)
 ap.add_argument("--kod", help="VČA: kód knihy z názvu souborů v ARON (CZ_215000010_00190_<kód>_…)")
 ap.add_argument("--sign", help="VČA: signatura knihy (1314, 120-1)")
+ap.add_argument("--ze-stazenych", nargs="?", const=str(Path.home() / "Downloads"), metavar="SLOŽKA",
+                help="převzít snímky stažené v prohlížeči (tools/ocr/prohlizec.js): <archiv>-<kniha>_<snímek>.jpg "
+                     "ze složky stažených souborů")
 a = ap.parse_args()
 archiv = a.kniha.split("/")[0]
 yml = kniha_yaml(a.kniha)
 out = Path(a.skeny)
 out.mkdir(parents=True, exist_ok=True)
+
+if a.ze_stazenych:
+    vzor = re.compile(rf"^{re.escape(archiv)}-{re.escape(Path(a.kniha).name)}_(\d{{4}})(?: \(\d+\))?\.jpg$")
+    presunuto = 0
+    for f in sorted(Path(a.ze_stazenych).iterdir()):
+        m = vzor.match(f.name)
+        if m and not (out / f"{m.group(1)}.jpg").exists():
+            f.replace(out / f"{m.group(1)}.jpg")
+            presunuto += 1
+    cisla = sorted(int(p.stem[:4]) for p in out.glob("[0-9][0-9][0-9][0-9]*.jpg"))
+    chybi = sorted(set(range(cisla[0], cisla[-1] + 1)) - set(cisla)) if cisla else []
+    print(f"převzato {presunuto} snímků; ve složce {len(cisla)}" + (f", chybí {chybi[:20]}" if chybi else ""))
+    sys.exit(0)
+
+PROHLIZEC = ("Archiv skriptu snímky nevydal. Otevřete knihu v Chromu (ověření robotů projde jen člověk nebo sám "
+             "prohlížeč), vložte do karty tools/ocr/prohlizec.js a spusťte stahování tam; pak "
+             f"'stahni.py {a.kniha} {out} --ze-stazenych'.")
 
 
 def rozsah(spec, nejvic):
@@ -85,11 +105,16 @@ if archiv == "mza":
     bid = Path(a.kniha).name
     sys.path.insert(0, str(INDEX / "tools/scan"))
     import mza
-    pocet = len(mza.info(bid, quiet=True)["iiif"])
+    try:
+        pocet = len(mza.info(bid, quiet=True)["iiif"])
+    except Exception:  # seznam obrázků je za ověřením ALTCHA
+        sys.exit(PROHLIZEC + f" V kartě knihy: stahniMza(mzaSeznam(), {{predpona: 'mza-{bid}'}}).")
     spec = a.snimky or f"1-{pocet}"
     r = subprocess.run([sys.executable, "-I", str(INDEX / "tools/scan/mza.py"), "snimek", bid, spec, str(out),
                         str(a.sirka)])
-    sys.exit(r.returncode)
+    if r.returncode or not any(out.glob("*.jpg")):
+        sys.exit(PROHLIZEC + f" V kartě knihy: stahniMza(mzaSeznam(), {{predpona: 'mza-{bid}'}}).")
+    sys.exit(0)
 
 if archiv == "soapraha":
     if not a.snimky:
@@ -98,7 +123,10 @@ if archiv == "soapraha":
                         *a.snimky.split(",")])
     for nahled in out.glob("*_s.jpg"):
         nahled.unlink()
-    sys.exit(r.returncode)
+    if r.returncode or not any(out.glob("*.jpg")):
+        od, _, do = a.snimky.split(",")[0].partition("-")
+        sys.exit(PROHLIZEC + f" V kartě knihy: stahniEbadatelna({Path(a.kniha).name}, {od}, {do or od}).")
+    sys.exit(0)
 
 sys.exit(f"archiv {archiv} skript nestahuje: skeny stáhněte podle pravidel archivu ručně do {out}, "
          "pojmenované číslem snímku (0001.jpg, 0002.jpg …), a spusťte příkaz znovu")
