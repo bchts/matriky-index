@@ -16,7 +16,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     env:
-      OCR_PRACE: ${{ runner.temp }}/matriky-ocr
+      # kontext runner v env jobu není; pracovní kořen leží vedle klonu, mimo index
+      OCR_PRACE: ${{ github.workspace }}/../matriky-ocr
       PYTHONUTF8: "1"
     steps:
       - uses: actions/checkout@v4
