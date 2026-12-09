@@ -157,6 +157,35 @@ for jm in dict.fromkeys(u["ruka"] for u in useky):
         html.append(f"<div class=l>{r['id']}</div>{obr(r['id'])}")
 (prace / "useky.html").write_text("\n".join(html), encoding="utf-8")
 
+
+def pruh(r, ruka, sirka=1300, vyska=60):
+    g = cv2.imread(str(prace / "radky" / f"{r['snimek']:04d}" / f"{r['id']}.png"), cv2.IMREAD_GRAYSCALE)
+    if g is None:
+        g = np.full((vyska, 1), 255, np.uint8)
+    g = cv2.resize(g, (max(1, int(g.shape[1] * vyska / g.shape[0])), vyska))[:, :sirka]
+    g = np.hstack([g, np.full((vyska, sirka - g.shape[1]), 255, np.uint8)])
+    stitek = np.full((vyska, 230), 255, np.uint8)
+    cv2.putText(stitek, f"{ruka} {r['id']}", (4, vyska // 2 + 7), cv2.FONT_HERSHEY_SIMPLEX, 0.55, 0, 2)
+    return np.hstack([stitek, g])
+
+
+# Totéž pro Clauda jako obrázky: dvě hranice na obrázek, nad černou čarou konec úseku, pod ní začátek dalšího.
+slozka = prace / "hranice"
+slozka.mkdir(exist_ok=True)
+for f in slozka.glob("hranice_*.jpg"):
+    f.unlink()
+casti = []
+for k in range(1, len(useky)):
+    i = poradi[useky[k]["od"]]
+    casti += [pruh(r, useky[k - 1]["ruka"]) for r in radky[max(0, i - 3):i]]
+    casti.append(np.zeros((6, 1530), np.uint8))
+    casti += [pruh(r, useky[k]["ruka"]) for r in radky[i:i + 3]]
+    casti.append(np.full((30, 1530), 255, np.uint8))
+    if k % 2 == 0 or k == len(useky) - 1:
+        cv2.imwrite(str(slozka / f"hranice_{k - 1 if k % 2 == 0 else k:02d}.jpg"), np.vstack(casti),
+                    [cv2.IMWRITE_JPEG_QUALITY, 80])
+        casti = []
+
 print(f"úseků {len(useky)}, rukou {len(jmena)}; k doladění: "
       + ", ".join(f"{jm} ({celkem[jm]} ř.)" for jm in jmena.values() if celkem[jm] >= a.min_radku))
 for k, u in enumerate(useky, 1):
