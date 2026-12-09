@@ -9,12 +9,14 @@ stran, které model neviděl. Bere jen řádky aspoň 300 px široké (bez okraj
 S --precteno dostanou přednost tréninkové strany se zápisy z indexu: řádky, které jde spárovat s doslovným textem
 zápisu (navrhy.py), jsou v prepis.tsv předvyplněné s poznámkou „návrh: …“ a trénink je bere, až když poznámku
 kontrola odstraní. Jména ze zápisů na vybraných stranách jdou do napovedy.tsv pro toho, kdo přepisuje.
+Rok a měsíc vybraných stran odhadne ze čtení TužkyOCR do roky.tsv (roky.py), v mezích roků knihy z kniha.yaml.
 """
 import argparse
 import base64
 import csv
 import html
 import json
+import re
 from pathlib import Path
 
 import cv2
@@ -32,6 +34,8 @@ ap.add_argument("--precteno", help="precteno.tsv knihy: návrhy přepisu a nápo
 a = ap.parse_args()
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from navrhy import napovedy, navrhy  # noqa: E402
+from roky import zapis_roky  # noqa: E402
+from spolecne import INDEX  # noqa: E402
 prace = Path(a.prace)
 
 vsechny = {}
@@ -99,6 +103,12 @@ if jmena:
         w = csv.writer(f, delimiter="\t", lineterminator="\n")
         w.writerow(["snimek", "datum", "osoby"])
         w.writerows(jmena)
+import yaml  # noqa: E402
+yml = INDEX / "knihy" / prace.parent.name / prace.name / "kniha.yaml"
+roky_knihy = re.findall(r"\d{4}", str(yaml.safe_load(yml.read_text(encoding="utf-8")).get("roky") or "")) \
+    if yml.exists() else []
+zapis_roky(prace, {(r["snimek"], r["strana"]) for r, _ in polozky}, cil / "roky.tsv",
+           (int(min(roky_knihy)), int(max(roky_knihy))) if roky_knihy else (1500, 1899))
 
 
 def obraz(r):

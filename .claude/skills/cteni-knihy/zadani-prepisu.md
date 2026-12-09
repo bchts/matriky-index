@@ -1,6 +1,6 @@
 # Zadání pro agenta, který přepisuje řádky jedné ruky
 
-Šablona pro krok 6 skillu. Claude doplní místa v `<…>` a pošle text jednomu agentovi (model opus, effort xhigh).
+Šablona pro krok 6 skillu. Claude doplní místa v `<…>` a pošle text jednomu agentovi (model opus, effort high).
 `<PRACE>` je pracovní složka knihy (`~/matriky-ocr/<archiv>/<kniha>`) jako absolutní cesta, `<RUCE>` je
 `<PRACE>/ruce/<ruka>`. Popis knihy a ruky vezmi z `kniha.yaml` a z kontroly hranic (kdo píše, od kdy, jaké formule,
 souvislý text nebo tabulka); agentovi ušetří hádání.
@@ -25,8 +25,13 @@ Soubory:
   `návrh: …` smaž; řádek, který poznámku `návrh` podrží, se do tréninku nevezme.
 - `<RUCE>/napovedy.tsv`, pokud existuje: jména ze zápisů v indexu na týchž stranách. Je to nápověda ke čtení
   jmen, ne přepis: pravopis tam může být jiný, do přepisu piš, co vidíš.
-Rozpočet: nejvýš asi 45 otevřených obrázků. Nejdřív jeden celý snímek z tréninkových stran, pak archy; detail jen
-tam, kde si nejsi jistý.
+- `<RUCE>/roky.tsv`: rok a měsíc na začátku každé vybrané strany a na ní, odhad ze strojového čtení nadpisů
+  (sloupec `doklady` jsou řádky, ze kterých vzešel; id řádku začíná číslem snímku). Celý snímek kvůli roku
+  otevři, jen když odhad chybí, nesedí se zápisy nebo jeho doklad leží o víc než dva snímky dřív.
+Rozpočet: nejvýš 30 otevřených obrázků, z toho nejvýš 10 zvětšenin. Každá tvá zpráva znovu čte celý dosavadní
+kontext, proto pracuj v málo krocích: archy otevírej po třech až čtyřech v jedné zprávě, zvětšeniny nejistých míst
+vyřízni všechny jedním skriptem a otevři najednou, `prepis.tsv` zapiš jednou na konci. Nejdřív jeden celý snímek
+z tréninkových stran, pak archy.
 
 Pravidla přepisu:
 - doslovně, jak písař napsal: pravopis, velká a malá písmena a interpunkce podle rukopisu; česky stará ortografie

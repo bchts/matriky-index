@@ -114,9 +114,12 @@ Pravidla přepisu (stejná pro člověka i Clauda):
   uprostřed slova (zbytek je v sousedním výřezu nebo ve vazbě), do tréninku smí: přepiš jen to, co je ve výřezu.
   Řádek s jedním sporným písmenem do tréninku smí.
 
-Claude: jeden pomocný agent (model opus, effort xhigh), jen místní soubory, nejvýš asi 45 otevřených obrázků, žádní
+Claude: jeden pomocný agent (model opus, effort high), jen místní soubory, nejvýš 30 otevřených obrázků, žádní
 další agenti; zadání podle [zadani-prepisu.md](zadani-prepisu.md). Agent si smí zvětšit výřez z celého snímku
-(`skeny/`), řádky v `radky/` mají jen 80 px. Člověk: pošli mu `prepis.html` (přepis ukládá průběžně v prohlížeči, tlačítkem uloží `prepis.tsv`;
+(`skeny/`), řádky v `radky/` mají jen 80 px. Effort xhigh se nevyplatí: na 20 kontrolních řádcích Deštného (r4) se
+přepisy s high a xhigh shodly na 95 % znaků a každý se spletl v jiných jménech. Cenu dělá hlavně počet kroků agenta
+(každý znovu čte celý jeho kontext), proto zadání chce obrázky po několika v jednom kroku a rok a měsíc stran
+z `roky.tsv`. Člověk: pošli mu `prepis.html` (přepis ukládá průběžně v prohlížeči, tlačítkem uloží `prepis.tsv`;
 tlačítkem „načíst“ otevře i přepis Clauda k opravě). Hotový `prepis.tsv` patří do `ruce/<ruka>/`.
 
 Celé zápisy, které se při přepisu přečtou (agent je vypíše do `ruce/<ruka>/zapisy.tsv`), zapiš do
@@ -147,7 +150,7 @@ v `kniha.yaml` a `tools/kontrola.py`.
 | stažení, řádky, úseky (celá kniha) | VČA 3–35 min (184 snímků 3 min, 284 snímků 35 min), řádky a úseky 5–10 min | – |
 | kontrola hranic Claudem | – | malé (`hranice_*.jpg`, obrázek na dvě hranice) |
 | shoda startovního modelu s TužkouOCR (`shoda.tsv`, v `priprav`) | 3 min | – |
-| přepis 70 řádků Claudem (Opus 5.5, xhigh) | 11–45 min | 5–20 milionů, z toho 95 % čtení z mezipaměti; v cenách API 3–9 USD |
+| přepis 70 řádků Claudem (Opus 5.5) | 11–45 min | xhigh: 5–20 milionů, z toho 95 % čtení z mezipaměti, v cenách API 3–9 USD; high s obrázky po několika: 20 řádků za 1,1 milionu, 1,2 USD |
 | trénink, kontrola, čtení | 45–60 min na 16 jádrech (z toho trénink 35–40 min) | – |
 | čtení ruky startovním modelem (`--bez-treninku`) | 10–15 min | – |
 | hlavní sezení, které práci řídí | po celou dobu | roste s délkou sezení; viz níže |
