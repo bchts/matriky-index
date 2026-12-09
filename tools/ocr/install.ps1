@@ -53,5 +53,6 @@ if (-not $Prekladac) {
 
 $env:OCR_PRACE = $Koren
 & $VPy (Join-Path $Skripty "ocr.py") over
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 Write-Host ""
 Write-Host "Hotovo. Příkazy spouštějte takto:  $VPy tools\ocr\ocr.py --help"
