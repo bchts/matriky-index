@@ -6,13 +6,15 @@ Každý řádek N/O/Z v precteno.tsv říká, že na snímku je zápis toho druh
 z řádků, které četl správce indexu (cetl bez jména nebo pe-pan), má by "pe-pan", ostatní by "matriky-index"; kdo
 četl, zůstává v indexu ve sloupci cetl. Změněné knihy se zapíšou přímo do složky mapy: dřívější body "pe-pan"
 a "matriky-index" se nahradí přepočtenými, body ostatních přispěvatelů mapy zůstanou a stejný bod se nezdvojí.
---souhrn zapíše popis změn (knihy, body, čtenáři) pro pull request.
+--souhrn zapíše popis změn (knihy, body, čtenáři) pro pull request, s tabulkou utnutou pod limit GitHubu; celý
+souhrn jde na výstup.
 """
 import argparse
 import collections
 import csv
 import datetime
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -28,6 +30,8 @@ INDEX_WEB = "https://pe-pan.github.io/matriky-index"
 SPRAVCE = "pe-pan"
 NASI = {"", SPRAVCE}
 Z_INDEXU = {SPRAVCE, "matriky-index"}
+# GitHub přijme popis pull requestu nejvýš o 65 536 znacích.
+MAX_POPIS = 60000
 RIM = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
 # archiv v indexu → (archive, portal) v mapě
 ARCHIVY = {"portafontium": ("soa-plzen", "portafontium"), "soapraha": ("soa-praha", "ebadatelna"),
@@ -267,23 +271,41 @@ def main():
         cil.parent.mkdir(parents=True, exist_ok=True)
         cil.write_text(json.dumps(vol, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
-    radky = [f"Body z indexu matrik ({INDEX_WEB}), stav k {dnes}: {len(zmeny)} knih "
+    hlava = [f"Body z indexu matrik ({INDEX_WEB}), stav k {dnes}: {len(zmeny)} knih "
              f"({sum(1 for z in zmeny if z[3])} nových), +{sum(z[4] for z in zmeny)} / −{sum(z[5] for z in zmeny)} bodů.",
              "", "Body jsou bez jmen: snímek, druh a rok zápisu přečteného v indexu. `by: pe-pan` četl správce indexu, "
              "`by: matriky-index` ostatní přispěvatelé; kdo četl, je v indexu ve sloupci `cetl`. Převádí "
              "`tools/mapa.py` v pe-pan/matriky-index.", "",
              "| kniha | v indexu | body | čtenáři v indexu |", "|---|---|---|---|"]
+    tabulka = []
     for archive, pid, sv, nova, plus, minus in zmeny:
         ctenari = ", ".join(f"{k} ({n})" for k, n in sv["ctenari"].most_common(4))
         zdroje = ", ".join(f"[{z}]({INDEX_WEB}/#kniha/{z})" for z in sorted(sv["zdroje"]))
-        radky.append(f"| {archive}/{pid} – {sv['sign']}{' (nová)' if nova else ''} | {zdroje} | +{plus} / −{minus} "
-                     f"| {ctenari} |")
+        tabulka.append(f"| {archive}/{pid} – {sv['sign']}{' (nová)' if nova else ''} | {zdroje} | +{plus} / −{minus} "
+                       f"| {ctenari} |")
+    pata = []
     if vynechane:
-        radky += ["", "Nepřevedené knihy indexu: " + ", ".join(f"{k} {n}" for k, n in sorted(vynechane.items())) + "."]
-    text = "\n".join(radky) + "\n"
+        pata = ["", "Nepřevedené knihy indexu: " + ", ".join(f"{k} {n}" for k, n in sorted(vynechane.items())) + "."]
     if a.souhrn:
-        a.souhrn.write_text(text, encoding="utf-8")
-    print(text)
+        a.souhrn.write_text(popis(hlava, tabulka, pata), encoding="utf-8")
+    print("\n".join(hlava + tabulka + pata))
+
+
+def popis(hlava, tabulka, pata):
+    """Souhrn pro popis pull requestu. Tabulka se utne, aby se popis vešel do limitu GitHubu; body jsou v commitu
+    celé a celý souhrn je ve výpisu běhu workflow."""
+    beh = os.environ.get("GITHUB_RUN_ID")
+    kde = (f"v [souhrnu běhu]({os.environ.get('GITHUB_SERVER_URL')}/{os.environ.get('GITHUB_REPOSITORY')}"
+           f"/actions/runs/{beh})" if beh else "ve výstupu tools/mapa.py")
+    delka = len("\n".join(hlava + pata)) + 200
+    n = 0
+    for radek in tabulka:
+        delka += len(radek) + 1
+        if delka > MAX_POPIS:
+            break
+        n += 1
+    konec = [f"| … a dalších {len(tabulka) - n} knih, celý seznam je {kde} | | | |"] if n < len(tabulka) else []
+    return "\n".join(hlava + tabulka[:n] + konec + pata) + "\n"
 
 
 if __name__ == "__main__":

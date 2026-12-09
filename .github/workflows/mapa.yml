@@ -44,8 +44,7 @@ jobs:
         run: |
           pip install pyyaml
           git clone --depth 1 "https://github.com/$MAPA.git" ../mapa
-          python -I tools/mapa.py ../mapa/data --souhrn ../souhrn.md > /dev/null
-          cat ../souhrn.md >> "$GITHUB_STEP_SUMMARY"
+          python -I tools/mapa.py ../mapa/data --souhrn ../souhrn.md >> "$GITHUB_STEP_SUMMARY"
       - name: Pull request do mapy
         if: env.GH_TOKEN != ''
         run: |
