@@ -20,6 +20,11 @@ Soubory:
   `jistota` (jistá / nejistá), `vyradit` (ano / prázdné) a `poznamka`; sloupce `radek` a `ucel` ani pořadí neměň.
 - Řádek zvlášť: `<PRACE>/radky/<první 4 číslice id>/<id>.png` (80 px na výšku). Celý snímek: `<PRACE>/skeny/<snímek>.jpg`;
   z něj si smíš vyříznout a zvětšit místo, kde si nejsi jistý.
+- Řádky s poznámkou `návrh: …` jsou předvyplněné ze zápisu, který už je v indexu. Porovnej je s obrázkem stejně
+  pečlivě jako ostatní (návrh může být zčásti v dnešním pravopisu nebo patřit k sousednímu řádku), oprav a poznámku
+  `návrh: …` smaž; řádek, který poznámku `návrh` podrží, se do tréninku nevezme.
+- `<RUCE>/napovedy.tsv`, pokud existuje: jména ze zápisů v indexu na týchž stranách. Je to nápověda ke čtení
+  jmen, ne přepis: pravopis tam může být jiný, do přepisu piš, co vidíš.
 Rozpočet: nejvýš asi 45 otevřených obrázků. Nejdřív jeden celý snímek z tréninkových stran, pak archy; detail jen
 tam, kde si nejsi jistý.
 
@@ -38,14 +43,15 @@ Pravidla přepisu:
   nebo ve vazbě), vyřazený není: přepiš jen to, co je ve výřezu. Text vyřazeného řádku přesto přepiš, kolik jde.
 
 Celé zápisy: po přepisu vypiš do `<RUCE>/zapisy.tsv` každý zápis, jehož celý text je v přepsaných řádcích (u tabulky
-všechny buňky jeho řádku; ověř na celém snímku). Sloupce: `snimek datum typ obec osoby ostatni radky`:
+všechny buňky jeho řádku; ověř na celém snímku). Sloupce: `snimek datum typ obec osoby ostatni radky text`:
 - `snimek` číslo snímku bez nul a strana (`40L`); `datum` RRRR-MM-DD (rok z nadpisu nebo okolních zápisů; neznámé
   vynech a nejistotu napiš do `ostatni`, v datu nikdy otazník); `typ` N, O nebo Z;
 - `obec` dnešní název, jen když ho víš jistě, jinak prázdné a dobový tvar do `ostatni`;
 - `osoby` role a jména v 1. pádě, příjmení jak je napsané („dítě: …; otec: …; matka: …“, u O ženich, nevěsta,
   rodiče, u Z zemřelý/zemřelá); nejisté jméno označ [?];
 - `ostatni` kmotři a svědci, povolání, dobové místo, věk; na konec „jen řádky vybrané k tréninku modelu“;
-- `radky` id řádků zápisu oddělené čárkou.
+- `radky` id řádků zápisu oddělené čárkou;
+- `text` celý zápis doslovně, přepisy jeho řádků spojené znakem `|` bez mezer kolem (konec řádku zápisu = `|`).
 
 Na konci odpověz krátce: kolik řádků je jistých, nejistých a vyřazených (a proč), kolik zápisů je v `zapisy.tsv`,
 kolik obrázků jsi otevřel a co bylo na ruce těžké.

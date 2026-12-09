@@ -89,6 +89,13 @@ Skeny se jmenují číslem snímku (`0207.jpg`) a leží v `<prace>/skeny/`. Sta
 Archy: `ruce/<ruka>/arch_*.jpg` (10 řádků, vlevo id). Výstup: `ruce/<ruka>/prepis.tsv` se sloupci `radek ucel text
 jistota vyradit poznamka`; `ucel` (trenink/kontrola) je předvyplněný, nesmí se měnit.
 
+Zápisy, které už jsou v `precteno.tsv` knihy, pomáhají (`archy.py` je bere sám): tréninkové strany volí tam, kde
+jsou, řádky spárované s doslovným `text` zápisu (nebo s citátem „…“ v `ostatni`) předvyplní s poznámkou `návrh: …`
+a jména z nich dá do `napovedy.tsv`. Návrh je jen podklad: kdo přepisuje, porovná ho s obrázkem a poznámku smaže
+(ve formuláři zaškrtne „zkontrolováno“, nebo text opraví); trénink řádek s poznámkou `návrh` vynechá. Párování podle
+`|` v doslovném textu sedělo na zkoušce (Deštné) ve 48 řádcích z 55 a ani jednou vedle; citáty bez `|` se párují
+přibližně a opakované formule se občas přiřadí k cizímu řádku.
+
 Pravidla přepisu (stejná pro člověka i Clauda):
 - doslovně: stará ortografie (w, g za j, y, ss, cz, rz, au), velká a malá písmena a interpunkce podle rukopisu;
 - latina: u/v, i/j/y a ij jak jsou psané (Vxor, Antonij), spřežka æ a e s ocáskem ę jak jsou psané, nadepsaná písmena
@@ -105,8 +112,9 @@ další agenti; zadání podle [zadani-prepisu.md](zadani-prepisu.md). Agent si 
 (`skeny/`), řádky v `radky/` mají jen 80 px. Člověk: pošli mu `prepis.html` (přepis ukládá průběžně v prohlížeči, tlačítkem uloží `prepis.tsv`;
 tlačítkem „načíst“ otevře i přepis Clauda k opravě). Hotový `prepis.tsv` patří do `ruce/<ruka>/`.
 
-Celé zápisy, které se při přepisu přečtou (datum, jména), zapiš do `knihy/<archiv>/<kniha>/precteno.tsv` podle
-AGENTS.md: `jistota nízká`, v `ostatni` poznámka, že jde jen o řádky vybrané k tréninku.
+Celé zápisy, které se při přepisu přečtou (agent je vypíše do `ruce/<ruka>/zapisy.tsv`), zapiš do
+`knihy/<archiv>/<kniha>/precteno.tsv` podle AGENTS.md: `jistota nízká`, v `ostatni` poznámka, že jde jen o řádky
+vybrané k tréninku, v `text` doslovné znění s konci řádků `|` (sloupec `text` ze `zapisy.tsv`).
 
 ## 7. Dokončení ruky
 

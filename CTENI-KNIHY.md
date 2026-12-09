@@ -38,6 +38,10 @@ Knihu si vyberete sami, nejčastěji podle vesnice, odkud pochází váš rod. S
 „Čtu: <archiv>/<kniha>“, formulář „Čtu knihu“ v [Issues](../../issues/new/choose)) a nemá doladěné čtení
 (`ocr-pp6-…` v `knihy/<archiv>/<kniha>/kniha.yaml`).
 
+Má-li kniha už přečtené zápisy v `precteno.tsv`, ušetří část přepisu: řádky zápisů s doslovným textem (sloupec
+`text`, konce řádků `|`, viz [README](README.md#precteno-tsv--zápisy-přečtené-očima)) se v podkladech pro přepis
+předvyplní a stačí je zkontrolovat, jména ze zápisů dostane přepisující jako nápovědu.
+
 ## Cesta 1: s Claudem
 
 V Claude Code ve složce klonu indexu (`git clone https://github.com/pe-pan/matriky-index`) napište:
@@ -127,6 +131,9 @@ jeden přepsaný správně a jeden s chybou, kterou si můžete zkusit opravit. 
   konci řádku vynechte; v latině pište u/v, i/j a ij, æ a ę tak, jak jsou psané, a nadepsaná písmena do řádku (Stæ);
 - co nepřečtete jistě, označte „nejisté“ a do poznámky napište proč; řádek s přeškrtnutým nebo cizím textem nebo
   špatně vyříznutý označte „vyřadit“;
+- žlutě označené řádky jsou předvyplněné ze zápisů, které už někdo do indexu přečetl: porovnejte je s výřezem,
+  opravte a zaškrtněte „zkontrolováno“ (oprava textu ho zaškrtne sama); nezkontrolovaný řádek se do tréninku
+  nevezme;
 - práce se ukládá průběžně v prohlížeči; hotovou uložte tlačítkem „Uložit prepis.tsv“ a přiložte do issue knihy
   (zabalenou do zipu). Tlačítkem „načíst“ otevřete i rozpracovaný nebo Claudův přepis k opravě.
 

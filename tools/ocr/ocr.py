@@ -83,25 +83,28 @@ def priprav(a):
             spust("tuzka", "radky.py", skeny, d / "radky")
         stav["radky"] = True
     if not stav["useky"] or a.znovu:
-        prec = INDEX / "knihy" / a.kniha / "precteno.tsv"
-        spust("tuzka", "useky.py", d, "--lambda", a.lam, "--min-radku", a.min_radku,
-              *(["--precteno", prec] if prec.exists() else []))
+        spust("tuzka", "useky.py", d, "--lambda", a.lam, "--min-radku", a.min_radku, *precteno(a.kniha))
         stav["useky"] = True
     import csv
     ruce = sorted({u["ruka"] for u in csv.DictReader(open(d / "useky.tsv", encoding="utf-8"), delimiter="\t")
                    if u["ladit"] == "ano"})
     for r in ruce:
         if not (d / "ruce" / r / "prepis.tsv").exists():
-            spust("tuzka", "archy.py", d, r)
+            spust("tuzka", "archy.py", d, r, *precteno(a.kniha))
     stav["ruce"] = ruce
     print(f"\nhotovo: {d}\n1. zkontrolujte úseky v useky.html (opravy v useky.tsv, pak 'ocr.py archy' pro změněné ruce)"
           f"\n2. přepište řádky rukou {', '.join(ruce) or '(žádná ruka není dost dlouhá)'}: ruce/<ruka>/prepis.html "
           f"nebo arch_*.jpg do prepis.tsv\n3. ocr.py dokonci {a.kniha} <ruka> --prepsal <kdo>")
 
 
+def precteno(kniha):
+    p = INDEX / "knihy" / kniha / "precteno.tsv"
+    return ["--precteno", p] if p.exists() else []
+
+
 def archy(a):
     d = prace(a.kniha, koren(a))
-    spust("tuzka", "archy.py", d, a.ruka, "--trenink", a.trenink, "--kontrola", a.kontrola)
+    spust("tuzka", "archy.py", d, a.ruka, "--trenink", a.trenink, "--kontrola", a.kontrola, *precteno(a.kniha))
 
 
 def dokonci(a):

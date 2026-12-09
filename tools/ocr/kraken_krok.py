@@ -56,7 +56,7 @@ def priprav_sadu(ruka):
     """Z prepis.tsv vytvoří složky trenink/ a kontrola/ s PNG a .gt.txt; vrátí seznam tréninkových PNG."""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     prace = ruka.parents[1]
-    tren = []
+    tren, nezkontrolovane = [], 0
     for ucel in ("trenink", "kontrola"):
         d = ruka / ucel
         if d.exists():
@@ -66,6 +66,10 @@ def priprav_sadu(ruka):
         text = (r.get("text") or "").strip()
         if not text or (r.get("vyradit") or "").strip().lower() in ("ano", "1", "x"):
             continue
+        # předvyplněný návrh ze zápisu v indexu (archy.py --precteno) platí, až když ho kontrola potvrdí
+        if (r.get("poznamka") or "").startswith("návrh:"):
+            nezkontrolovane += 1
+            continue
         rid = r["radek"]
         png = prace / "radky" / rid[:4] / f"{rid}.png"
         d = ruka / r["ucel"]
@@ -73,6 +77,8 @@ def priprav_sadu(ruka):
         (d / f"{rid}.gt.txt").write_text(text, encoding="utf-8")
         if r["ucel"] == "trenink":
             tren.append(f"{r['ucel']}/{png.name}")
+    if nezkontrolovane:
+        print(f"vynecháno {nezkontrolovane} nezkontrolovaných návrhů ze zápisů v indexu (poznámka „návrh: …“)")
     return tren
 
 
