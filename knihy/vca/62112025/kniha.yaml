@@ -27,3 +27,12 @@ ocr:
   stranek: 47
   radku: 6035
   poznamka: "jen úseky jedné ruky (28R – 31R; 32L – 50L; 113L – 122L; 159R – 172R); souřadnice v pixelech obrázku (viz stranky-pp6-62112025-r6.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
+- soubor: "ocr-pp6start-62112025-r1.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
+  model: "pp6start-62112025-r1: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) bez doladění; soubor modelu sha256 3108259779f5abfe"
+  nastaveni: "startovní model bez doladění; shoda se čtením TužkaOCR na 252 řádcích ruky 85,3 %; úsek ruky určený podle stylu písma"
+  datum: "2026-12-09"
+  snimky: "2–18, 96–104"
+  stranek: 26
+  radku: 2987
+  poznamka: "jen úseky jedné ruky (2L – 18R; 96R – 104R); souřadnice v pixelech obrázku (viz stranky-pp6start-62112025-r1.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
