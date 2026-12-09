@@ -4,6 +4,9 @@ Co už bylo z matričních knih přečteno – strojově (PERO OCR) i očima –
 aby se stejná stránka nemusela znovu stahovat, OCRkovat ani číst. Index je veřejný a společný: kdo něco
 nového přečte, pošle to sem (viz [Přispějte](#přispějte)).
 
+**Čtěte s námi celé knihy:** stačí přepsat 70 řádků jednoho písaře a zbytek knihy přečte model, který se jeho ruku
+naučí – návod v [CTENI-KNIHY.md](CTENI-KNIHY.md).
+
 Kromě matrik sem patří i další knihy se jmény: pozemkové (gruntovní) knihy, soupisy poddaných, familiantské knihy. Mají
 stejnou strukturu; druh knihy říká pole `druh` v `kniha.yaml` (`matrika`, `pozemková kniha`, `urbář`,
 `soupis poddaných`, `berní rula`, `sčítání lidu`, `policejní přihlášky`, `familianti`, `noviny`, `kronika`; chybí-li, jde o matriku). Zápisy přečtené dřív
@@ -65,13 +68,23 @@ a effortu (samotné „Claude“, „ChatGPT“ nebo „agent“) nebo s jinou h
 
 ## Přispějte
 
+### Jednotlivé zápisy
+
 Přečetli jste si matriku nebo jiný pramen – očima, přes PERO OCR nebo s Claudem? Pošlete to sem, ať to nemusí číst
 nikdo další. Stačí pull request s novými řádky v `knihy/<archiv>/<kniha>/precteno.tsv` (Claude Code ho podle
 [AGENTS.md](AGENTS.md) připraví sám), nebo formulář „Nové čtení“ v Issues. Pravidla, kontrola a licence:
 [CONTRIBUTING.md](CONTRIBUTING.md). Než začnete číst celou knihu, založte Issue „Čtu knihu“.
 
-Pomoci jde i kouskem: přepisem 70 řádků jedné ruky, Claudem nebo časem počítače při strojovém čtení celé knihy
-modelem doladěným na písaře – návod a role v [CTENI-KNIHY.md](CTENI-KNIHY.md).
+Když zápis přepíšete celý doslovně do sloupce `text` (konec každého řádku zápisu `|`, viz
+[precteno.tsv](#precteno-tsv--zápisy-přečtené-očima)), poslouží dvakrát: najde se v něm každé jméno a jeho řádky se
+použijí k doladění čtecího modelu na ruku písaře, který pak přečte zbytek knihy.
+
+### Celé knihy
+
+Knihu, kterou nikdo nečte, můžete přečíst celou: přepíšete 70 řádků jednoho písaře (sami, nebo to necháte udělat
+Clauda), model PP-OCRv6 se na nich doladí na jeho ruku a přečte zbytek knihy. Pomoci jde i kouskem, jen přepisem řádků
+v prohlížeči nebo časem počítače. Návod se třemi cestami (s Claudem, se skripty, jen přepis) je v
+[CTENI-KNIHY.md](CTENI-KNIHY.md).
 
 ## Struktura
 

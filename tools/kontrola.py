@@ -52,9 +52,15 @@ LHUTA = {"N": 100, "S": 100, "O": 75, "Z": 75}
 # Soubory, ve kterých se cizí řádky nesmí mazat ani měnit. Strojová čtení (ocr-*.tsv) se nepřepisují jinými nástroji:
 # každé čtení má vlastní soubor a import ho přepíše jen celé, novým exportem téhož čtení.
 NEPREPISOVAT = ("precteno.tsv", "opravy.tsv", "vyklad.tsv", "doladeni.tsv")
-# Sloupec text (doslovné znění zápisu) je volitelný: hlavička bez něj platí také a smí se o něj rozšířit.
-HLAVICKA_BEZ_TEXTU = "\t".join(HLAVICKY["precteno.tsv"][:-1])
-HLAVICKA_S_TEXTEM = "\t".join(HLAVICKY["precteno.tsv"])
+# Sloupce precteno.tsv za `odkaz` (text a případné další) jsou volitelné a přibývají jen na konec: platí každá hlavička,
+# která je začátkem úplné hlavičky a má aspoň sloupce po `odkaz`, a smí se prodloužit, aniž se mění řádky.
+POVINNE_SLOUPCE = HLAVICKY["precteno.tsv"].index("odkaz") + 1
+
+
+def hlavicka_precteno(radek):
+    """Je řádek (seznam buněk) platnou hlavičkou precteno.tsv?"""
+    plna = HLAVICKY["precteno.tsv"]
+    return POVINNE_SLOUPCE <= len(radek) <= len(plna) and radek == plna[:len(radek)]
 # Doklad výkladu: zápis v precteno.tsv, „<archiv>/<kniha>/<snimek> <datum> (popis)“; víc dokladů oddělených „; “.
 DOKLAD = re.compile(r"^([^/\s]+)/([^/\s]+)/([^/\s]+) (\S+)(?: \((.+)\))?$")
 # Výklad s nízkou jistotou je domněnka, ne doložená chyba písaře.
@@ -391,22 +397,23 @@ def kontrola_tsv(p, hlavicka, h, pridane=None):
     if not radky:
         h.chyba(rel(p), "prázdný soubor")
         return
-    if p.name == "precteno.tsv" and radky[0] == hlavicka[:-1]:
-        hlavicka = hlavicka[:-1]
+    plna = hlavicka
+    if p.name == "precteno.tsv" and hlavicka_precteno(radky[0]):
+        hlavicka = radky[0]
     if radky[0] != hlavicka:
         h.chyba(rel(p), "hlavička musí být: " + "\t".join(hlavicka))
         return
-    # Prázdné poslední sloupce smí chybět: odkaz, v precteno.tsv i text.
-    nejmene = 8 if p.name == "precteno.tsv" else len(hlavicka) - 1
+    # Prázdné poslední sloupce smí chybět: odkaz, v precteno.tsv i volitelné sloupce za ním.
+    nejmene = POVINNE_SLOUPCE - 1 if p.name == "precteno.tsv" else len(hlavicka) - 1
     letos = datetime.date.today().year
     for i, r in enumerate(radky[1:], start=2):
         kde = f"{rel(p)}:{i}"
         if not any(r):
             continue
         if not nejmene <= len(r) <= len(hlavicka):
-            if p.name == "precteno.tsv" and len(r) == len(hlavicka) + 1:
-                h.chyba(kde, "10. sloupec je doslovný text zápisu: hlavička pak musí být "
-                             + HLAVICKA_S_TEXTEM.replace("\t", " "))
+            if p.name == "precteno.tsv" and len(hlavicka) < len(r) <= len(plna):
+                h.chyba(kde, f"{len(r)} sloupců: do hlavičky patří i sloupce {', '.join(plna[len(hlavicka):len(r)])} "
+                             f"(hlavička pak je {' '.join(plna[:len(r)])})")
             else:
                 h.chyba(kde, f"{len(r)} sloupců místo {len(hlavicka)} (oddělovač je tabulátor)")
             continue
@@ -485,8 +492,9 @@ def projdi_diff(zaklad, h):
     odebrane, nove = [], []
 
     def uzavri_usek():
-        if (Path(soubor).name == "precteno.tsv" and odebrane[:1] == [HLAVICKA_BEZ_TEXTU]
-                and nove[:1] == [HLAVICKA_S_TEXTEM]):
+        if (Path(soubor).name == "precteno.tsv" and odebrane and nove
+                and hlavicka_precteno(odebrane[0].split("\t")) and hlavicka_precteno(nove[0].split("\t"))
+                and len(nove[0]) > len(odebrane[0])):
             del odebrane[0], nove[0]
         doplnene = []
         if odebrane and len(odebrane) == len(nove) and Path(soubor).name == "precteno.tsv":
