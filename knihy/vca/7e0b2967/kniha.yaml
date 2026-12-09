@@ -23,3 +23,12 @@ ocr:
   radku: 6388
   radku: 6388
   poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
+- soubor: "ocr-pp6-1314-r1685.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
+  model: "pp6-1314-r1685: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na ruce let 1685–1691 této knihy; soubor modelu sha256 e8695869e680bb52"
+  nastaveni: "doladěno na 78 řádcích (snímky 209 a 211; přepis claude-opus-5-5/xhigh), 20 epoch, od modelu doladěného na jiných knihách české kurzívy; úsek jedné ruky určený podle stylu písma; řádek vyrovnaný podle účaří"
+  datum: "2026-12-09"
+  snimky: "207–243"
+  stranek: 37
+  radku: 3669
+  poznamka: "jen úsek jedné ruky, od snímku 207 vpravo (y 1276) po snímek 243 vlevo (y 1795); souřadnice v pixelech obrázku (viz stranky-pp6-1314-r1685.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
