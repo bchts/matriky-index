@@ -37,7 +37,7 @@ if a.index:
     kniha = Path(a.index)
     for ocr in sorted(kniha.glob("ocr-*.tsv")):
         jmeno = ocr.stem.removeprefix("ocr-")
-        if jmeno.startswith("pp6-"):
+        if jmeno.startswith(("pp6-", "pp6start-")):
             continue
         st = kniha / ("stranky.tsv" if jmeno == "pero" else f"stranky-{jmeno}.tsv")
         sirky = {}

@@ -104,7 +104,14 @@ try:
         sys.exit("dokonci nezapsal čtení do indexu")
     pocet = sum(1 for _ in open(vysledek[0], encoding="utf-8")) - 1
     presnost = json.loads((prace / "ruce" / ruka / "presnost.json").read_text(encoding="utf-8"))
-    print(f"OK: {vysledek[0].name} má {pocet} řádků; přesnost na kontrolních řádcích {presnost['presnost']}")
+    if not (prace / "shoda.tsv").exists():
+        sys.exit("priprav nezapsal shoda.tsv")
+    ocr("dokonci", KNIHA, ruka, "--bez-treninku", "--procesu", "1")
+    start = list(kniha_dir.glob("ocr-pp6start-*.tsv"))
+    if not start:
+        sys.exit("dokonci --bez-treninku nezapsal čtení startovním modelem")
+    print(f"OK: {vysledek[0].name} má {pocet} řádků; přesnost na kontrolních řádcích {presnost['presnost']}; "
+          f"čtení startovním modelem {start[0].name}")
 finally:
     if not a.nechat:
         shutil.rmtree(kniha_dir, ignore_errors=True)

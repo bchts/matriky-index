@@ -3,6 +3,7 @@ a položku v kniha.yaml. Bere jen řádky v úsecích dané ruky (useky.tsv).
 
     python do_indexu.py <pracovní složka knihy> <ruka> <archiv/kniha> <název čtení> --prepsal <kdo> \
         --start <startovní model> --kraken <verze> --tuzka <verze>
+    python do_indexu.py … --bez-treninku     čtení startovním modelem; do kniha.yaml jde shoda se TužkouOCR
 """
 import argparse
 import csv
@@ -21,7 +22,8 @@ ap.add_argument("prace")
 ap.add_argument("ruka")
 ap.add_argument("kniha")
 ap.add_argument("nazev", help="název čtení, např. pp6-1314-r1685; soubor bude ocr-<název>.tsv")
-ap.add_argument("--prepsal", required=True, help="kdo přepsal řádky tréninku, např. claude-opus-5-5/xhigh")
+ap.add_argument("--prepsal", help="kdo přepsal řádky tréninku, např. claude-opus-5-5/xhigh")
+ap.add_argument("--bez-treninku", action="store_true", help="čtení startovním modelem bez doladění")
 ap.add_argument("--start", required=True, help="startovní model, ze kterého se ladilo")
 ap.add_argument("--kraken", required=True)
 ap.add_argument("--tuzka", required=True)
@@ -96,21 +98,42 @@ def rozsahy(cisla):
     return ", ".join(casti)
 
 
-prepis = list(csv.DictReader(open(ruka / "prepis.tsv", encoding="utf-8"), delimiter="\t"))
-tren = [r for r in prepis if r["ucel"] == "trenink" and r["text"].strip() and r.get("vyradit", "") != "ano"]
-strany_tren = sorted({(int(r["radek"][:4]), r["radek"][4]) for r in tren})
-presnost = json.loads((ruka / "presnost.json").read_text(encoding="utf-8"))
+def cislo(x):
+    return str(x).replace(".", ",")
+
+
 useky_txt = "; ".join(f"{u['od'][:4].lstrip('0')}{u['od'][4]} – {u['do'][:4].lstrip('0')}{u['do'][4]}" for u in useky)
+if a.bez_treninku:
+    shoda = {}
+    if (prace / "shoda.tsv").exists():
+        shoda = {r["ruka"]: r for r in csv.DictReader(open(prace / "shoda.tsv", encoding="utf-8"), delimiter="\t")}
+    s = shoda.get(a.ruka)
+    presnost = json.loads((ruka / "presnost.json").read_text(encoding="utf-8")) if (ruka / "presnost.json").exists() \
+        else None
+    popis = ["startovní model bez doladění"]
+    if s and s["shoda"]:
+        popis.append(f"shoda se čtením TužkaOCR na {s['radku']} řádcích ruky {cislo(s['shoda'])} %")
+    if presnost and "start" in presnost["presnost"]:
+        popis.append(f"na {presnost['radku']} kontrolních řádcích přesnost znaků {cislo(presnost['presnost']['start'])} %")
+    model_txt = (f'{a.nazev}: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) bez doladění; soubor modelu '
+                 f'sha256 {otisk(a.start)}')
+else:
+    if not a.prepsal:
+        sys.exit("chybí --prepsal")
+    prepis = list(csv.DictReader(open(ruka / "prepis.tsv", encoding="utf-8"), delimiter="\t"))
+    tren = [r for r in prepis if r["ucel"] == "trenink" and r["text"].strip() and r.get("vyradit", "") != "ano"]
+    strany_tren = sorted({(int(r["radek"][:4]), r["radek"][4]) for r in tren})
+    presnost = json.loads((ruka / "presnost.json").read_text(encoding="utf-8"))
+    popis = [f"doladěno na {len(tren)} řádcích (strany " + ", ".join(f"{s}{st}" for s, st in strany_tren)
+             + f"; přepis {a.prepsal}) od modelu sha256 {otisk(a.start)}, {a.epochy} epoch",
+             f"na {presnost['radku']} kontrolních řádcích přesnost znaků {cislo(presnost['presnost']['model'])} %"]
+    model_txt = (f'{a.nazev}: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na jedné ruce této '
+                 f'knihy; soubor modelu sha256 {otisk(ruka / "model.safetensors")}')
 polozka = [
     f'- soubor: "ocr-{a.nazev}.tsv"',
     f'  nastroj: "kraken {a.kraken} spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR {a.tuzka}"',
-    f'  model: "{a.nazev}: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na jedné ruce této '
-    f'knihy; soubor modelu sha256 {otisk(ruka / "model.safetensors")}"',
-    f'  nastaveni: "doladěno na {len(tren)} řádcích (strany '
-    + ", ".join(f"{s}{st}" for s, st in strany_tren)
-    + f'; přepis {a.prepsal}) od modelu sha256 {otisk(a.start)}, {a.epochy} epoch; na {presnost["radku"]} '
-      f'kontrolních řádcích přesnost znaků {str(presnost["presnost"]["model"]).replace(".", ",")} %; úsek ruky '
-      f'určený podle stylu písma"',
+    f'  model: "{model_txt}"',
+    f'  nastaveni: "{"; ".join(popis + ["úsek ruky určený podle stylu písma"])}"',
     f'  datum: "{date.today().isoformat()}"',
     f'  snimky: "{rozsahy(r[0] for r in stranky)}"',
     f'  stranek: {len(stranky)}',

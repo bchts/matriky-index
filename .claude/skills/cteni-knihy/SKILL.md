@@ -28,7 +28,7 @@ Zeptej se jednou otázkou s více volbami (AskUserQuestion, multiSelect). Co nez
 |---|---|---|
 | výběr knihy | Claude navrhne knihu podle oddílu 3 | člověk zadá `<archiv>/<kniha>` (případně rozsah snímků) |
 | hranice písařů | Claude prohlédne řádky na hranicích (oddíl 5) | člověk projde `useky.html` a opraví `useky.tsv` |
-| které ruce ladit | ruce s `ladit = ano` v `useky.tsv` | člověk vybere |
+| které ruce ladit | ruce s `ladit = ano` v `useky.tsv` a doporučením „doladit“ v `shoda.tsv`; ostatní přečte startovní model | člověk vybere |
 | přepis řádků | Claude přepíše archy (tokeny, odhad předem) | a) člověk ve formuláři `prepis.html`; b) Claude přepíše a člověk opraví ve formuláři |
 
 Dále se zeptej, jak má být uveden v poli `cetl` a ve `--prepsal` (např. „Jan Novák“); s Claudem se k jménu připíše
@@ -83,6 +83,13 @@ Skeny se jmenují číslem snímku (`0207.jpg`) a leží v `<prace>/skeny/`. Sta
    písmen rozhodne, jestli jde o jinou ruku. Úsek o pár desítkách řádků bývá prosáklý text z rubu nebo nadpis. Oprava: v `useky.tsv` přejmenuj `ruka` (sloučení), posuň `od`/`do` (id řádků), `ladit` ano/ne.
    Po změně `python tools/ocr/ocr.py archy <archiv>/<kniha> <ruka>`.
 3. Ruka na tréninkových a kontrolních stranách (`archy.py` je vypíše) musí být táž; jinak vyber jiné strany.
+4. Ne každou ruku má smysl dolaďovat. `priprav` po úsecích nechá startovní model přečíst 3 strany každé ruky
+   a porovná je se čtením TužkyOCR (`shoda.tsv`): když se dva nezávislé modely shodují, čtou oba dobře. Ruka
+   s doporučením „bez tréninku“ (shoda aspoň 85 %) se nepřepisuje, přečte ji startovní model:
+   `ocr.py dokonci <archiv>/<kniha> <ruka> --bez-treninku` (čtení `ocr-pp6start-…`). Hranice je z Deštného 24-4:
+   shoda 86 % = startovní model 89,8 % znaků, doladění přidalo 0,8 bodu; shoda 74 % = start 82,6 %, doladění
+   +5,8 bodu. Ušetří to celý přepis ruky (5–9 USD). Po opravě `useky.tsv` spusť shodu znovu:
+   `python tools/ocr/shoda.py <pracovní složka knihy> <startovní model>`.
 
 ## 6. Přepis řádků
 
@@ -126,7 +133,8 @@ v `kniha.yaml` a `tools/kontrola.py`.
 - Model vede, když je na kontrolních řádcích aspoň o 2 body přesnosti znaků lepší než startovní model, TužkaOCR
   i každé čtení v indexu (`--min-naskok`, výchozí 2): na 15–20 řádcích je menší rozdíl náhoda.
 - Když doladěný model nevede, skript skončí bez zápisu. Řekni výsledek a navrhni: jiné tréninkové řádky
-  (`ocr.py archy` s jinými stranami), sloučení s podobnou rukou, nebo ruku nechat PERO. Čte-li už startovní model
+  (`ocr.py archy` s jinými stranami), sloučení s podobnou rukou, ruku nechat PERO, nebo čtení startovním modelem
+  (`--bez-treninku`), když startovní model čte lépe než TužkaOCR a čtení v indexu (skript to vypíše). Čte-li už startovní model
   kolem 90 % (úhledná ruka, Deštné 24-4 r1772: start 89,8 %, doladěný 90,6 %), doladění nepomůže. `--presto` jen na
   výslovné přání uživatele.
 - Na konci `python tools/kontrola.py` musí ukázat 0 chyb; commit změn v `knihy/`.
@@ -138,8 +146,10 @@ v `kniha.yaml` a `tools/kontrola.py`.
 | instalace (jednou) | asi 10 min | – |
 | stažení, řádky, úseky (celá kniha) | VČA 3–35 min (184 snímků 3 min, 284 snímků 35 min), řádky a úseky 5–10 min | – |
 | kontrola hranic Claudem | – | malé (`hranice_*.jpg`, obrázek na dvě hranice) |
+| shoda startovního modelu s TužkouOCR (`shoda.tsv`, v `priprav`) | 3 min | – |
 | přepis 70 řádků Claudem (Opus 5.5, xhigh) | 11–45 min | 5–20 milionů, z toho 95 % čtení z mezipaměti; v cenách API 3–9 USD |
 | trénink, kontrola, čtení | 45–60 min na 16 jádrech (z toho trénink 35–40 min) | – |
+| čtení ruky startovním modelem (`--bez-treninku`) | 10–15 min | – |
 | hlavní sezení, které práci řídí | po celou dobu | roste s délkou sezení; viz níže |
 
 Naměřeno na latinské matrice Deštné 24-4 (VČA, 12/2026): ruka v tabulce (66 řádků, 19 otevřených obrázků) 5,6 milionu
