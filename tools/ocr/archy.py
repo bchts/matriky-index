@@ -15,6 +15,8 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+import sys
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # konzole Windows neumí češtinu v cp1252
 
 ap = argparse.ArgumentParser()
 ap.add_argument("prace")
@@ -114,6 +116,8 @@ a interpunkce podle rukopisu, zkratky nerozvádějte a pište i s tečkou, dlouh
 nebo cizí text nebo který je špatně vyříznutý, označte „vyřadit“. Rozpracovaný přepis se ukládá v tomto
 prohlížeči; hotový uložte tlačítkem a soubor <b>prepis.tsv</b> pošlete dál.</p>
 <button onclick="ulozit()">Uložit prepis.tsv</button>
+<label> nebo načíst rozpracovaný prepis.tsv (třeba přepis Clauda k opravě):
+<input type="file" accept=".tsv,.txt" onchange="nacist(this.files[0])"></label>
 {''.join(radky_html)}
 <button onclick="ulozit()">Uložit prepis.tsv</button>
 <script>
@@ -128,6 +132,17 @@ try {{ const s = JSON.parse(localStorage.getItem(KLIC) || "[]");
     r.querySelector(".p").value = x.p; }}); }} catch (e) {{}}
 document.addEventListener("input", () => {{ try {{ localStorage.setItem(KLIC, JSON.stringify(stav())); }} catch (e) {{}} }});
 function cisty(s) {{ return s.replace(/[\\t\\r\\n]+/g, " ").trim(); }}
+async function nacist(f) {{
+  if (!f) return;
+  const radkyTsv = (await f.text()).split(/\\r?\\n/).filter(Boolean);
+  const hlava = radkyTsv.shift().split("\\t");
+  const sl = k => hlava.indexOf(k);
+  const podleId = Object.fromEntries(radkyTsv.map(l => {{ const c = l.split("\\t"); return [c[sl("radek")], c]; }}));
+  radky.forEach(r => {{ const c = podleId[r.dataset.id]; if (!c) return;
+    r.querySelector(".t").value = c[sl("text")] || ""; r.querySelector(".n").checked = c[sl("jistota")] === "nejistá";
+    r.querySelector(".v").checked = c[sl("vyradit")] === "ano"; r.querySelector(".p").value = c[sl("poznamka")] || ""; }});
+  try {{ localStorage.setItem(KLIC, JSON.stringify(stav())); }} catch (e) {{}}
+}}
 function ulozit() {{
   const t = ["radek\\tucel\\ttext\\tjistota\\tvyradit\\tpoznamka"].concat(stav().map(x =>
     [x.id, x.ucel, cisty(x.t), x.n ? "nejistá" : (x.t ? "jistá" : ""), x.v ? "ano" : "", cisty(x.p)].join("\\t")));

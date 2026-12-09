@@ -8,6 +8,7 @@ import csv
 import json
 import sys
 from pathlib import Path
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # konzole Windows neumí češtinu v cp1252
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from spolecne import lev, lev_usek  # noqa: E402

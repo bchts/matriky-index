@@ -19,6 +19,7 @@ import os
 import subprocess
 import sys
 from pathlib import Path
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # konzole Windows neumí češtinu v cp1252
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from spolecne import INDEX, OCR, Stav, bez_uspani, prace, python_pro, spust  # noqa: E402
@@ -70,6 +71,10 @@ def priprav(a):
     skeny = d / "skeny"
     args = [a.kniha, skeny, "--sirka", a.sirka] + (["--snimky", a.snimky] if a.snimky else []) \
         + (["--kod", a.kod] if a.kod else []) + (["--sign", a.sign] if a.sign else [])
+    if a.bez_stazeni:
+        if not any(skeny.glob("*.jpg")):
+            sys.exit(f"ve {skeny} nejsou žádné skeny (<snímek>.jpg)")
+        stav["stazeno"] = True
     if not stav["stazeno"]:
         spust("kraken", "stahni.py", *args)
         stav["stazeno"] = True
@@ -156,6 +161,8 @@ p.add_argument("--sign")
 p.add_argument("--lambda", dest="lam", type=float, default=3000)
 p.add_argument("--min-radku", type=int, default=400)
 p.add_argument("--znovu", action="store_true", help="znovu rozdělit na úseky (přepíše useky.tsv)")
+p.add_argument("--bez-stazeni", action="store_true",
+               help="skeny už jsou v <prace>/skeny (stažené ručně nebo v prohlížeči), nestahovat")
 p.set_defaults(fn=priprav)
 p = sub.add_parser("archy")
 p.add_argument("kniha")

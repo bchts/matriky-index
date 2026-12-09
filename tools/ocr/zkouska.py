@@ -3,6 +3,7 @@
 import sys
 import tempfile
 from pathlib import Path
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # konzole Windows neumí češtinu v cp1252
 
 TEXT = "Pokrzten gest Jan Syn Waczlawa"
 

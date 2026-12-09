@@ -17,6 +17,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 from scipy.cluster.hierarchy import fcluster, linkage
+import sys
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # konzole Windows neumí češtinu v cp1252
 
 ap = argparse.ArgumentParser()
 ap.add_argument("prace")

@@ -1,0 +1,127 @@
+---
+name: cteni-knihy
+description: >-
+  Přečte celou knihu matrik v české kurzívě 17.–18. století strojově, modely PP-OCRv6 doladěnými na jednotlivé ruce
+  písařů, a výsledek zapíše do indexu jako další strojové čtení (ocr-pp6-….tsv): stažení skenů, rozdělení na řádky,
+  úseky podle písařů, přepis 50+20 řádků na ruku, trénink, kontrola přesnosti, čtení a pull request. Na začátku se
+  zeptá, co chce člověk udělat nebo rozhodnout sám; zbytek udělají skripty tools/ocr a Claude. Použij, když uživatel
+  chce přečíst nebo zaindexovat celou knihu, doladit čtecí model na písaře, „prožene knihu doladěným modelem“, nebo
+  zmíní tools/ocr, PP-OCRv6, kraken či TužkuOCR.
+---
+
+# Čtení celé knihy doladěnými modely
+
+Skripty jsou v `tools/ocr/` (přehled: `python tools/ocr/ocr.py --help`). Skill je spouští a dělá mezi nimi to, co
+stroj sám neudělá: kontrolu hranic písařů a přepis řádků, pokud si je nevzal člověk. Pravidla indexu
+z [AGENTS.md](../../../AGENTS.md) platí i tady (pole `cetl`, věkové hranice, pull request jen se souhlasem).
+
+Proč takhle: model doladěný na 50 řádcích jedné ruky čte tu ruku o 10–15 bodů přesnosti znaků lépe než nedoladěný
+model, TužkaOCR i Transkribus a najde o 14–27 bodů víc jmen než PERO. Na jinou ruku se zisk přenese, jen když píše
+podobně; jinak čte hůř než PERO. Proto se ladí po úsecích jedné ruky a před zápisem se ověří na kontrolních řádcích.
+
+## 1. Na začátku: co chce člověk udělat sám
+
+Zeptej se jednou otázkou s více volbami (AskUserQuestion, multiSelect). Co nezaškrtne, udělá Claude:
+
+| volba | když ji člověk nechce | když ji chce |
+|---|---|---|
+| výběr knihy | Claude navrhne knihu podle oddílu 3 | člověk zadá `<archiv>/<kniha>` (případně rozsah snímků) |
+| hranice písařů | Claude prohlédne řádky na hranicích (oddíl 5) | člověk projde `useky.html` a opraví `useky.tsv` |
+| které ruce ladit | ruce s `ladit = ano` v `useky.tsv` | člověk vybere |
+| přepis řádků | Claude přepíše archy (tokeny, odhad předem) | a) člověk ve formuláři `prepis.html`; b) Claude přepíše a člověk opraví ve formuláři |
+
+Dále se zeptej, jak má být uveden v poli `cetl` a ve `--prepsal` (např. „Jan Novák“); s Claudem se k jménu připíše
+model a effort (`Jan Novák + claude-opus-5-5/xhigh`). Před prací řekni odhad (oddíl 8) a počkej na souhlas.
+Odeslání výsledku (pull request) potvrzuje člověk vždy.
+
+## 2. Prostředí
+
+1. `python tools/ocr/ocr.py over` (s Pythonem z prostředí `~/matriky-ocr/venv`). Ukáže Python, TužkuOCR, kraken,
+   torch, překladač C++ a startovní model; na konci zkouší čtení vykresleného řádku.
+2. Chybí-li něco: instalace stahuje Python balíky (asi 1,7 GB) a model (13 MB) – **jen s výslovným souhlasem
+   uživatele**. Windows: `powershell -ExecutionPolicy Bypass -File tools\ocr\install.ps1`; macOS a Linux:
+   `bash tools/ocr/install.sh`. Překladač C++ (jen pro trénink) skripty jen ohlásí; instaluje ho uživatel.
+3. Pracovní složka knihy je `~/matriky-ocr/<archiv>/<kniha>` (jinak `--prace` nebo `OCR_PRACE`); skeny, řádky a
+   modely do indexu nejdou. Dvě oddělená prostředí: `OCR_PYTHON_TUZKA`, `OCR_PYTHON_KRAKEN`; startovní model jinde
+   než v `~/matriky-ocr/modely/start.safetensors`: `OCR_START_MODEL`.
+
+## 3. Výběr knihy
+
+- Česká kurzíva 17.–18. století. Latinu a kurent model nezkoušel; ty nech PERO.
+- Nic mladšího než 100 let u narození a 75 let u sňatků a úmrtí (AGENTS.md).
+- Kniha ještě nemá čtení `ocr-pp6-…` v `kniha.yaml` a nikdo ji nečte: `gh issue list --repo pe-pan/matriky-index
+  --search "Čtu: <archiv>/<kniha>"`. Nabídni založení issue „Čtu: <archiv>/<kniha>“ (se souhlasem).
+- Archiv musí dovolovat stažení (oddíl 4). Kniha v archivu, který nejde, je kniha pro PERO nebo pro čtení očima.
+
+## 4. Stažení skenů
+
+Všechny dotazy jdou přes `tools/scan/slusne.py`. Ověření robotů (CAPTCHA, ALTCHA, „nejste robot“) nikdy neřeš a
+neobcházej; cookies ani přihlášení z prohlížeče nikdy nedávej skriptům.
+
+| archiv | jak |
+|---|---|
+| Porta fontium, VČA | `ocr.py priprav` stáhne sám (VČA případně `--kod`, `--sign` z názvu souboru v ARON) |
+| eBadatelna SOA Praha | skriptům 403: kniha otevřená v Chromu uživatele, do karty vložit `tools/ocr/prohlizec.js`, `stahniEbadatelna(<id>, <od>, <do>)` (15 s na snímek; Chrome se napoprvé zeptá na automatické stahování); pak `python tools/ocr/stahni.py soapraha/<id> <skeny> --ze-stazenych` |
+| Acta Publica MZA | jen jednotlivé snímky (`stahniMza` v prohlížeči); po desítkách dotazů na dlaždice blokuje IP. Celé knihy ne. |
+| ZA Opava, FamilySearch | stahuje člověk ručně; snímky pojmenované číslem snímku (`0001.jpg`) do `<prace>/skeny/` |
+| DigiArchiv SOA Třeboň | ne: podmínky zakazují nástroje AI i hromadné stahování |
+
+Skeny se jmenují číslem snímku (`0207.jpg`) a leží v `<prace>/skeny/`. Stažené ručně nebo v prohlížeči:
+`ocr.py priprav <archiv>/<kniha> --bez-stazeni`.
+
+## 5. Příprava a hranice písařů
+
+1. `python tools/ocr/ocr.py priprav <archiv>/<kniha>`: řádky (TužkaOCR), styl písma, úseky (`useky.tsv`,
+   `useky.html`), návrh rukou a podklady k přepisu (`ruce/<ruka>/prepis.html`, `arch_*.jpg`, `prepis.tsv`).
+   Jde přerušit a spustit znovu.
+2. Hranice ověř vždy, styl je jen návrh: na Litomyšli s λ 10000 slil čtyři ruce do jednoho úseku. Claude prohlédne
+   u každé hranice v `useky.tsv` 3 řádky před a 3 po (`radky/<snímek>/<id>.png`) a podle tvarů písmen rozhodne, jestli
+   jde o jinou ruku. Oprava: v `useky.tsv` přejmenuj `ruka` (sloučení), posuň `od`/`do` (id řádků), `ladit` ano/ne.
+   Po změně `python tools/ocr/ocr.py archy <archiv>/<kniha> <ruka>`.
+3. Ruka na tréninkových a kontrolních stranách (`archy.py` je vypíše) musí být táž; jinak vyber jiné strany.
+
+## 6. Přepis řádků
+
+Archy: `ruce/<ruka>/arch_*.jpg` (10 řádků, vlevo id). Výstup: `ruce/<ruka>/prepis.tsv` se sloupci `radek ucel text
+jistota vyradit poznamka`; `ucel` (trenink/kontrola) je předvyplněný, nesmí se měnit.
+
+Pravidla přepisu (stejná pro člověka i Clauda):
+- doslovně: stará ortografie (w, g za j, y, ss, cz, rz, au), velká a malá písmena a interpunkce podle rukopisu;
+- zkratky nerozvádět, přepsat i s tečkou; dlouhé s jako „s“; dělicí znaménko na konci řádku vynechat;
+- bez závorek a otazníků v textu; nejisté místo → `jistota nejistá` a poznámka; škrt, cizí text ve výřezu nebo
+  špatný výřez → `vyradit ano`. Řádek s jedním sporným písmenem do tréninku smí.
+
+Claude: jeden pomocný agent (model opus, effort xhigh), jen místní soubory, nejvýš asi 45 otevřených obrázků, žádní
+další agenti. Člověk: pošli mu `prepis.html` (přepis ukládá průběžně v prohlížeči, tlačítkem uloží `prepis.tsv`;
+tlačítkem „načíst“ otevře i přepis Clauda k opravě). Hotový `prepis.tsv` patří do `ruce/<ruka>/`.
+
+Celé zápisy, které se při přepisu přečtou (datum, jména), zapiš do `knihy/<archiv>/<kniha>/precteno.tsv` podle
+AGENTS.md: `jistota nízká`, v `ostatni` poznámka, že jde jen o řádky vybrané k tréninku.
+
+## 7. Dokončení ruky
+
+`python tools/ocr/ocr.py dokonci <archiv>/<kniha> <ruka> --prepsal "<jméno> + <model>/<effort>"`:
+trénink (asi 35 min, počítač nesmí usnout – skript to zařídí), přesnost na kontrolních řádcích proti startovnímu
+modelu, TužceOCR a čtením v indexu, čtení úseků ruky, zápis `ocr-pp6-<kniha>-<ruka>.tsv`, `stranky-…tsv`, položka
+v `kniha.yaml` a `tools/kontrola.py`.
+
+- Když doladěný model nevede, skript skončí bez zápisu. Řekni výsledek a navrhni: jiné tréninkové řádky
+  (`ocr.py archy` s jinými stranami), sloučení s podobnou rukou, nebo ruku nechat PERO. `--presto` jen na výslovné
+  přání uživatele.
+- Na konci `python tools/kontrola.py` musí ukázat 0 chyb; commit změn v `knihy/`.
+
+## 8. Odhad nákladů (na jednu ruku)
+
+| krok | čas | tokeny Clauda |
+|---|---|---|
+| stažení, řádky, úseky (celá kniha, 300 snímků) | 35 min stažení (VČA), 5 min řádky | – |
+| kontrola hranic Claudem | – | malé (desítky obrázků řádků) |
+| přepis 70 řádků Claudem | 25–45 min | asi 0,3 milionu |
+| trénink, kontrola, čtení | asi 1 h na 16 jádrech | – |
+
+## 9. Odeslání
+
+Shrň výsledek (ruce, přesnost na kontrolních řádcích, počet řádků, co zůstalo PERO) a nabídni pull request podle
+AGENTS.md; do popisu napiš i jméno modelu, jeho otisk z `kniha.yaml` a startovní model. Bez souhlasu nic neodesílej.
+Model ruky (`ruce/<ruka>/model.safetensors`) a `prepis.tsv` uživatel schová; jsou startem pro další knihy a správce
+indexu o ně může požádat.

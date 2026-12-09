@@ -18,6 +18,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # konzole Windows neumí češtinu v cp1252
 
 PARAMETRY = ["--resize", "union", "-f", "path", "-p", "0.85", "--augment", "-B", "4", "--max-width", "2048",
              "-r", "1e-4", "--warmup", "20", "-q", "fixed"]
