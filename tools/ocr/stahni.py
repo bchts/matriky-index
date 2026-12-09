@@ -25,8 +25,8 @@ ap.add_argument("kniha")
 ap.add_argument("skeny")
 ap.add_argument("--snimky", help="rozsah snímků, např. 1-50,60; bez něj celá kniha")
 ap.add_argument("--sirka", type=int, default=2400)
-ap.add_argument("--kod", help="VČA: kód knihy z názvu souborů v ARON (CZ_215000010_00190_<kód>_…)")
-ap.add_argument("--sign", help="VČA: signatura knihy (1314, 120-1)")
+ap.add_argument("--kod", help="VČA: kód zipu knihy (CZ_215000010_00190_<kód>_…); bez něj z API ARON podle url v kniha.yaml")
+ap.add_argument("--sign", help="VČA: signatura v názvu zipu (1314, 120-1, M06-1593); bez ní z API ARON")
 ap.add_argument("--ze-stazenych", nargs="?", const=str(Path.home() / "Downloads"), metavar="SLOŽKA",
                 help="převzít snímky stažené v prohlížeči (tools/ocr/prohlizec.js): <archiv>-<kniha>_<snímek>.jpg "
                      "ze složky stažených souborů")
@@ -79,12 +79,41 @@ if archiv == "portafontium":
     r = subprocess.run([sys.executable, "-I", str(INDEX / "tools/scan/pfl.py"), url, str(out), str(a.sirka), *useky])
     sys.exit(r.returncode)
 
+
+def aron_kod_sign(url):
+    """Kód a signatura zipu knihy VČA z názvu souboru snímku v API ARON (jeden dotaz); signatura v názvu knihy
+    se od té v zipu liší (M-6 1593 je M06-1593)."""
+    m = re.search(r"/apu/([0-9a-f-]{36})", url or "")
+    if not m:
+        return None, None
+    sys.path.insert(0, str(INDEX / "tools/scan"))
+    import json
+    import slusne
+    try:
+        data = json.load(slusne.urlopen(f"https://aron.vychodoceskearchivy.cz/api/aron/apu/{m[1]}", druh="stranka",
+                                        timeout=60))
+    except Exception as e:  # ARON občas vypadne; pak zbývá --kod a --sign
+        print(f"API ARON neodpovědělo: {e}", flush=True)
+        return None, None
+    for do in data.get("digitalObjects") or []:
+        for f in do.get("files") or []:
+            m = re.match(r"CZ_215000010_00190_([A-Z0-9]{8})_\d+_sign-(.+)\.jpe?g$", f.get("name") or "", re.I)
+            if m:
+                return m[1], m[2]
+    return None, None
+
+
 if archiv == "vca":
     nazev = yml.get("nazev", "")
     kod = a.kod or (re.search(r"kód ([A-Z0-9]{8})", nazev) or [None, None])[1]
-    sign = a.sign or (re.search(r"sign\.?:? ?([0-9][0-9A-Za-z-]*)", nazev) or [None, None])[1]
+    sign = a.sign
     if not kod or not sign:
-        sys.exit("VČA: zadejte --kod a --sign (kód je v názvu souboru snímku v ARON: CZ_215000010_00190_<kód>_…)")
+        aron_kod, aron_sign = aron_kod_sign(yml.get("url"))
+        kod = kod or aron_kod
+        sign = sign or aron_sign or (re.search(r"sign\.?:? ?([0-9][0-9A-Za-z-]*)", nazev) or [None, None])[1]
+    if not kod or not sign:
+        sys.exit("VČA: zadejte --kod a --sign (z názvu souboru snímku v ARON: CZ_215000010_00190_<kód>_…_sign-<sign>)")
+    print(f"VČA: kód {kod}, signatura {sign}", flush=True)
     sys.path.insert(0, str(INDEX / "tools/scan"))
     from PIL import Image
     from rzip import RangeFile
