@@ -1,5 +1,5 @@
-datum	ruka	useky	trenink	kontrola	doladeny	startovni	tuzka	jina_cteni	naskok	vysledek	cteni	prepsal	poznamka
-2026-12-09	r6	28R–31R; 32L–50L; 113L–122L; 159R–172R	41	14	88.4	82.6	74.7		5.8	zapsáno	ocr-pp6-62112025-r6.tsv	pe-pan + claude-opus-5-5/xhigh	
-2026-12-09	r1772	50R–66R; 67L–82R; 82R–88R; 88R–95L; 122R–149L; 173L–184R	43	17	90.6	89.8	88.0		0.8	zapsáno	ocr-pp6-62112025-r1772.tsv	pe-pan + claude-opus-5-5/xhigh	zapsáno před pravidlem náskoku aspoň 2 bodů; dnes by nevedlo
-2026-12-09	r1	2L–18R; 96R–104R								bez tréninku	ocr-pp6start-62112025-r1.tsv		shoda startovního modelu s TužkouOCR 85.3 %
-2026-12-09	r4	18R–28L; 104R–112R; 149R–159L	47	18	88.6	75.5	74.6		13.1	zapsáno	ocr-pp6-62112025-r4.tsv	pe-pan + claude-opus-5-5/xhigh	
+datum	ruka	useky	trenink	kontrola	doladeny	startovni	tuzka	jina_cteni	naskok	vysledek	cteni	start	prepsal	poznamka
+2026-12-09	r6	28R–31R; 32L–50L; 113L–122L; 159R–172R	41	14	88.4	82.6	74.7		5.8	zapsáno	ocr-pp6-62112025-r6.tsv	3108259779f5abfe	pe-pan + claude-opus-5-5/xhigh	
+2026-12-09	r1772	50R–66R; 67L–82R; 82R–88R; 88R–95L; 122R–149L; 173L–184R	43	17	90.6	89.8	88.0		0.8	zapsáno	ocr-pp6-62112025-r1772.tsv	3108259779f5abfe	pe-pan + claude-opus-5-5/xhigh	zapsáno před pravidlem náskoku aspoň 2 bodů; dnes by nevedlo
+2026-12-09	r1	2L–18R; 96R–104R								bez tréninku	ocr-pp6start-62112025-r1.tsv	3108259779f5abfe		shoda startovního modelu s TužkouOCR 85.3 %
+2026-12-09	r4	18R–28L; 104R–112R; 149R–159L	47	18	88.6	75.5	74.6		13.1	zapsáno	ocr-pp6-62112025-r4.tsv	3108259779f5abfe	pe-pan + claude-opus-5-5/xhigh	
