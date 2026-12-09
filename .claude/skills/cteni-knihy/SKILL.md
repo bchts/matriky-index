@@ -51,7 +51,8 @@ Odeslání výsledku (pull request) potvrzuje člověk vždy.
 - Knihu vybírá člověk, obvykle podle vesnice svého rodu; Claude ji jen navrhne, když o to požádá.
 - Kandidáty vypiš jedním příkazem, `kniha.yaml`, `precteno.tsv` ani `PREHLED.md` nečti:
   `python tools/ocr/kandidati.py [--farnost <obec>] [--roky 1650-1750] [--jazyk 'lat|něm|kurent|čes|tab']`. Vypíše
-  matriky z archivů, které skripty stáhnou, bez knih s `ocr-pp6`, jeden řádek na knihu (roky, snímky, jazyk a písmo
+  matriky z archivů, které skripty stáhnou, bez knih, na kterých už někdo dolaďoval (`ocr-pp6`, `doladeni.tsv`;
+  `--i-zacate` je ukáže i s pokusy), jeden řádek na knihu (roky, snímky, jazyk a písmo
   podle popisu, strojová čtení, zápisy očima). Ukázkové snímky neotvírej, písmo napoví jazyk a roky.
 - Nikdo ji nečte: `gh issue list --repo pe-pan/matriky-index --search "Čtu"` (jeden dotaz na všechny knihy).
   Nabídni založení issue „Čtu: <archiv>/<kniha>“ (se souhlasem).
@@ -149,7 +150,7 @@ v `kniha.yaml` a `tools/kontrola.py`.
   i každé čtení v indexu (`--min-naskok`, výchozí 2): na 15–20 řádcích je menší rozdíl náhoda.
 - Každý pokus o ruku, i neúspěšný, zapíše `dokonci` jako řádek do `knihy/<archiv>/<kniha>/doladeni.tsv` (přesnost
   doladěného a startovního modelu, TužkyOCR a ostatních čtení, náskok, výsledek); commitni ho i bez čtení, ať další
-  čtenář ruku nezkouší znovu. `kandidati.py` pokusy vypíše.
+  čtenář ruku nezkouší znovu. `kandidati.py` takovou knihu nenabízí (s `--i-zacate` ji vypíše i s pokusy).
 - Když doladěný model nevede, skript skončí bez zápisu čtení. Řekni výsledek a navrhni: jiné tréninkové řádky
   (`ocr.py archy` s jinými stranami), sloučení s podobnou rukou, ruku nechat PERO, nebo čtení startovním modelem
   (`--bez-treninku`), když startovní model čte lépe než TužkaOCR a čtení v indexu (skript to vypíše). Čte-li už startovní model
