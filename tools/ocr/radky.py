@@ -23,6 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from spolecne import cislo_snimku  # noqa: E402
 
 VYSKA_VYREZU = 80
+TMAVY_PRUH = 80
 src, dst = Path(sys.argv[1]), Path(sys.argv[2])
 base = Config()
 cfg = build_domain_config(base, DomainRegistry(base).resolve("handwritten"), explicit_overrides={})
@@ -77,7 +78,8 @@ for img_path in skeny:
         pl._pitch_calibrate(region.lines)
         for line in region.lines:
             g = vyrez(img, line, s, VYSKA_VYREZU, 1.15, 0.1)
-            if g is None:
+            # světlé písmo na tmavém pruhu je štítek archivu na skenu (VČA: CZ_215000010_…_sign-…), ne zápis
+            if g is None or np.median(g) < TMAVY_PRUH:
                 continue
             xs = [x * s for x, _ in line.baseline]
             ys = [y * s for _, y in line.baseline]
