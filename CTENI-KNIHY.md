@@ -105,7 +105,7 @@ Skripty stahují přes `tools/scan/slusne.py`, který sám dodržuje limity arch
 | archiv | jak |
 |---|---|
 | [Porta fontium](https://www.portafontium.eu/) (SOA Plzeň) | `ocr.py priprav` stáhne sám |
-| [VČA – ARON](https://aron.vychodoceskearchivy.cz/) (SOA Zámrsk) | `ocr.py priprav` stáhne sám (případně `--kod` a `--sign` z názvu souboru snímku) |
+| [VČA – ARON](https://aron.vychodoceskearchivy.cz/) (SOA Zámrsk) | `ocr.py priprav` stáhne sám; zip knihy najde podle odkazu v `kniha.yaml` |
 | [eBadatelna SOA Praha](https://ebadatelna.soapraha.cz/) | v Chromu: otevřít knihu, do karty vložit [`tools/ocr/prohlizec.js`](tools/ocr/prohlizec.js), `stahniEbadatelna(<id>, <od>, <do>)` (15 s na snímek; Chrome se napoprvé zeptá na automatické stahování), pak `stahni.py soapraha/<id> <skeny> --ze-stazenych` a `ocr.py priprav <kniha> --bez-stazeni` |
 | [Acta Publica](https://www.mza.cz/actapublica/) (MZA Brno) | v prohlížeči jen po jednotlivých snímcích (`stahniMza`); při rychlém stahování archiv dočasně blokuje IP |
 | [Digitální badatelna ZA Opava](https://digi.archives.cz/da/), [FamilySearch](https://www.familysearch.org/) | ručně; snímky pojmenované číslem (`0001.jpg`) do `~/matriky-ocr/<kniha>/skeny/`, pak `--bez-stazeni` |
@@ -121,7 +121,7 @@ jeden přepsaný správně a jeden s chybou, kterou si můžete zkusit opravit. 
 
 - přepište doslovně, jak je napsáno: stará ortografie (w, g za j, y, ss, cz, rz, au), velká a malá písmena
   a interpunkce podle rukopisu; zkratky nerozvádějte a pište i s tečkou; dlouhé s jako „s“; dělicí znaménko na
-  konci řádku vynechte;
+  konci řádku vynechte; v latině pište u/v, i/j a ij, æ a ę tak, jak jsou psané, a nadepsaná písmena do řádku (Stæ);
 - co nepřečtete jistě, označte „nejisté“ a do poznámky napište proč; řádek s přeškrtnutým nebo cizím textem nebo
   špatně vyříznutý označte „vyřadit“;
 - práce se ukládá průběžně v prohlížeči; hotovou uložte tlačítkem „Uložit prepis.tsv“ a přiložte do issue knihy

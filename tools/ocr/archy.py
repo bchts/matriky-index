@@ -124,7 +124,8 @@ margin:4px 0}}.p{{width:60%}}.id{{color:#777;font-size:12px}}button{{font-size:1
 <h1>Přepis řádků – ruka {html.escape(a.ruka)}</h1>
 <p>Přepište každý řádek přesně, jak je napsán: stará ortografie (w, g za j, y, ss, cz, rz), velká a malá písmena
 a interpunkce podle rukopisu, zkratky nerozvádějte a pište i s tečkou, dlouhé s jako „s“, dělicí znaménko na konci
-řádku vynechte. Co nepřečtete jistě, označte „nejisté“ a do poznámky napište proč. Řádek, ve kterém je přeškrtnutý
+řádku vynechte. V latině pište u/v, i/j a ij, æ a ę tak, jak jsou psané, a nadepsaná písmena do řádku (Stæ).
+Co nepřečtete jistě, označte „nejisté“ a do poznámky napište proč. Řádek, ve kterém je přeškrtnutý
 nebo cizí text nebo který je špatně vyříznutý, označte „vyřadit“. Rozpracovaný přepis se ukládá v tomto
 prohlížeči; hotový uložte tlačítkem a soubor <b>prepis.tsv</b> pošlete dál.</p>
 <div class="vzor"><b>Vzor</b> (z jiné knihy, do přepisu se neukládá)

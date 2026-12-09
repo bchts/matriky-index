@@ -63,7 +63,7 @@ neobcházej; cookies ani přihlášení z prohlížeče nikdy nedávej skriptům
 
 | archiv | jak |
 |---|---|
-| Porta fontium, VČA | `ocr.py priprav` stáhne sám (VČA případně `--kod`, `--sign` z názvu souboru v ARON) |
+| Porta fontium, VČA | `ocr.py priprav` stáhne sám (VČA: kód a signaturu zipu najde v API ARON podle `url`; když ARON neodpoví, `--kod`, `--sign` z názvu souboru snímku) |
 | eBadatelna SOA Praha | skriptům 403: kniha otevřená v Chromu uživatele, do karty vložit `tools/ocr/prohlizec.js`, `stahniEbadatelna(<id>, <od>, <do>)` (15 s na snímek; Chrome se napoprvé zeptá na automatické stahování); pak `python tools/ocr/stahni.py soapraha/<id> <skeny> --ze-stazenych` |
 | Acta Publica MZA | jen jednotlivé snímky (`stahniMza` v prohlížeči); po desítkách dotazů na dlaždice blokuje IP. Celé knihy ne. |
 | ZA Opava, FamilySearch | stahuje člověk ručně; snímky pojmenované číslem snímku (`0001.jpg`) do `<prace>/skeny/` |
@@ -78,8 +78,8 @@ Skeny se jmenují číslem snímku (`0207.jpg`) a leží v `<prace>/skeny/`. Sta
    `useky.html`), návrh rukou a podklady k přepisu (`ruce/<ruka>/prepis.html`, `arch_*.jpg`, `prepis.tsv`).
    Jde přerušit a spustit znovu.
 2. Hranice ověř vždy, styl je jen návrh: na Litomyšli s λ 10000 slil čtyři ruce do jednoho úseku. Claude prohlédne
-   u každé hranice v `useky.tsv` 3 řádky před a 3 po (`radky/<snímek>/<id>.png`) a podle tvarů písmen rozhodne, jestli
-   jde o jinou ruku. Oprava: v `useky.tsv` přejmenuj `ruka` (sloučení), posuň `od`/`do` (id řádků), `ladit` ano/ne.
+   `hranice/hranice_*.jpg` (u každé hranice v `useky.tsv` 3 řádky před a 3 po, dvě hranice na obrázek) a podle tvarů
+   písmen rozhodne, jestli jde o jinou ruku. Úsek o pár desítkách řádků bývá prosáklý text z rubu nebo nadpis. Oprava: v `useky.tsv` přejmenuj `ruka` (sloučení), posuň `od`/`do` (id řádků), `ladit` ano/ne.
    Po změně `python tools/ocr/ocr.py archy <archiv>/<kniha> <ruka>`.
 3. Ruka na tréninkových a kontrolních stranách (`archy.py` je vypíše) musí být táž; jinak vyber jiné strany.
 
@@ -90,12 +90,18 @@ jistota vyradit poznamka`; `ucel` (trenink/kontrola) je předvyplněný, nesmí 
 
 Pravidla přepisu (stejná pro člověka i Clauda):
 - doslovně: stará ortografie (w, g za j, y, ss, cz, rz, au), velká a malá písmena a interpunkce podle rukopisu;
+- latina: u/v, i/j/y a ij jak jsou psané (Vxor, Antonij), spřežka æ a e s ocáskem ę jak jsou psané, nadepsaná písmena
+  do řádku (Stæ), zkracovací čárku a kličku za zkratkou vynechat (oes, hort:), et-značku psát et, přízvuky ponechat
+  (Deschnâ, quòd);
 - zkratky nerozvádět, přepsat i s tečkou; dlouhé s jako „s“; dělicí znaménko na konci řádku vynechat;
-- bez závorek a otazníků v textu; nejisté místo → `jistota nejistá` a poznámka; škrt, cizí text ve výřezu nebo
-  špatný výřez → `vyradit ano`. Řádek s jedním sporným písmenem do tréninku smí.
+- bez závorek a otazníků v textu; nejisté místo → `jistota nejistá` a poznámka; škrt, dva řádky v jednom výřezu,
+  cizí text nebo useknuté písmeno ve výřezu → `vyradit ano`. Výřez, který začíná nebo končí čistě mezi písmeny
+  uprostřed slova (zbytek je v sousedním výřezu nebo ve vazbě), do tréninku smí: přepiš jen to, co je ve výřezu.
+  Řádek s jedním sporným písmenem do tréninku smí.
 
 Claude: jeden pomocný agent (model opus, effort xhigh), jen místní soubory, nejvýš asi 45 otevřených obrázků, žádní
-další agenti. Člověk: pošli mu `prepis.html` (přepis ukládá průběžně v prohlížeči, tlačítkem uloží `prepis.tsv`;
+další agenti; zadání podle [zadani-prepisu.md](zadani-prepisu.md). Agent si smí zvětšit výřez z celého snímku
+(`skeny/`), řádky v `radky/` mají jen 80 px. Člověk: pošli mu `prepis.html` (přepis ukládá průběžně v prohlížeči, tlačítkem uloží `prepis.tsv`;
 tlačítkem „načíst“ otevře i přepis Clauda k opravě). Hotový `prepis.tsv` patří do `ruce/<ruka>/`.
 
 Celé zápisy, které se při přepisu přečtou (datum, jména), zapiš do `knihy/<archiv>/<kniha>/precteno.tsv` podle
