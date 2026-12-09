@@ -26,7 +26,8 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # konzole Windows neumí češtinu v cp1252
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from spolecne import INDEX, OCR, Stav, bez_uspani, prace, python_pro, spust, zapis_doladeni  # noqa: E402
+from spolecne import (INDEX, OCR, Stav, bez_uspani, otisk, prace, python_pro, spust, volne_jmeno,  # noqa: E402
+                      zapis_doladeni)
 
 
 def koren(a):
@@ -161,14 +162,14 @@ def pokus(a, d, vysledek, cteni="", poznamka=""):
         "kontrola": p.get("radku", ""), "doladeny": "" if vysledek == "bez tréninku" else pr.get("model", ""),
         "startovni": pr.get("start", ""), "tuzka": pr.get("tz", ""), "jina_cteni": jina,
         "naskok": "" if vysledek == "bez tréninku" else p.get("naskok", ""), "vysledek": vysledek, "cteni": cteni,
-        "prepsal": a.prepsal or "", "poznamka": poznamka})
+        "start": otisk(start_model(a)), "prepsal": a.prepsal or "", "poznamka": poznamka})
 
 
 def dokonci(a):
     d = prace(a.kniha, koren(a))
     ruka = d / "ruce" / a.ruka
     if a.bez_treninku:
-        nazev = a.nazev or f"pp6start-{Path(a.kniha).name[:12].lower()}-{a.ruka}"
+        nazev = volne_jmeno(a.kniha, a.nazev or f"pp6start-{Path(a.kniha).name[:12].lower()}-{a.ruka}")
         cist_a_zapsat(a, d, start_model(a), nazev, "--bez-treninku")
         import csv
         shoda = {r["ruka"]: r["shoda"] for r in csv.DictReader(open(d / "shoda.tsv", encoding="utf-8"), delimiter="\t")} \
@@ -190,8 +191,10 @@ def dokonci(a):
             spust("kraken", "kraken_krok.py", "trenuj", ruka, start, "--epochy", a.epochy)
     spust("kraken", "kraken_krok.py", "cti", model, "model", ruka / "kontrola", "--procesu", "1")
     spust("kraken", "kraken_krok.py", "cti", start, "start", ruka / "kontrola", "--procesu", "1")
+    # nové doladění téže ruky (lepší model, jiné řádky) se zapíše vedle starého a musí vést i před ním
+    nazev = volne_jmeno(a.kniha, a.nazev or f"pp6-{Path(a.kniha).name[:12].lower()}-{a.ruka}")
     r = subprocess.run([python_pro("tuzka"), str(OCR / "presnost.py"), str(d), a.ruka, "--index",
-                        str(INDEX / "knihy" / a.kniha), "--min-naskok", str(a.min_naskok)],
+                        str(INDEX / "knihy" / a.kniha), "--min-naskok", str(a.min_naskok), "--vynech", nazev],
                        env=dict(os.environ, PYTHONUTF8="1"))
     if r.returncode == 3 and not a.presto:
         pokus(a, d, "nevede")
@@ -203,7 +206,6 @@ def dokonci(a):
                     f"ocr.py dokonci {a.kniha} {a.ruka} --bez-treninku" if start_vede else ""))
     if r.returncode not in (0, 3):
         sys.exit("měření přesnosti selhalo")
-    nazev = a.nazev or f"pp6-{Path(a.kniha).name[:12].lower()}-{a.ruka}"
     cist_a_zapsat(a, d, model, nazev, "--prepsal", a.prepsal, "--epochy", a.epochy)
     pokus(a, d, "zapsáno" if r.returncode == 0 else "zapsáno, ač nevede (--presto)", f"ocr-{nazev}.tsv")
     Stav(d)[f"ruka {a.ruka}"] = {"nazev": nazev, **json.loads((ruka / "presnost.json").read_text(encoding="utf-8"))}

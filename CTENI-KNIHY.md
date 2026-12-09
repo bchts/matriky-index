@@ -103,7 +103,7 @@ tools/ocr/ocr.py`; `<kniha>` = `<archiv>/<složka knihy>` jako v `knihy/`.
 Každý krok jde přerušit a spustit znovu; hotové části se přeskočí. Stav knihy: `ocr.py stav <kniha>`.
 
 **Když model nevede** (krok 5 zapíše jen pokus do `doladeni.tsv`, čtení ne; i ten řádek pošlete, ať knihu nikdo
-nezkouší znovu stejně; vést znamená být na kontrolních řádcích aspoň o 2 body přesnosti
+nezkouší znovu stejně; s novým startovním modelem ji `kandidati.py` nabídne znovu; vést znamená být na kontrolních řádcích aspoň o 2 body přesnosti
 znaků lepší než startovní model, TužkaOCR i čtení v indexu): zkuste jiné tréninkové strany (`ocr.py archy` po úpravě
 `useky.tsv`), sloučení s podobnou rukou, nebo ruku nechte PERO. Úhlednou ruku, kterou startovní model čte kolem 90 %,
 doladění nezlepší; takovou ruku pozná už krok 2 (`shoda.tsv`: startovní model a TužkaOCR se shodují aspoň na 85 %)

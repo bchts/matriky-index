@@ -21,6 +21,7 @@ ap.add_argument("prace")
 ap.add_argument("ruka")
 ap.add_argument("--index", help="složka knihy v indexu, pro porovnání s jejími strojovými čteními")
 ap.add_argument("--min-naskok", type=float, default=2.0, help="o kolik bodů musí doladěný model vést (výchozí 2)")
+ap.add_argument("--vynech", help="čtení v indexu, které se právě přepisuje (jméno bez ocr- a .tsv); s ním se nesrovnává")
 a = ap.parse_args()
 prace = Path(a.prace)
 ruka = prace / "ruce" / a.ruka
@@ -37,7 +38,7 @@ if a.index:
     kniha = Path(a.index)
     for ocr in sorted(kniha.glob("ocr-*.tsv")):
         jmeno = ocr.stem.removeprefix("ocr-")
-        if jmeno.startswith(("pp6-", "pp6start-")):
+        if jmeno == a.vynech:
             continue
         st = kniha / ("stranky.tsv" if jmeno == "pero" else f"stranky-{jmeno}.tsv")
         sirky = {}

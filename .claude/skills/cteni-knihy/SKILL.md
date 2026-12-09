@@ -150,7 +150,10 @@ v `kniha.yaml` a `tools/kontrola.py`.
   i každé čtení v indexu (`--min-naskok`, výchozí 2): na 15–20 řádcích je menší rozdíl náhoda.
 - Každý pokus o ruku, i neúspěšný, zapíše `dokonci` jako řádek do `knihy/<archiv>/<kniha>/doladeni.tsv` (přesnost
   doladěného a startovního modelu, TužkyOCR a ostatních čtení, náskok, výsledek); commitni ho i bez čtení, ať další
-  čtenář ruku nezkouší znovu. `kandidati.py` takovou knihu nenabízí (s `--i-zacate` ji vypíše i s pokusy).
+  čtenář ruku nezkouší znovu. `kandidati.py` takovou knihu nenabízí (s `--i-zacate` ji vypíše i s pokusy); pokus
+  s jiným startovním modelem (sloupec `start`) knihu neskryje, nový model může uspět tam, kde starý nevedl.
+- Nové doladění ruky, která už čtení v indexu má (lepší startovní model, jiné řádky), se zapíše pod nové jméno
+  (`…-r4-2`) vedle starého a musí vést o 2 body i před ním; čtení, které už je v gitu, se nepřepisuje.
 - Když doladěný model nevede, skript skončí bez zápisu čtení. Řekni výsledek a navrhni: jiné tréninkové řádky
   (`ocr.py archy` s jinými stranami), sloučení s podobnou rukou, ruku nechat PERO, nebo čtení startovním modelem
   (`--bez-treninku`), když startovní model čte lépe než TužkaOCR a čtení v indexu (skript to vypíše). Čte-li už startovní model

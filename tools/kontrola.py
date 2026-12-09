@@ -35,7 +35,7 @@ HLAVICKY = {
     "vyklad.tsv": ["snimek", "datum", "udaj", "napsano", "spravne", "doklady", "kdo", "jistota"],
     "snimky.tsv": ["snimek", "soubor"],
     "doladeni.tsv": ["datum", "ruka", "useky", "trenink", "kontrola", "doladeny", "startovni", "tuzka", "jina_cteni",
-                     "naskok", "vysledek", "cteni", "prepsal", "poznamka"],
+                     "naskok", "vysledek", "cteni", "start", "prepsal", "poznamka"],
 }
 TYPY = {"N", "O", "Z", "P", "S", "K", "J"}
 JISTOTA = ("vysoká", "střední", "nízká")

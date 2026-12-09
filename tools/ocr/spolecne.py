@@ -145,7 +145,25 @@ def bez_uspani(proc="trénink"):
 
 
 DOLADENI = ["datum", "ruka", "useky", "trenink", "kontrola", "doladeny", "startovni", "tuzka", "jina_cteni", "naskok",
-            "vysledek", "cteni", "prepsal", "poznamka"]
+            "vysledek", "cteni", "start", "prepsal", "poznamka"]
+
+
+def otisk(p):
+    """Otisk souboru modelu (prvních 16 znaků sha256), jak ho uvádí kniha.yaml a doladeni.tsv."""
+    import hashlib
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()[:16]
+
+
+def volne_jmeno(kniha, nazev):
+    """Jméno čtení, jehož ocr-<jméno>.tsv v gitu ještě není: čtení v indexu se nepřepisuje, nový model nebo nové
+    doladění téže ruky dostane -2, -3 …; necommitnutý soubor z dřívějšího běhu se smí přepsat."""
+    def v_gitu(jm):
+        return subprocess.run(["git", "ls-files", "--error-unmatch", f"knihy/{kniha}/ocr-{jm}.tsv"], cwd=INDEX,
+                              capture_output=True).returncode == 0
+    jm, k = nazev, 2
+    while v_gitu(jm):
+        jm, k = f"{nazev}-{k}", k + 1
+    return jm
 
 
 def zapis_doladeni(kniha, radek):
@@ -156,7 +174,7 @@ def zapis_doladeni(kniha, radek):
     novy = [str(radek.get(k, "")).replace("\t", " ") for k in DOLADENI]
     if p.exists():
         for r in csv.DictReader(open(p, encoding="utf-8", newline=""), delimiter="\t"):
-            if [r.get(k, "") for k in DOLADENI[1:12]] == novy[1:12]:
+            if all(r.get(k, "") == v for k, v in zip(DOLADENI, novy) if k not in ("datum", "prepsal", "poznamka")):
                 return
     with open(p, "a", encoding="utf-8", newline="") as f:
         if not p.stat().st_size:

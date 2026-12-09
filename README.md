@@ -106,7 +106,8 @@ knihy/<archiv>/<kniha>/
   vyklad.tsv      chyby písaře doložené jinými zápisy (formát níže)
   doladeni.tsv    pokusy o doladění čtecího modelu na ruku písaře (tools/ocr, CTENI-KNIHY.md), i neúspěšné:
                   datum, ruka, úseky, řádků tréninku a kontroly, přesnost znaků doladěného a startovního modelu,
-                  TužkyOCR a jiných čtení, náskok, výsledek (zapsáno, nevede, bez tréninku), čtení, kdo přepsal
+                  TužkyOCR a jiných čtení (např. pero 65.8), náskok před nejlepším z nich, výsledek (zapsáno,
+                  nevede, bez tréninku), čtení, otisk startovního modelu, kdo přepsal
 knihy/testy/      pokusná OCR (výřezy)
 ciselniky/        části obcí z RÚIAN (okres stejnojmenných obcí pro web), převzato z Mapy matrik
 tools/

@@ -1,7 +1,9 @@
 """Kandidáti na čtení celé knihy doladěným modelem: matriky z archivů, které tools/ocr stáhne sám (Porta fontium, VČA),
 jeden řádek na knihu, jen z dat indexu (bez dotazů na archivy). Kniha, na které už někdo dolaďoval (čtení
 ocr-pp6… nebo řádek v doladeni.tsv, i neúspěšný), se nevypíše; --i-zacate ji vypíše i s pokusy, třeba aby někdo
-dodělal ruce, které na ní ještě nikdo nezkoušel.
+dodělal ruce, které na ní ještě nikdo nezkoušel. Pokus s jiným startovním modelem (sloupec start v doladeni.tsv),
+než je dnešní (--model, OCR_START_MODEL, ~/matriky-ocr/modely/start.safetensors), knihu neskryje: nový model může
+uspět tam, kde starý nevedl.
 
     python tools/ocr/kandidati.py [--farnost <regex>] [--roky 1700-1800] [--jazyk <regex>] [--i-zacate] [--limit 20]
 
@@ -12,6 +14,8 @@ v části knih; prázdné pole znamená „nezjištěno“, ne „není“. Kdo 
 """
 import argparse
 import csv
+import hashlib
+import os
 import re
 import sys
 import unicodedata
@@ -55,9 +59,13 @@ ap.add_argument("--archiv", choices=ARCHIVY)
 ap.add_argument("--max-ocima", type=int, default=20, help="nejvýš tolik zápisů očima (výchozí 20)")
 ap.add_argument("--i-zacate", action="store_true",
                 help="i knihy, na kterých už někdo dolaďoval (ocr-pp6…, doladeni.tsv), s jejich pokusy")
+ap.add_argument("--model", help="startovní model, se kterým se bude ladit (výchozí jako ocr.py)")
 ap.add_argument("--limit", type=int, default=20)
 a = ap.parse_args()
 od_do = tuple(int(x) for x in a.roky.split("-")) if a.roky else None
+model = Path(a.model or os.environ.get("OCR_START_MODEL")
+             or Path(os.environ.get("OCR_PRACE") or Path.home() / "matriky-ocr") / "modely" / "start.safetensors")
+dnesni_start = hashlib.sha256(model.read_bytes()).hexdigest()[:16] if model.exists() else None
 
 vypis = []
 for archiv in ([a.archiv] if a.archiv else ARCHIVY):
@@ -68,9 +76,11 @@ for archiv in ([a.archiv] if a.archiv else ARCHIVY):
             continue  # rejstříky čtení celé knihy nepotřebují
         cteni = [str(o.get("soubor", "")).removeprefix("ocr-").removesuffix(".tsv") for o in d.get("ocr") or []]
         dol = y.parent / "doladeni.tsv"
-        pokusy = [f"{x['ruka']} {x['vysledek']}" for x in csv.DictReader(open(dol, encoding="utf-8"), delimiter="\t")] \
-            if dol.exists() else []
-        if not a.i_zacate and (pokusy or any(c.startswith(("pp6-", "pp6start-")) for c in cteni)):
+        radky = list(csv.DictReader(open(dol, encoding="utf-8"), delimiter="\t")) if dol.exists() else []
+        # bez otisku (neznámý dnešní model nebo starý řádek) se pokus bere jako dnešní
+        dnes = [x for x in radky if not dnesni_start or not x.get("start") or x["start"] == dnesni_start]
+        pokusy = [f"{x['ruka']} {x['vysledek']}" + ("" if x in dnes else f" (start {x['start']})") for x in radky]
+        if not a.i_zacate and (dnes or any(c.startswith(("pp6-", "pp6start-")) for c in cteni)):
             continue
         p = y.parent / "precteno.tsv"
         ocima = sum(1 for _ in open(p, encoding="utf-8")) - 1 if p.exists() else 0
