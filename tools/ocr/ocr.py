@@ -117,7 +117,8 @@ def dokonci(a):
     spust("kraken", "kraken_krok.py", "cti", model, "model", ruka / "kontrola", "--procesu", "1")
     spust("kraken", "kraken_krok.py", "cti", start, "start", ruka / "kontrola", "--procesu", "1")
     r = subprocess.run([python_pro("tuzka"), str(OCR / "presnost.py"), str(d), a.ruka, "--index",
-                        str(INDEX / "knihy" / a.kniha)], env=dict(os.environ, PYTHONUTF8="1"))
+                        str(INDEX / "knihy" / a.kniha), "--min-naskok", str(a.min_naskok)],
+                       env=dict(os.environ, PYTHONUTF8="1"))
     if r.returncode == 3 and not a.presto:
         sys.exit("model nevede; zkuste jiné řádky tréninku (ocr.py archy) nebo ruku nechte PERO a Tužce")
     if r.returncode not in (0, 3):
@@ -177,6 +178,8 @@ p.add_argument("--prepsal", required=True, help="kdo přepsal řádky: jméno ne
 p.add_argument("--nazev", help="název čtení v indexu (výchozí pp6-<kniha>-<ruka>)")
 p.add_argument("--epochy", type=int, default=20)
 p.add_argument("--procesu", type=int, default=2)
+p.add_argument("--min-naskok", type=float, default=2.0,
+               help="o kolik bodů přesnosti znaků musí doladěný model vést před ostatními čteními (výchozí 2)")
 p.add_argument("--presto", action="store_true", help="zapsat čtení, i když model nevede")
 p.set_defaults(fn=dokonci)
 p = sub.add_parser("stav")

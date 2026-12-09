@@ -115,9 +115,12 @@ trénink (asi 35 min, počítač nesmí usnout – skript to zařídí), přesno
 modelu, TužceOCR a čtením v indexu, čtení úseků ruky, zápis `ocr-pp6-<kniha>-<ruka>.tsv`, `stranky-…tsv`, položka
 v `kniha.yaml` a `tools/kontrola.py`.
 
+- Model vede, když je na kontrolních řádcích aspoň o 2 body přesnosti znaků lepší než startovní model, TužkaOCR
+  i každé čtení v indexu (`--min-naskok`, výchozí 2): na 15–20 řádcích je menší rozdíl náhoda.
 - Když doladěný model nevede, skript skončí bez zápisu. Řekni výsledek a navrhni: jiné tréninkové řádky
-  (`ocr.py archy` s jinými stranami), sloučení s podobnou rukou, nebo ruku nechat PERO. `--presto` jen na výslovné
-  přání uživatele.
+  (`ocr.py archy` s jinými stranami), sloučení s podobnou rukou, nebo ruku nechat PERO. Čte-li už startovní model
+  kolem 90 % (úhledná ruka, Deštné 24-4 r1772: start 89,8 %, doladěný 90,6 %), doladění nepomůže. `--presto` jen na
+  výslovné přání uživatele.
 - Na konci `python tools/kontrola.py` musí ukázat 0 chyb; commit změn v `knihy/`.
 
 ## 8. Odhad nákladů (na jednu ruku)

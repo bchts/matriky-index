@@ -1,7 +1,10 @@
 """Přesnost znaků doladěného modelu na kontrolních řádcích ruky proti startovnímu modelu, TužceOCR a strojovým
 čtením v indexu (ocr-*.tsv, přiřazeným podle souřadnic). Zapíše presnost.json a řekne, jestli model vede.
 
-    python presnost.py <pracovní složka knihy> <ruka> [--index <knihy/archiv/kniha>]
+    python presnost.py <pracovní složka knihy> <ruka> [--index <knihy/archiv/kniha>] [--min-naskok 2]
+
+Model vede, jen když je aspoň o --min-naskok bodů přesnější než každé jiné čtení: na 15–20 kontrolních řádcích
+(400–600 znaků) je jeden bod pár znaků a menší rozdíl je náhoda výběru řádků.
 """
 import argparse
 import csv
@@ -17,6 +20,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("prace")
 ap.add_argument("ruka")
 ap.add_argument("--index", help="složka knihy v indexu, pro porovnání s jejími strojovými čteními")
+ap.add_argument("--min-naskok", type=float, default=2.0, help="o kolik bodů musí doladěný model vést (výchozí 2)")
 a = ap.parse_args()
 prace = Path(a.prace)
 ruka = prace / "ruce" / a.ruka
@@ -88,12 +92,17 @@ for gt in sorted((ruka / "kontrola").glob("*.gt.txt")):
 
 vysledek = {c: round(100 * (1 - chyby[c] / znaku[c]), 1) for c in cteni if znaku[c]}
 ostatni = [v for c, v in vysledek.items() if c != "model"]
-vede = bool(ostatni) and "model" in vysledek and vysledek["model"] > max(ostatni)
-(ruka / "presnost.json").write_text(json.dumps({"radku": radku, "presnost": vysledek, "vede": vede},
+naskok = round(vysledek["model"] - max(ostatni), 1) if ostatni and "model" in vysledek else None
+vede = naskok is not None and naskok >= a.min_naskok
+(ruka / "presnost.json").write_text(json.dumps({"radku": radku, "presnost": vysledek, "naskok": naskok,
+                                                "min_naskok": a.min_naskok, "vede": vede},
                                                ensure_ascii=False, indent=1), encoding="utf-8")
 popis = {"model": "doladěný model", "start": "startovní model", "tz": "TužkaOCR"}
 print(f"kontrolních řádků {radku}; přesnost znaků:")
 for c, v in sorted(vysledek.items(), key=lambda x: -x[1]):
     print(f"  {popis.get(c, c):20s} {v:5.1f} %")
-print("doladěný model vede, nasadí se" if vede else "doladěný model nevede: čtení ruky se do indexu nedá")
+if vede:
+    print(f"doladěný model vede o {naskok} bodu, nasadí se")
+else:
+    print(f"doladěný model nevede (náskok {naskok} bodu, potřeba aspoň {a.min_naskok}): čtení ruky se do indexu nedá")
 sys.exit(0 if vede else 3)

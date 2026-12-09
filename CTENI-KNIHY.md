@@ -96,8 +96,10 @@ tools/ocr/ocr.py`; `<kniha>` = `<archiv>/<složka knihy>` jako v `knihy/`.
 
 Každý krok jde přerušit a spustit znovu; hotové části se přeskočí. Stav knihy: `ocr.py stav <kniha>`.
 
-**Když model nevede** (krok 5 skončí bez zápisu): zkuste jiné tréninkové strany (`ocr.py archy` po úpravě
-`useky.tsv`), sloučení s podobnou rukou, nebo ruku nechte PERO.
+**Když model nevede** (krok 5 skončí bez zápisu; vést znamená být na kontrolních řádcích aspoň o 2 body přesnosti
+znaků lepší než startovní model, TužkaOCR i čtení v indexu): zkuste jiné tréninkové strany (`ocr.py archy` po úpravě
+`useky.tsv`), sloučení s podobnou rukou, nebo ruku nechte PERO. Úhlednou ruku, kterou startovní model čte kolem 90 %,
+doladění nezlepší.
 
 ### Stažení podle archivu
 
