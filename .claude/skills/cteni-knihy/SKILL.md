@@ -119,8 +119,11 @@ v `kniha.yaml` a `tools/kontrola.py`.
 |---|---|---|
 | stažení, řádky, úseky (celá kniha, 300 snímků) | 35 min stažení (VČA), 5 min řádky | – |
 | kontrola hranic Claudem | – | malé (desítky obrázků řádků) |
-| přepis 70 řádků Claudem | 25–45 min | asi 0,3 milionu |
+| přepis 70 řádků Claudem (Opus 5.5, xhigh) | 25–45 min | 6–20 milionů, z toho 95 % čtení z mezipaměti; v cenách API 4–9 USD |
 | trénink, kontrola, čtení | asi 1 h na 16 jádrech | – |
+
+Tokeny agenta sečti z jeho přepisu (`usage` všech volání); číslo, které vrátí nástroj Agent, je jen kontext
+posledního volání (u přepisu asi 0,3 milionu). Uživateli s předplatným řekni stav limitu před přepisem a po něm.
 
 ## 9. Odeslání
 

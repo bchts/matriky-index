@@ -1,10 +1,11 @@
 # Čtení celé knihy modelem doladěným na písaře
 
-Pochází váš rod z Dlouhé Lhoty a rádi byste, aby se v matrikách, kde jsou zapsaní vaši předkové, dalo hledat
-jménem – v celé knize, ne jen v zápisech, které už někdo přečetl? Vyberte si knihu své vesnice a jejího okolí
-a přečtěte ji s námi. Stačí kousek práce: přepsat 70 řádků jednoho písaře, nechat to udělat Clauda, nebo půjčit
-na pár hodin svůj počítač. Zbytek knihy přečte model, který se ten rukopis naučí, a výsledek najde každý, kdo bude
-hledat po vás.
+Pochází váš rod z Dlouhé Lhoty a rádi byste, aby se v matrikách, které se Dlouhé Lhoty týkají, dalo hledat v celé
+knize? Vyberte si knihu vesnice, města nebo čtvrti podle svého a pomozte ji celou naindexovat. Stačí kousek práce:
+přepíšete 70 řádků jednoho písaře (nebo to necháte udělat Clauda či jiný AI model), nebo půjčíte na pár hodin svůj
+počítač. Vašich 70 přečtených řádků poslouží jako trénink pro automatické čtení celého zbytku knihy: AI model se
+z vašeho čtení naučí číst zbytek textu stejného písaře. Podle našich zkušebních čtení takto natrénovaný model přečte
+správně zhruba 80–88 % znaků. Navíc je to mnohem levnější než číst celou knihu Claudem.
 
 ## Kterou cestou
 
@@ -47,7 +48,9 @@ Přečti knihu <archiv>/<kniha> doladěným modelem
 
 Skill `cteni-knihy` ([.claude/skills/cteni-knihy/](.claude/skills/cteni-knihy/)) se nejdřív zeptá, co chcete dělat
 vlastníma rukama (výběr knihy, kontrola hranic písařů, přepis řádků), řekne odhad času a tokenů a pak provede
-instalaci i všechny kroky cesty 2. Přepis řádků Claudem stojí asi 0,3 milionu tokenů na jednoho písaře.
+instalaci i všechny kroky cesty 2. Přepis řádků jednoho písaře Claudem (Opus 5.5) zpracuje 6–20 milionů tokenů,
+většinou levné čtení z mezipaměti; v cenách API to dělá 4–9 dolarů. Kolik to ubere z limitu vašeho předplatného,
+ukáže [claude.ai/settings/usage](https://claude.ai/settings/usage).
 
 ## Cesta 2: se skripty
 
