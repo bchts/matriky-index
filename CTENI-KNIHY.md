@@ -1,8 +1,13 @@
 # Čtení celé knihy modelem doladěným na písaře
 
-Návod pro ty, kdo chtějí pomoci strojově přečíst celou knihu matrik v české kurzívě 17.–18. století – i jen kouskem:
-vlastníma očima (přepis 70 řádků), Claudem, nebo časem svého počítače. Skripty jsou v [`tools/ocr/`](tools/ocr/),
-s Claude Code je vše v jednom skillu `cteni-knihy` ([.claude/skills/cteni-knihy/](.claude/skills/cteni-knihy/)).
+Pochází váš rod z Dlouhé Lhoty a rádi byste, aby se v matrikách, kde jsou zapsaní vaši předkové, dalo hledat
+jménem – v celé knize, ne jen v zápisech, které už někdo přečetl? Vyberte si knihu své vesnice a jejího okolí
+a přečtěte ji s námi. Stačí kousek práce: přepsat 70 řádků jednoho písaře, nechat to udělat Clauda, nebo půjčit
+na pár hodin svůj počítač. Zbytek knihy přečte model, který se ten rukopis naučí, a výsledek najde každý, kdo bude
+hledat po vás.
+
+Skripty jsou v [`tools/ocr/`](tools/ocr/), s Claude Code je vše v jednom skillu `cteni-knihy`
+([.claude/skills/cteni-knihy/](.claude/skills/cteni-knihy/)).
 
 > **Hledáme dobrovolníky:** čtenáře staré kurzívy, majitele Claude Code a počítače na trénink. A hlavně někoho, kdo
 > postup vyzkouší na **macOS** a **Linuxu** – automatická zkouška tam prochází, ale ručně to tam ještě nikdo nedělal.
@@ -25,11 +30,27 @@ Značky v tabulkách: 🤖 dělá počítač (skript), 🧑 dělá člověk, �
 | 🧑 **Čtenář** | prohlížeč, umět číst kurzívu 17.–18. stol. | přepíše 50 + 20 řádků jedné ruky ve formuláři `prepis.html`, asi 1–2 hodiny |
 | 💬 **Claude** | Claude Code (předplatné Pro nebo Max) | přepíše řádky nebo zkontroluje hranice písařů; asi 0,3 mil. tokenů na ruku |
 | 🤖 **Počítač** | počítač se 4 a více jádry, 8 GB paměti, asi 3 GB disku (+1–2 GB na knihu); instalace podle oddílu níže | stáhne knihu, rozdělí ji na řádky a ruce, natrénuje modely, přečte knihu, připraví zápis do indexu |
-| 🧑 **Správce** | | vybírá knihy, schvaluje hranice rukou a pull requesty, schovává modely |
+| 🧑 **Správce** | | radí s hranicemi rukou, schvaluje pull requesty, schovává modely |
 
-Role se dají kombinovat i dělit: majitel počítače připraví podklady, čtenář je přepíše, majitel počítače dokončí.
+Knihu si vybírá ten, kdo ji chce přečíst – nejčastěji podle vesnice, odkud pochází jeho rod. Stačí, že ji ještě
+nikdo nečte (issue „Čtu: …“) a nemá doladěné čtení (`ocr-pp6-…` v `kniha.yaml`). Role se dají kombinovat i dělit:
+majitel počítače připraví podklady, čtenář je přepíše, majitel počítače dokončí.
 
 ## Instalace (role Počítač, jednou)
+
+Máte-li Git a Python 3.12, stačí v příkazové řádce:
+
+```
+git clone https://github.com/pe-pan/matriky-index
+cd matriky-index
+powershell -ExecutionPolicy Bypass -File tools\ocr\install.ps1     (Windows)
+bash tools/ocr/install.sh                                           (macOS, Linux)
+```
+
+Nebo v Claude Code ve složce `matriky-index` napište „Přečti knihu <archiv>/<kniha> doladěným modelem“: skill
+`cteni-knihy` instalaci i všechny další kroky provede sám a na začátku se zeptá, co chcete dělat vlastníma rukama.
+
+Co je k tomu potřeba podle systému:
 
 | krok | Windows | macOS | Linux |
 |---|---|---|---|
@@ -50,7 +71,7 @@ spouštějte Pythonem z prostředí: `~/matriky-ocr/venv/bin/python` (Windows `%
 
 | # | krok | kdo | jak | výsledek | čas |
 |---|---|---|---|---|---|
-| 1 | výběr knihy | 🧑 💬 | česká kurzíva, starší než 100/75 let, bez `ocr-pp6-…` v `kniha.yaml`, archiv dovoluje stažení (tabulka níže) | issue „Čtu: <archiv>/<kniha>“ (formulář „Čtu knihu“) | |
+| 1 | výběr knihy | 🧑 | vaše kniha; nikdo ji nečte, nemá `ocr-pp6-…` v `kniha.yaml`, archiv dovoluje stažení (tabulka níže), zápisy starší než 100 let (narození) a 75 let (sňatky, úmrtí) | issue „Čtu: <archiv>/<kniha>“ (formulář „Čtu knihu“) | |
 | 2 | stažení, řádky, úseky písařů, podklady | 🤖 | `ocr.py priprav <kniha>` | `~/matriky-ocr/<kniha>/`: `useky.html`, `useky.tsv`, `ruce/<ruka>/prepis.html`, `arch_*.jpg` | stažení desítky minut, řádky 5 min / 130 snímků |
 | 3 | kontrola hranic písařů | 🧑 💬 | `useky.html`: je na hranici opravdu jiná ruka? Opravy v `useky.tsv` (sloupec `ruka` sloučí úseky, `od`/`do` posune hranici, `ladit`), pak `ocr.py archy <kniha> <ruka>` | potvrzené ruce | 10–20 min |
 | 4 | přepis 50 + 20 řádků každé ruky | 🧑 💬 | `prepis.html` v prohlížeči → tlačítko „Uložit prepis.tsv“; soubor patří do `ruce/<ruka>/` | `prepis.tsv` | 1–2 h člověk / 25–45 min Claude |
@@ -59,6 +80,11 @@ spouštějte Pythonem z prostředí: `~/matriky-ocr/venv/bin/python` (Windows `%
 | 7 | kontrola a odeslání | 🧑 | `python tools/kontrola.py`, pull request podle [CONTRIBUTING](CONTRIBUTING.md); do popisu ruce, přesnost z kontroly, model | pull request | |
 
 Každý krok jde přerušit a spustit znovu; hotové části se přeskočí. Stav knihy: `ocr.py stav <kniha>`.
+
+**Jaké písmo:** postup je ověřený na české kurzívě 17.–18. století (čtyři knihy z Plzeňska a východních Čech).
+Latinu, německý kurent a pozdější písmo zatím nikdo nezkusil; startovní model PP-OCRv6 umí 44 jazyků, takže by
+doladění mělo fungovat i tam – kontrola v kroku 5 ukáže, jestli model vede. Kdo to zkusí, napište výsledek do issue
+knihy. Hranice 100 a 75 let není o písmu: chrání žijící lidi a platí pro celý index.
 
 **Když model nevede** (krok 5 skončí bez zápisu): zkuste jiné tréninkové strany (`ocr.py archy` po úpravě
 `useky.tsv`), sloučení s podobnou rukou, nebo ruku nechte PERO. Model, který čte hůř než obecné modely, se do
@@ -80,6 +106,9 @@ když ji opravdu budete číst, a vždy přes `tools/scan/slusne.py`. Ověření
 
 ## Přepis řádků (role Čtenář)
 
+**Chcete přepisovat?** [Přihlaste se formulářem „Přepíšu řádky“](../../issues/new?template=prepisu-radky.yml), nebo si
+vyberte knihu, která čtenáře hledá: [knihy hledající čtenáře](../../issues?q=is%3Aissue+is%3Aopen+label%3A%22hled%C3%A1+%C4%8Dten%C3%A1%C5%99e%22).
+
 Dostanete soubor `prepis.html` (otevřete ho v prohlížeči, nic se neinstaluje). U každého řádku je výřez a pole:
 
 - přepište doslovně, jak je napsáno: stará ortografie (w, g za j, y, ss, cz, rz, au), velká a malá písmena
@@ -94,8 +123,9 @@ Výřezy řádků jsou ze skenů archivu a slouží jen k přepisu pro tento ind
 
 ## Předávání mezi rolemi
 
-Vše běží přes issue „Čtu: <archiv>/<kniha>“: majitel počítače tam napíše, které ruce hledají čtenáře, a přiloží
-zip s `prepis.html`; čtenář přiloží zip s hotovým `prepis.tsv`; výsledek přijde jako pull request s `Closes #<issue>`.
+Vše běží přes issue „Čtu: <archiv>/<kniha>“: majitel počítače tam napíše, které ruce hledají čtenáře, přidá štítek
+„hledá čtenáře“ a přiloží zip s `prepis.html`; čtenář přiloží zip s hotovým `prepis.tsv`; výsledek přijde jako pull
+request s `Closes #<issue>`.
 Model ruky (`ruce/<ruka>/model.safetensors`, 13 MB) a `prepis.tsv` si nechte; správce o ně může požádat, protože
 jsou startem pro další knihy.
 
