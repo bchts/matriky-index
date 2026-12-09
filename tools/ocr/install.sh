@@ -5,7 +5,9 @@
 set -euo pipefail
 
 KOREN="${OCR_PRACE:-$HOME/matriky-ocr}"
-TORCH_VERZE="2.14.0"
+# torch a torchvision musí být ze stejného indexu a k sobě (jinak „operator torchvision::nms does not exist“)
+TORCH_VERZE="2.14.*"
+TORCHVISION_VERZE="0.29.*"
 MODEL_URL="https://zenodo.org/records/21788405/files/small.safetensors?download=1"
 SKRIPTY="$(cd "$(dirname "$0")" && pwd)"
 
@@ -30,7 +32,8 @@ VPY="$KOREN/venv/bin/python"
 "$VPY" -m pip install --upgrade pip
 if [ "$(uname -s)" = "Linux" ]; then
   # Výchozí torch pro Linux je verze pro grafické karty NVIDIA (několik GB); stačí verze pro procesor.
-  "$VPY" -m pip install "torch==$TORCH_VERZE" --index-url https://download.pytorch.org/whl/cpu
+  "$VPY" -m pip install "torch==$TORCH_VERZE" "torchvision==$TORCHVISION_VERZE" \
+    --index-url https://download.pytorch.org/whl/cpu
 fi
 "$VPY" -m pip install -r "$SKRIPTY/requirements.txt"
 
