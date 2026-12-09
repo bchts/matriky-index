@@ -137,8 +137,12 @@ v `kniha.yaml` a `tools/kontrola.py`.
 Naměřeno na latinské matrice Deštné 24-4 (VČA, 12/2026): ruka v tabulce (66 řádků, 19 otevřených obrázků) 5,6 milionu
 tokenů, 3,2 USD, 11 min; souvislý text (70 řádků, 30 obrázků) 9,2 milionu, 5,3 USD, 19 min. Oba agenti dohromady
 ubrali na plánu Team asi 1 bod týdenního a 9 bodů pětihodinového limitu. Hlavní sezení (výběr knihy, hranice,
-zadání, kontrola, k tomu opravy nástrojů) spotřebovalo 33 milionů tokenů, 10 USD: dlouhé sezení stojí víc než přepis
-sám, proto skripty pouštěj na pozadí a výstupy čti jen v potřebném rozsahu.
+zadání, kontrola, k tomu opravy nástrojů) spotřebovalo 33 milionů tokenů, 10 USD. Každé volání znovu čte celý kontext
+sezení (na začátku asi 90 tisíc tokenů, s každým souborem, obrázkem a výpisem roste), takže hlavní sezení drž štíhlé:
+- kód nástrojů nečti, stačí `--help` a tento skill;
+- obrázky (ukázky písma, `hranice_*.jpg`) otevírej v agentovi, který vrátí jen závěr, ne v hlavním sezení;
+- dlouhé kroky (`priprav`, `dokonci` pro všechny ruce za sebou) spusť jedním příkazem na pozadí a čekej na oznámení
+  o konci, bez průběžných kontrol; z výpisů čti jen konec (`tail`).
 
 Tokeny agenta sečti z jeho přepisu (`usage` všech volání); číslo, které vrátí nástroj Agent, je jen kontext
 posledního volání (u přepisu asi 0,3 milionu). Uživateli s předplatným řekni stav limitu před přepisem a po něm.
