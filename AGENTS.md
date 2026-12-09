@@ -12,7 +12,7 @@ skončilo i v původním repozitáři, ne jen v tomto klonu. Postupuj takto.
   (`python tools/scan/slusne.py zablokuj <server> <hodin>`); blokaci neobcházej.
 - Velké knihy čti nejdřív strojově přes PERO OCR ([PERO.md](PERO.md)) a očima jen zásahy. Českou kurzívu
   17.–18. století přečte lépe model doladěný na ruce písařů: skill `cteni-knihy` (`.claude/skills/cteni-knihy/`)
-  nad skripty `tools/ocr/`.
+  nad skripty `tools/ocr/`, návod pro lidi v [CTENI-KNIHY.md](CTENI-KNIHY.md).
 - Kde v knize leží který rok, ves nebo rejstřík, může napovědět [Mapa matrik](https://github.com/ondrnovy/mapa-matrik):
   mapa knihy je v poli `mapa` v `kniha.yaml`, rozcestník podle obce na `https://ondrnovy.github.io/mapa-matrik/v1/`.
   Je to pomůcka, ne povinný krok; přečtený zápis patří sem do indexu.

@@ -11,7 +11,8 @@ description: >-
 
 # Čtení celé knihy doladěnými modely
 
-Skripty jsou v `tools/ocr/` (přehled: `python tools/ocr/ocr.py --help`). Skill je spouští a dělá mezi nimi to, co
+Skripty jsou v `tools/ocr/` (přehled: `python tools/ocr/ocr.py --help`); návod pro lidi a role (čtenář, Claude,
+počítač, správce) je v [CTENI-KNIHY.md](../../../CTENI-KNIHY.md) – když člověk chce dělat jen část, pošli ho tam. Skill je spouští a dělá mezi nimi to, co
 stroj sám neudělá: kontrolu hranic písařů a přepis řádků, pokud si je nevzal člověk. Pravidla indexu
 z [AGENTS.md](../../../AGENTS.md) platí i tady (pole `cetl`, věkové hranice, pull request jen se souhlasem).
 

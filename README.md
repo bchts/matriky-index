@@ -70,6 +70,9 @@ nikdo další. Stačí pull request s novými řádky v `knihy/<archiv>/<kniha>/
 [AGENTS.md](AGENTS.md) připraví sám), nebo formulář „Nové čtení“ v Issues. Pravidla, kontrola a licence:
 [CONTRIBUTING.md](CONTRIBUTING.md). Než začnete číst celou knihu, založte Issue „Čtu knihu“.
 
+Pomoci jde i kouskem: přepisem 70 řádků jedné ruky, Claudem nebo časem počítače při strojovém čtení celé knihy
+modelem doladěným na písaře – návod a role v [CTENI-KNIHY.md](CTENI-KNIHY.md).
+
 ## Struktura
 
 ```
