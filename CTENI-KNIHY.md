@@ -36,7 +36,8 @@ a hledá se v něm `tools/hledej.py` jako dosud.
 
 Knihu si vyberete sami, nejčastěji podle vesnice, odkud pochází váš rod. Stačí, že ji ještě nikdo nečte (issue
 „Čtu: <archiv>/<kniha>“, formulář „Čtu knihu“ v [Issues](../../issues/new/choose)) a nemá doladěné čtení
-(`ocr-pp6-…` v `knihy/<archiv>/<kniha>/kniha.yaml`).
+(`ocr-pp6-…` v `knihy/<archiv>/<kniha>/kniha.yaml`). Knihy z archivů, které skripty stáhnou, vypíše
+`python tools/ocr/kandidati.py --farnost <obec>` (další volby `--roky 1650-1750`, `--jazyk lat`, `--help`).
 
 Má-li kniha už přečtené zápisy v `precteno.tsv`, ušetří část přepisu: řádky zápisů s doslovným textem (sloupec
 `text`, konce řádků `|`, viz [README](README.md#precteno-tsv--zápisy-přečtené-očima)) se v podkladech pro přepis

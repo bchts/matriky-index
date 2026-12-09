@@ -49,8 +49,12 @@ Odeslání výsledku (pull request) potvrzuje člověk vždy.
 ## 3. Výběr knihy
 
 - Knihu vybírá člověk, obvykle podle vesnice svého rodu; Claude ji jen navrhne, když o to požádá.
-- Kniha ještě nemá čtení `ocr-pp6-…` v `kniha.yaml` a nikdo ji nečte: `gh issue list --repo pe-pan/matriky-index
-  --search "Čtu: <archiv>/<kniha>"`. Nabídni založení issue „Čtu: <archiv>/<kniha>“ (se souhlasem).
+- Kandidáty vypiš jedním příkazem, `kniha.yaml`, `precteno.tsv` ani `PREHLED.md` nečti:
+  `python tools/ocr/kandidati.py [--farnost <obec>] [--roky 1650-1750] [--jazyk 'lat|něm|kurent|čes|tab']`. Vypíše
+  matriky z archivů, které skripty stáhnou, bez knih s `ocr-pp6`, jeden řádek na knihu (roky, snímky, jazyk a písmo
+  podle popisu, strojová čtení, zápisy očima). Ukázkové snímky neotvírej, písmo napoví jazyk a roky.
+- Nikdo ji nečte: `gh issue list --repo pe-pan/matriky-index --search "Čtu"` (jeden dotaz na všechny knihy).
+  Nabídni založení issue „Čtu: <archiv>/<kniha>“ (se souhlasem).
 - Ověřeno na české kurzívě 17.–18. století a na latině 18. století (Deštné 24-4: souvislý text o 6 bodů znaků lépe
   než startovní model; úhlednou ruku v tabulce čte už startovní model kolem 90 % a doladění přidá málo). Na německém
   kurentu (Rokytnice 138-11, tabulka) doladěný model na 45 řádcích nevedl: 63,1 % proti TužkaOCR 63,8 % a PERO
