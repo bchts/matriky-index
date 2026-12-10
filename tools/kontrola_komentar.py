@@ -13,7 +13,7 @@ import sys
 ZNACKA = "<!-- kontrola-pr -->"
 # Komentář na GitHubu má limit 65 536 znaků; celý výpis zůstává v logu běhu.
 MAX_RADKU = 150
-ZWSP = "​"
+ZWSP = "\u200b"
 POSOUZENI = re.compile(r"^k posouzení \[([a-z-]+)\]:")
 
 
