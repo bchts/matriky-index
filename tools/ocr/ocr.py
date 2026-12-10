@@ -180,6 +180,17 @@ def uloz_prepis(a, d):
           + (f"; precteno.tsv: přidáno {zapisu[0]} zápisů ze zapisy.tsv" if zapisu[0] else ""))
 
 
+def treba_trenovat(ruka, model):
+    """Doladit znovu, jen když model chybí nebo se změnil přepis, na kterém se trénoval. Čas souboru nestačí:
+    prepis.tsv rozbalený ze zipu z issue nese místní čas čtenáře, v jiném časovém pásmu i budoucí."""
+    if not model.exists():
+        return True
+    zaznam = ruka / "model.prepis"
+    if zaznam.exists():
+        return zaznam.read_text(encoding="utf-8").strip() != otisk(ruka / "prepis.tsv")
+    return (ruka / "prepis.tsv").stat().st_mtime > model.stat().st_mtime
+
+
 def dokonci(a):
     d = prace(a.kniha, koren(a))
     ruka = d / "ruce" / a.ruka
@@ -202,9 +213,10 @@ def dokonci(a):
     uloz_prepis(a, d)
     model = ruka / "model.safetensors"
     start = start_model(a)
-    if not model.exists() or (ruka / "prepis.tsv").stat().st_mtime > model.stat().st_mtime:
+    if treba_trenovat(ruka, model):
         with bez_uspani("trénink"):
             spust("kraken", "kraken_krok.py", "trenuj", ruka, start, "--epochy", a.epochy)
+        (ruka / "model.prepis").write_text(otisk(ruka / "prepis.tsv") + "\n", encoding="utf-8")
     spust("kraken", "kraken_krok.py", "cti", model, "model", ruka / "kontrola", "--procesu", "1")
     spust("kraken", "kraken_krok.py", "cti", start, "start", ruka / "kontrola", "--procesu", "1")
     # nové doladění téže ruky (lepší model, jiné řádky) se zapíše vedle starého a musí vést i před ním
