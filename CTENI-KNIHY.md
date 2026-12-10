@@ -92,9 +92,9 @@ Python 3.13 nebo 3.14 instalační skript nevezme) a překladač z
 
 Instalační skript vytvoří prostředí v `~/matriky-ocr/venv` (asi 1,7 GB balíků: kraken s PyTorchem pro procesor,
 TužkaOCR), stáhne startovní model PP-OCRv6 (13 MB) a na konci prostředí vyzkouší. Stačí počítač se 4 a více jádry,
-8 GB paměti a asi 3 GB disku (+ asi 7 MB na snímek knihy, kniha o 300 snímcích 2,2 GB; na Windows +6,5 GB
-překladač); grafická karta není potřeba. Další příkazy spouštějte Pythonem z prostředí: `~/matriky-ocr/venv/bin/python`
-(Windows `%USERPROFILE%\matriky-ocr\venv\Scripts\python.exe`).
+8 GB paměti a asi 3 GB disku (+ asi 7 MB na snímek knihy, kniha o 300 snímcích 2,2 GB; trénink ruky dočasně
+1,3 GB; na Windows +6,5 GB překladač); grafická karta není potřeba. Další příkazy spouštějte Pythonem z prostředí:
+`~/matriky-ocr/venv/bin/python` (Windows `%USERPROFILE%\matriky-ocr\venv\Scripts\python.exe`).
 
 ### Postup po krocích
 
