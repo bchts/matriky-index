@@ -1,0 +1,210 @@
+# Cesta 3 v CTENI-KNIHY.md, krok 4: správce dá issue „Čtu: <archiv>/<kniha>“ štítek „trénovat“ (nebo spustí workflow
+# ručně s číslem issue). Pro každou ruku s převzatým přepisem spustí ocr.py dokonci (trénink 20 epoch, kontrola
+# přesnosti, čtení úseků, zápis do indexu); ruce s doporučením „bez tréninku“ přečte startovním modelem. Výsledek, i
+# „model nevede“ (jen řádek v doladeni.tsv), jde na větev cteni-<issue> do pull requestu; když má výsledek každá
+# ruka k doladění, dostane pull request „Closes #<issue>“.
+#
+# Ruce běží po jedné (každá ve vlastním jobu s limitem 6 h), aby se jejich zápisy do kniha.yaml a doladeni.tsv
+# nepřekrývaly; štítek proto znovu nedávejte, dokud trénink běží. Pracovní složka je artefakt prace-<issue> z přípravy (90 dní); přepis se stáhne znovu z přílohy, kterou
+# převzal cteni-prepis.yml, a ověří se podle otisku uloženého ve stavu.
+name: Čtení knihy – trénink
+on:
+  issues:
+    types: [labeled]
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: "Číslo issue „Čtu: <archiv>/<kniha>“"
+        required: true
+        type: number
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  actions: read
+env:
+  REPO: ${{ github.repository }}
+  ISSUE: ${{ github.event.issue.number || inputs.issue }}
+  PYTHONUTF8: "1"
+jobs:
+  plan:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.label.name == 'trénovat' && github.event.issue.state == 'open' && !github.event.issue.pull_request)
+    runs-on: ubuntu-latest
+    concurrency:
+      group: cteni-trenink-${{ github.event.issue.number || inputs.issue }}
+      cancel-in-progress: false
+    outputs:
+      plan: ${{ steps.plan.outputs.plan }}
+      pocet: ${{ steps.plan.outputs.pocet }}
+      kniha: ${{ steps.plan.outputs.kniha }}
+      run: ${{ steps.plan.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Oprávnění, stav a plán
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KDO: ${{ github.event.sender.login || github.actor }}
+          ODKAZ: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          . tools/cteni_gh.sh
+          if ! cteni_opravneni "$KDO"; then
+            echo "štítek trénovat dal uživatel bez práva zápisu, nic se nedělá"
+            cteni_bez_stitku trénovat
+            exit 1
+          fi
+          cteni_stav_nacti
+          if [ "$(hodnota pripraveno)" != 1 ]; then
+            printf 'Kniha v tomto issue ještě není připravená; nejdřív štítek `připravit`.\n' > "$TMP/zprava.md"
+            cteni_komentuj "$TMP/zprava.md"
+            cteni_bez_stitku trénovat
+            exit 1
+          fi
+          python -I tools/cteni_issue.py plan "$TMP/stav.json" "$TMP"
+          echo "kniha=$(hodnota kniha)" >> "$GITHUB_OUTPUT"
+          echo "run=$(jq -r '.priprava.run' "$TMP/stav.json")" >> "$GITHUB_OUTPUT"
+          if [ "$(hodnota pocet)" = 0 ]; then
+            printf 'Není co trénovat: žádná ruka nemá nový převzatý přepis a ruce bez tréninku jsou přečtené.\n' \
+              > "$TMP/zprava.md"
+            cteni_komentuj "$TMP/zprava.md"
+            cteni_bez_stitku trénovat
+            exit 0
+          fi
+          printf 'Začíná %s. Průběh: [běh](%s). Výsledek přijde sem a do pull requestu.\n' "$(cat "$TMP/plan.md")" \
+            "$ODKAZ" > "$TMP/zprava.md"
+          cteni_komentuj "$TMP/zprava.md"
+
+  ruka:
+    needs: plan
+    if: needs.plan.outputs.pocet != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.plan) }}
+    env:
+      KNIHA: ${{ needs.plan.outputs.kniha }}
+      RUKA: ${{ matrix.ruka }}
+      BEZ: ${{ matrix.bez }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tools/ocr/requirements.txt
+      - name: Prostředí (install.sh)
+        run: |
+          echo "OCR_PRACE=$RUNNER_TEMP/ocr" >> "$GITHUB_ENV"
+          echo "VPY=$RUNNER_TEMP/ocr/venv/bin/python" >> "$GITHUB_ENV"
+          OCR_PRACE="$RUNNER_TEMP/ocr" bash tools/ocr/install.sh
+      - name: Pracovní složka z přípravy
+        id: prace
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: prace-${{ env.ISSUE }}
+          path: ${{ runner.temp }}/ocr/${{ env.KNIHA }}
+          run-id: ${{ needs.plan.outputs.run }}
+          github-token: ${{ github.token }}
+      - name: Trénink, kontrola přesnosti, čtení a zápis (ocr.py dokonci)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRACE_OK: ${{ steps.prace.outcome }}
+        run: |
+          . tools/cteni_gh.sh
+          mkdir -p "$TMP/vysledky"
+          if [ "$PRACE_OK" != success ]; then
+            jq -n --arg r "$RUKA" '{ruka: $r, stav: "chyba", duvod: "pracovní složka z přípravy už není (artefakt se drží 90 dní); dejte štítek připravit, pak trénovat"}' \
+              > "$TMP/vysledky/vysledek-$RUKA.json"
+            exit 1
+          fi
+          cteni_stav_nacti
+          cteni_vetev
+          volby=()
+          if [ "$BEZ" = true ]; then volby+=(--bez-treninku); fi
+          set +e
+          "$VPY" -I tools/cteni_issue.py trenuj "$TMP/stav.json" "$RUKA" "$OCR_PRACE/$KNIHA" "$TMP/vysledky" \
+            --kniha "$KNIHA" "${volby[@]}"
+          kod=$?
+          set -e
+          git add "knihy/$KNIHA"
+          if ! git diff --cached --quiet; then
+            stav=$(jq -r .stav "$TMP/vysledky/vysledek-$RUKA.json")
+            git commit -q -m "$KNIHA: ruka $RUKA, $stav (issue #$ISSUE)"
+            cteni_push
+          fi
+          exit "$kod"
+      - name: Výsledek ruky
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vysledek-${{ matrix.ruka }}
+          path: ${{ runner.temp }}/cteni/vysledky
+          retention-days: 90
+          if-no-files-found: ignore
+      - name: Model ruky
+        if: success() && matrix.bez != true
+        uses: actions/upload-artifact@v4
+        with:
+          name: model-${{ env.ISSUE }}-${{ matrix.ruka }}
+          path: |
+            ${{ runner.temp }}/ocr/${{ env.KNIHA }}/ruce/${{ matrix.ruka }}/model.safetensors
+            ${{ runner.temp }}/ocr/${{ env.KNIHA }}/ruce/${{ matrix.ruka }}/presnost.json
+            ${{ runner.temp }}/ocr/${{ env.KNIHA }}/ruce/${{ matrix.ruka }}/trenink.log
+          retention-days: 90
+          if-no-files-found: ignore
+
+  zaver:
+    needs: [plan, ruka]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.pocet != '0'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: vysledek-*
+          path: ${{ runner.temp }}/cteni/vysledky
+          merge-multiple: true
+      - name: Stav, pull request a komentář
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          . tools/cteni_gh.sh
+          cteni_stav_nacti
+          python -I tools/cteni_issue.py vysledky "$TMP/stav.json" "$TMP/vysledky" "$TMP/zaver" --issue "$ISSUE" \
+            --run "$GITHUB_RUN_ID" --repo "$REPO"
+          cteni_vetev
+          if [ -n "$(git log --oneline origin/main..HEAD)" ]; then
+            # větev převinutá na main jde na GitHub, ať kontrola a pull request ukazují totéž
+            if [ "$(git rev-parse HEAD)" != "$(git rev-parse -q --verify "origin/$VETEV" || true)" ]; then cteni_push; fi
+            python -I tools/cteni_issue.py pr "$TMP/stav.json" "$TMP" --issue "$ISSUE" --repo "$REPO"
+            cteni_pr
+            printf '\nVýsledek je v pull requestu #%s.\n' "$(cat "$TMP/pr.txt")" >> "$TMP/zaver/komentar.md"
+          fi
+          cteni_stav_uloz
+          cteni_komentuj "$TMP/zaver/komentar.md"
+          cteni_bez_stitku trénovat

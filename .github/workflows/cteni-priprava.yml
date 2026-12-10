@@ -1,0 +1,227 @@
+# Cesta 3 v CTENI-KNIHY.md, krok 1: správce dá issue „Čtu: <archiv>/<kniha>“ štítek „připravit“ (nebo spustí workflow
+# ručně s číslem issue). Workflow stáhne skeny (jen Porta fontium a VČA, přes tools/scan/slusne.py), spustí
+# ocr.py priprav a do issue napíše úseky písařů s odkazy na prepis.html každé ruky k doladění.
+#
+# Kde co zůstane: prepis.html, useky.html a kostra knihy (id a polohy řádků, šablony přepisu, bez obrázků) ve
+# vydání podklady-k-prepisu, trvale; pracovní složka bez skenů jako artefakt prace-<issue> pro trénink (90 dní);
+# skeny jako artefakt jen 3 dny, pro opakování přípravy bez nového stahování. Stav knihy je v komentáři workflow.
+#
+# Text issue čte jen tools/cteni_issue.py (python -I); do příkazů jdou jen čísla a ověřená kniha. Štítek smí dát jen
+# člověk s právem zápisu. Stahování z jednoho archivu běží vždy jen jedno (concurrency podle archivu); třetí
+# čekající běh téhož archivu by GitHub zrušil, proto knihy jednoho archivu připravujte po jedné.
+name: Čtení knihy – příprava
+on:
+  issues:
+    types: [labeled]
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: "Číslo issue „Čtu: <archiv>/<kniha>“"
+        required: true
+        type: number
+permissions:
+  contents: write
+  issues: write
+  actions: read
+env:
+  REPO: ${{ github.repository }}
+  ISSUE: ${{ github.event.issue.number || inputs.issue }}
+  PYTHONUTF8: "1"
+jobs:
+  over:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.label.name == 'připravit' && github.event.issue.state == 'open' && !github.event.issue.pull_request)
+    runs-on: ubuntu-latest
+    outputs:
+      kniha: ${{ steps.kniha.outputs.kniha }}
+      archiv: ${{ steps.kniha.outputs.archiv }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Oprávnění a kniha
+        id: kniha
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KDO: ${{ github.event.sender.login || github.actor }}
+        run: |
+          . tools/cteni_gh.sh
+          if ! cteni_opravneni "$KDO"; then
+            echo "štítek připravit dal uživatel bez práva zápisu, nic se nedělá"
+            cteni_bez_stitku připravit
+            exit 1
+          fi
+          gh api "repos/$REPO/issues/$ISSUE" > "$TMP/issue.json"
+          if ! python -I tools/cteni_issue.py kniha "$TMP/issue.json" "$TMP"; then
+            cteni_komentuj "$TMP/chyba.md"
+            cteni_bez_stitku připravit
+            exit 1
+          fi
+
+  stazeni:
+    needs: over
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    concurrency:
+      group: cteni-archiv-${{ needs.over.outputs.archiv }}
+      cancel-in-progress: false
+    outputs:
+      duvod: ${{ steps.stazeni.outputs.duvod }}
+      run: ${{ steps.drive.outputs.run || github.run_id }}
+    env:
+      KNIHA: ${{ needs.over.outputs.kniha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml pillow
+      - name: Opakovaná příprava bez nového stahování
+        id: drive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # skeny z běhu přípravy této knihy v posledních 3 dnech (artefakt skeny-<issue>)
+          run=$(gh api "repos/$REPO/actions/artifacts?name=skeny-$ISSUE" --jq \
+            '[.artifacts[] | select(.expired | not)] | sort_by(.created_at) | last | .workflow_run.id // empty')
+          if [ -n "$run" ] && gh run download "$run" --repo "$REPO" -n "skeny-$ISSUE" -D "$RUNNER_TEMP/skeny"; then
+            echo "skeny z běhu $run"
+            echo "run=$run" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Stažení skenů (tools/scan/slusne.py)
+        id: stazeni
+        if: steps.drive.outputs.run == ''
+        run: |
+          set +e
+          python tools/ocr/stahni.py "$KNIHA" "$RUNNER_TEMP/skeny" 2>&1 | tee "$RUNNER_TEMP/stazeni.log"
+          kod=${PIPESTATUS[0]}
+          set -e
+          if [ "$kod" != 0 ]; then
+            if grep -qE "HTTP Error (403|429|503)|Zablokovano|zablokován|odstaven" "$RUNNER_TEMP/stazeni.log"; then
+              echo "duvod=odmitnuto" >> "$GITHUB_OUTPUT"
+            else
+              echo "duvod=chyba" >> "$GITHUB_OUTPUT"
+            fi
+            exit 1
+          fi
+          python -I tools/cteni_issue.py over-skeny "$RUNNER_TEMP/skeny"
+      - uses: actions/upload-artifact@v4
+        if: steps.drive.outputs.run == ''
+        with:
+          name: skeny-${{ env.ISSUE }}
+          path: ${{ runner.temp }}/skeny
+          retention-days: 3
+          compression-level: 0
+
+  priprav:
+    needs: [over, stazeni]
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    concurrency:
+      group: cteni-kniha-${{ needs.over.outputs.kniha }}
+      cancel-in-progress: false
+    env:
+      KNIHA: ${{ needs.over.outputs.kniha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tools/ocr/requirements.txt
+      - name: Prostředí (install.sh)
+        run: |
+          echo "OCR_PRACE=$RUNNER_TEMP/ocr" >> "$GITHUB_ENV"
+          echo "VPY=$RUNNER_TEMP/ocr/venv/bin/python" >> "$GITHUB_ENV"
+          OCR_PRACE="$RUNNER_TEMP/ocr" bash tools/ocr/install.sh
+      - uses: actions/download-artifact@v4
+        with:
+          name: skeny-${{ env.ISSUE }}
+          path: ${{ runner.temp }}/ocr/${{ env.KNIHA }}/skeny
+          run-id: ${{ needs.stazeni.outputs.run }}
+          github-token: ${{ github.token }}
+      - name: Šablony přepisu z dřívější přípravy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          . tools/cteni_gh.sh
+          # ruka, kterou už někdo přepisuje, nesmí dostat jiné řádky; archy je pro ni přeskočí
+          if cteni_kostra_stahni "$KNIHA" "$TMP/stara-zip" 2>/dev/null; then
+            "$VPY" -I tools/cteni_issue.py rozbal "$TMP/stara-zip/$(kostra_jmeno "$KNIHA")" "$TMP/stara"
+            "$VPY" -I tools/cteni_issue.py sablony-pred "$TMP/stara" "$OCR_PRACE/$KNIHA"
+          fi
+      - name: Řádky, úseky písařů, podklady (ocr.py priprav)
+        run: |
+          . tools/cteni_gh.sh
+          "$VPY" tools/ocr/ocr.py priprav "$KNIHA" --bez-stazeni
+          if [ -d "$TMP/stara" ]; then
+            "$VPY" -I tools/cteni_issue.py sablony-po "$TMP/stara" "$OCR_PRACE/$KNIHA"
+            for ruka in $(hodnota znovu); do
+              "$VPY" tools/ocr/ocr.py archy "$KNIHA" "$ruka"
+            done
+          fi
+      - name: Pracovní složka pro trénink
+        uses: actions/upload-artifact@v4
+        with:
+          name: prace-${{ env.ISSUE }}
+          path: |
+            ${{ runner.temp }}/ocr/${{ env.KNIHA }}
+            !${{ runner.temp }}/ocr/${{ env.KNIHA }}/skeny
+          retention-days: 90
+          compression-level: 1
+      - name: Podklady do vydání, stav a komentář do issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          . tools/cteni_gh.sh
+          PRACE="$OCR_PRACE/$KNIHA"
+          cteni_stav_nacti
+          "$VPY" -I tools/cteni_issue.py kostra "$PRACE" "$TMP/$(kostra_jmeno "$KNIHA")"
+          "$VPY" -I tools/cteni_issue.py priprava "$PRACE" "$TMP/stav.json" "$TMP/priprava" --kniha "$KNIHA" \
+            --issue "$ISSUE" --run "$GITHUB_RUN_ID" --repo "$REPO"
+          printf '%s\t%s\n' "$TMP/$(kostra_jmeno "$KNIHA")" "$(kostra_jmeno "$KNIHA")" >> "$TMP/priprava/assets.tsv"
+          cteni_podklady "$TMP/priprava/assets.tsv"
+          cteni_stav_uloz
+          cteni_komentuj "$TMP/priprava/komentar.md"
+          if [ "$(hodnota hleda)" = 1 ]; then cteni_stitek "hledá čtenáře"; fi
+          cteni_bez_stitku připravit
+
+  chyba:
+    needs: [over, stazeni, priprav]
+    if: always() && needs.over.result == 'success' && needs.priprav.result != 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Zpráva do issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STAZENI: ${{ needs.stazeni.result }}
+          DUVOD: ${{ needs.stazeni.outputs.duvod }}
+          ODKAZ: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          . tools/cteni_gh.sh
+          if [ "$STAZENI" != success ] && [ "$DUVOD" = odmitnuto ]; then
+            zprava="Archiv stahování odmítl nebo nestíhá (HTTP 403, 429 nebo 503). Stahování skončilo a znovu se nezkouší; archiv necháme být. Správce může štítek \`připravit\` dát znovu za několik hodin."
+          elif [ "$STAZENI" != success ]; then
+            zprava="Skeny se nepodařilo stáhnout (archiv místo snímků vrátil stránku, nebo jiná chyba). Ověření robotů (CAPTCHA) workflow neřeší; takovou knihu připravte na svém počítači podle cesty 2."
+          else
+            zprava="Příprava knihy nedoběhla (chyba, nebo limit 6 h na běh u velké knihy). Skeny zůstávají 3 dny v artefaktu běhu, nový štítek \`připravit\` je znovu nestahuje."
+          fi
+          printf '%s\n\nPodrobnosti: [běh](%s).\n' "$zprava" "$ODKAZ" > "$TMP/chyba.md"
+          cteni_komentuj "$TMP/chyba.md"
+          cteni_bez_stitku připravit

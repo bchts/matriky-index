@@ -7,6 +7,9 @@ body:
     id: kniha
     attributes:
       label: Archiv a kniha
+      description: >-
+        Do názvu issue napište knihu jako složku v knihy/, např. „Čtu: vca/62112025“; podle ní knihu najde i čtení
+        doladěným modelem na GitHubu (cesta 3 v CTENI-KNIHY.md).
       placeholder: ZA Opava, Ruda nad Moravou Z 1779–1825, Šu XIV 19
     validations:
       required: true

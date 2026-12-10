@@ -124,6 +124,9 @@ tools/
   pero_import.py  převod exportu z PERO do knihy/…
   prehled.py      vygeneruje PREHLED.md
   z_issue.py      převod issue z formuláře Nové čtení na data (workflow cteni-z-issue.yml)
+  cteni_issue.py  cesta 3 z CTENI-KNIHY.md na GitHubu: kniha a stav v issue „Čtu:“, kontrola přepisu z přílohy
+                  komentáře, plán a výsledky tréninku, popis pull requestu (workflow cteni-priprava.yml,
+                  cteni-prepis.yml, cteni-trenink.yml; společné kroky v cteni_gh.sh, zkouška zkouska_cteni_issue.py)
   ruian_body.py   definiční body částí obcí z RÚIAN pro mapu čtení (ciselniky/ruian_casti_obci_body.tsv)
   mista.py        tabulka míst a farních kostelů pro mapu čtení (ciselniky/mista.tsv, fary.tsv; návrhy z RÚIAN a Wikidat)
   web.py          vyrobí webovou stránku indexu do _site/ (GitHub Pages), i soubory po obcích s okresem podle RÚIAN
@@ -254,7 +257,8 @@ poslední sloupce (`odkaz`, `text`) smí v řádku chybět.
 Jsou to nejdražší data celého postupu (hodina až dvě člověka nebo miliony tokenů na ruku), a proto zůstávají v indexu,
 i když doladěný model nevedl: kdykoli se na nich dá doladit jiný nebo lepší model. Výřezy řádků se do indexu nedávají;
 snímek se stáhne z archivu a řádek se vyřízne podle polohy. Zapisuje je `tools/ocr/ocr.py dokonci` sám
-(`tools/ocr/prepisy.py`). Sloupce oddělené tabulátorem, první řádek hlavička:
+(`tools/ocr/prepisy.py`), u přepisu přiloženého do issue knihy workflow `cteni-prepis.yml` hned po přiložení.
+Sloupce oddělené tabulátorem, první řádek hlavička:
 
 | sloupec | obsah |
 |---|---|

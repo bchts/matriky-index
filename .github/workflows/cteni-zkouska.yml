@@ -1,0 +1,19 @@
+# Zkouška kroků cesty 3 na GitHubu (tools/cteni_issue.py) bez GitHubu a bez OCR, při každé jejich změně.
+name: Zkouška čtení z issue
+on:
+  push:
+    paths: ["tools/cteni_*", "tools/zkouska_cteni_issue.py", "tools/ocr/prepisy.py", ".github/workflows/cteni-*.yml"]
+  pull_request:
+    paths: ["tools/cteni_*", "tools/zkouska_cteni_issue.py", "tools/ocr/prepisy.py", ".github/workflows/cteni-*.yml"]
+  workflow_dispatch:
+jobs:
+  zkouska:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - run: bash -n tools/cteni_gh.sh
+      - run: python tools/zkouska_cteni_issue.py

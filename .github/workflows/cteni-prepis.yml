@@ -1,0 +1,87 @@
+# Cesta 3 v CTENI-KNIHY.md, krok 3: čtenář přiloží do komentáře issue „Čtu: <archiv>/<kniha>“ hotový prepis.tsv
+# (nebo zip s ním). Workflow přílohu stáhne z GitHubu, ověří ji jako data proti kostře přípravy (id řádků, účel,
+# sloupce) a přepsané řádky hned zapíše do prepisy-radku.tsv knihy na větvi cteni-<issue> s pull requestem, i když
+# trénink ještě neproběhl. Odpoví komentářem; špatnou přílohu popíše a nic nezapíše.
+#
+# Komentář i příloha jsou nedůvěryhodné: čte je jen tools/cteni_issue.py (python -I) ze souboru události, nic z nich
+# nejde do příkazů ani se nespouští. Komentář bez přílohy .tsv, .txt nebo .zip workflow přeskočí; komentář s přílohou
+# v issue, jehož kniha není připravená, nechá být. Zmeškaný komentář jde zpracovat ručně (workflow_dispatch).
+name: Čtení knihy – převzetí přepisu
+on:
+  issue_comment:
+    types: [created, edited]
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: "Číslo issue „Čtu: <archiv>/<kniha>“"
+        required: true
+        type: number
+      komentar:
+        description: "Id komentáře s přílohou (z odkazu …#issuecomment-<id>)"
+        required: true
+        type: number
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+env:
+  REPO: ${{ github.repository }}
+  ISSUE: ${{ github.event.issue.number || inputs.issue }}
+  PYTHONUTF8: "1"
+jobs:
+  prevzeti:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (!github.event.issue.pull_request && github.event.issue.state == 'open' &&
+       contains(github.event.issue.labels.*.name, 'čtu') && github.event.comment.user.type != 'Bot' &&
+       contains(github.event.comment.body, '/files/'))
+    runs-on: ubuntu-latest
+    concurrency:
+      group: cteni-prepis-${{ github.event.issue.number || inputs.issue }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Převzetí přepisu
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KOMENTAR: ${{ github.event.comment.id || inputs.komentar }}
+        run: |
+          . tools/cteni_gh.sh
+          cteni_stav_nacti
+          if [ "$(hodnota pripraveno)" != 1 ]; then echo "kniha v issue není připravená"; exit 0; fi
+          KNIHA=$(hodnota kniha)
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            gh api "repos/$REPO/issues/comments/$KOMENTAR" > "$TMP/komentar.json"
+          else
+            jq .comment "$GITHUB_EVENT_PATH" > "$TMP/komentar.json"
+          fi
+          cteni_vetev
+          PRACE="$TMP/prace/$KNIHA"
+          cteni_kostra_stahni "$KNIHA" "$TMP"
+          python -I tools/cteni_issue.py rozbal "$TMP/$(kostra_jmeno "$KNIHA")" "$PRACE"
+          python -I tools/cteni_issue.py prepis "$TMP/komentar.json" "$PRACE" "$TMP/stav.json" "$TMP/prepis" \
+            --kniha "$KNIHA" --issue "$ISSUE" --repo "$REPO"
+          if [ "$(hodnota odpovedet)" != 1 ]; then echo "v komentáři není nový přepis"; exit 0; fi
+          ruce=$(hodnota prijato)
+          if [ -n "$ruce" ]; then
+            git add "knihy/$KNIHA"
+            if ! git diff --cached --quiet; then
+              git commit -q -m "$KNIHA: přepis řádků ruky $ruce (issue #$ISSUE)"
+              cteni_push
+            fi
+            python -I tools/cteni_issue.py pr "$TMP/stav.json" "$TMP" --issue "$ISSUE" --repo "$REPO"
+            cteni_pr
+            printf '\nŘádky jsou v pull requestu #%s; správce ho může sloučit hned. Trénink spustí štítkem `trénovat`.\n' \
+              "$(cat "$TMP/pr.txt")" >> "$TMP/prepis/komentar.md"
+            cteni_stav_uloz
+            if [ "$(hodnota hleda)" = 0 ]; then cteni_bez_stitku "hledá čtenáře"; fi
+          fi
+          cteni_komentuj "$TMP/prepis/komentar.md"
