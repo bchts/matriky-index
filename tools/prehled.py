@@ -27,7 +27,7 @@ ARCHIVY = {
     "ndk": "Národní digitální knihovna",
     "zob": "Židovská obec Brno – fotodokumentace židovských hřbitovů (cemeteries.zob.cz)",
 }
-TYPY = {"N": "narození", "O": "sňatky", "Z": "úmrtí", "P": "převody gruntů", "S": "soupisy", "K": "kroniky", "J": "jiné"}
+TYPY = {"N": "narození", "O": "sňatky", "Z": "úmrtí", "P": "převody gruntů", "S": "soupisy", "K": "katastrální mapy", "J": "jiné"}
 
 
 def rows(path):
