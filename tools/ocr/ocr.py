@@ -163,6 +163,10 @@ def pokus(a, d, vysledek, cteni="", poznamka=""):
         "startovni": pr.get("start", ""), "tuzka": pr.get("tz", ""), "jina_cteni": jina,
         "naskok": "" if vysledek == "bez tréninku" else p.get("naskok", ""), "vysledek": vysledek, "cteni": cteni,
         "start": otisk(start_model(a)), "prepsal": a.prepsal or "", "poznamka": poznamka})
+    if vysledek != "bez tréninku" and a.prepsal and (ruka / "prepis.tsv").exists():
+        from prepisy import SOUBOR, s_datem, z_prace, zapis
+        pridano, bylo = zapis(a.kniha, z_prace(d, a.ruka, a.kniha, s_datem(a.prepsal, ruka / "prepis.tsv")))
+        print(f"{SOUBOR}: přidáno {pridano} přepsaných řádků" + (f", {bylo} už tam bylo" if bylo else ""))
 
 
 def dokonci(a):
@@ -200,7 +204,8 @@ def dokonci(a):
         pokus(a, d, "nevede")
         p = json.loads((ruka / "presnost.json").read_text(encoding="utf-8"))["presnost"]
         start_vede = p.get("start", 0) >= max(v for c, v in p.items() if c != "model")
-        sys.exit("model nevede (zapsáno do doladeni.tsv, commitněte ho); zkuste jiné řádky tréninku (ocr.py archy) "
+        sys.exit("model nevede (zapsáno do doladeni.tsv a prepisy-radku.tsv, commitněte je); zkuste jiné řádky "
+                 "tréninku (ocr.py archy) "
                  "nebo ruku nechte PERO a Tužce"
                  + (f"; startovní model tu čte nejlépe z ostatních ({p['start']} %), jeho čtení zapíše "
                     f"ocr.py dokonci {a.kniha} {a.ruka} --bez-treninku" if start_vede else ""))

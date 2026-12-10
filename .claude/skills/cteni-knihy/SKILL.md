@@ -152,6 +152,10 @@ v `kniha.yaml` a `tools/kontrola.py`.
   doladěného a startovního modelu, TužkyOCR a ostatních čtení, náskok, výsledek); commitni ho i bez čtení, ať další
   čtenář ruku nezkouší znovu. `kandidati.py` takovou knihu nenabízí (s `--i-zacate` ji vypíše i s pokusy); pokus
   s jiným startovním modelem (sloupec `start`) knihu neskryje, nový model může uspět tam, kde starý nevedl.
+- Přepsané řádky zapíše `dokonci` do `knihy/<archiv>/<kniha>/prepisy-radku.tsv` (text s polohou na snímku), i když
+  model nevede; commitni je s `doladeni.tsv`. Přepis je nejdražší část postupu a nový model se na něm dá doladit
+  znovu. Starší přepis bez zápisu doplní `python tools/ocr/prepisy.py <pracovní složka> <ruka> <archiv/kniha>
+  --prepsal <kdo>`.
 - Nové doladění ruky, která už čtení v indexu má (lepší startovní model, jiné řádky), se zapíše pod nové jméno
   (`…-r4-2`) vedle starého a musí vést o 2 body i před ním; čtení, které už je v gitu, se nepřepisuje.
 - Když doladěný model nevede, skript skončí bez zápisu čtení. Řekni výsledek a navrhni: jiné tréninkové řádky

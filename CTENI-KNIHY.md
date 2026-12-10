@@ -166,8 +166,10 @@ automaticky na GitHubu, bez cizího počítače.
 
 Vše běží přes issue „Čtu: <archiv>/<kniha>“: kdo knihu připravil, napíše tam, které ruce hledají čtenáře, přidá
 štítek „hledá čtenáře“ a přiloží zip s `prepis.html`; čtenář přiloží zip s hotovým `prepis.tsv`; výsledek přijde jako
-pull request s `Closes #<issue>`. Model ruky (`ruce/<ruka>/model.safetensors`, 13 MB) a `prepis.tsv` si nechte;
-jsou startem pro další knihy a správce indexu o ně může požádat.
+pull request s `Closes #<issue>`. Přepsané řádky jdou do indexu samy: `ocr.py dokonci` je zapíše do
+`prepisy-radku.tsv` knihy s polohou na snímku, i když model nevede, aby se na nich dal kdykoli doladit nový model.
+Model ruky (`ruce/<ruka>/model.safetensors`, 13 MB) si nechte; hodí se jako start pro podobnou ruku a správce indexu
+o něj může požádat.
 
 ## Jaké písmo
 

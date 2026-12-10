@@ -36,6 +36,8 @@ HLAVICKY = {
     "snimky.tsv": ["snimek", "soubor"],
     "doladeni.tsv": ["datum", "ruka", "useky", "trenink", "kontrola", "doladeny", "startovni", "tuzka", "jina_cteni",
                      "naskok", "vysledek", "cteni", "start", "prepsal", "poznamka"],
+    "prepisy-radku.tsv": ["snimek", "soubor", "strana", "x", "y", "sirka", "vyska", "sirka_obrazku", "vyska_obrazku",
+                          "text", "jistota", "ucel", "ruka", "prepsal", "poznamka"],
 }
 TYPY = {"N", "O", "Z", "P", "S", "K", "J"}
 JISTOTA = ("vysoká", "střední", "nízká")
@@ -51,7 +53,7 @@ JAZYKOVY_MODEL = re.compile(r"\b(claude|agent|opus|sonnet|haiku|gpt|chatgpt|code
 LHUTA = {"N": 100, "S": 100, "O": 75, "Z": 75}
 # Soubory, ve kterých se cizí řádky nesmí mazat ani měnit. Strojová čtení (ocr-*.tsv) se nepřepisují jinými nástroji:
 # každé čtení má vlastní soubor a import ho přepíše jen celé, novým exportem téhož čtení.
-NEPREPISOVAT = ("precteno.tsv", "opravy.tsv", "vyklad.tsv", "doladeni.tsv")
+NEPREPISOVAT = ("precteno.tsv", "opravy.tsv", "vyklad.tsv", "doladeni.tsv", "prepisy-radku.tsv")
 # Sloupce precteno.tsv za `odkaz` (text a případné další) jsou volitelné a přibývají jen na konec: platí každá hlavička,
 # která je začátkem úplné hlavičky a má aspoň sloupce po `odkaz`, a smí se prodloužit, aniž se mění řádky.
 POVINNE_SLOUPCE = HLAVICKY["precteno.tsv"].index("odkaz") + 1
@@ -77,6 +79,7 @@ OBEC_S_OSOBAMI = re.compile(r"^\s*(ženich|nevěsta|dítě|zemřel[áý]?|otec|m
 HUNK = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@")
 # Kniha smí obsahovat jen tyto soubory; skeny a celé exporty se do indexu nedávají.
 POVOLENE = re.compile(r"^(kniha\.yaml|precteno\.tsv|opravy\.tsv|vyklad\.tsv|snimky\.tsv|doladeni\.tsv|"
+                      r"prepisy-radku\.tsv|"
                       r"ocr-[a-z0-9-]+\.tsv|stranky(?:-[a-z0-9-]+)?\.tsv)$")
 # Konec názvu obrázku Porta fontium: číslo souboru a přípona (…_0100-o). Číslo souboru není číslo snímku.
 SOUBOR_PF = re.compile(r"(\d{4})(-[a-z]+)?$")
@@ -93,6 +96,7 @@ POSOUDIT = {
     "ocr": "přidává nebo přepisuje strojové čtení",
     "opravy": "přidává opravy strojového čtení",
     "vyklad": "přidává výklad chyby písaře",
+    "prepisy-radku": "přidává přepsané řádky pro doladění čtecího modelu",
     "novy-archiv": "první kniha z archivu, který v indexu ještě není",
     "velky-pr": "hodně nových řádků najednou",
     "novy-ctenar": "jméno v cetl, které v indexu ještě není",
@@ -183,10 +187,11 @@ def kontrola_knihy(d, h, prisne, pridane=None, nova=False):
     for p in sorted(d.iterdir()):
         if p.is_dir():
             h.chyba(rel(p), "podsložka – kniha obsahuje jen soubory kniha.yaml, precteno.tsv, opravy.tsv, vyklad.tsv, "
-                            "doladeni.tsv, ocr-*.tsv a stranky*.tsv")
+                            "doladeni.tsv, prepisy-radku.tsv, ocr-*.tsv a stranky*.tsv")
         elif not POVOLENE.match(p.name):
             h.chyba(rel(p), "soubor sem nepatří – kniha obsahuje jen kniha.yaml, precteno.tsv, opravy.tsv, vyklad.tsv, "
-                            "doladeni.tsv, ocr-*.tsv a stranky*.tsv; skeny a celé exporty se do indexu nedávají")
+                            "doladeni.tsv, prepisy-radku.tsv, ocr-*.tsv a stranky*.tsv; skeny, výřezy a celé exporty "
+                            "se do indexu nedávají")
     archiv, kniha = d.parent.name, d.name
     ky = d / "kniha.yaml"
     if not ky.exists():
@@ -229,6 +234,12 @@ def kontrola_knihy(d, h, prisne, pridane=None, nova=False):
                  else p.name)
         if jmeno in HLAVICKY:
             kontrola_tsv(p, HLAVICKY[jmeno], h, None if pridane is None else pridane.get(rel(p), set()))
+    if (d / "prepisy-radku.tsv").exists() and ky.exists():
+        # Řádek nemá datum: lhůtu hlídá poslední rok knihy, aby se nedostala jména z mladších zápisů.
+        konec = max(roky((yaml.safe_load(ky.read_text(encoding="utf-8")) or {}).get("roky")), default=None)
+        if konec is None or konec > datetime.date.today().year - LHUTA["N"]:
+            h.chyba(rel(d / "prepisy-radku.tsv"), f"přepisy řádků jen z knih, které končí nejpozději "
+                                                  f"{datetime.date.today().year - LHUTA['N']} (roky v kniha.yaml)")
     if ky.exists():
         ocr = (yaml.safe_load(ky.read_text(encoding="utf-8")) or {}).get("ocr") or []
         for e in ocr if isinstance(ocr, list) else [ocr]:
@@ -378,6 +389,28 @@ def kontrola_vykladu(p, r, kde, h):
         h.chyba(kde, f"jistota „{jistota}“: výklad jen s jistotou {' nebo '.join(JISTOTA_VYKLADU)}")
 
 
+def kontrola_prepisu(r, kde, h):
+    """Řádek prepisy-radku.tsv: poloha v pixelech uvnitř obrázku, text, účel a kdo přepsal."""
+    sn, _, strana, x, y, sirka, vyska, sirka_o, vyska_o, text = r[:10]
+    jistota, ucel, _, prepsal = (r[10:14] + [""] * 4)[:4]
+    if not sn.isdigit():
+        h.chyba(kde, f"snímek „{sn}“ musí být číslo")
+    if strana not in ("L", "R", ""):
+        h.chyba(kde, f"strana „{strana}“ musí být L, R nebo prázdná")
+    cisla = [x, y, sirka, vyska, sirka_o, vyska_o]
+    if not all(c.isdigit() for c in cisla):
+        h.chyba(kde, "poloha řádku a rozměry obrázku musí být celá čísla v pixelech")
+    elif int(x) + int(sirka) > int(sirka_o) or int(y) + int(vyska) > int(vyska_o):
+        h.chyba(kde, "řádek přesahuje obrázek – poloha a rozměry obrázku k sobě nepatří")
+    if not text.strip():
+        h.chyba(kde, "prázdný text řádku")
+    if jistota not in ("jistá", "nejistá", ""):
+        h.chyba(kde, f"jistota „{jistota}“ musí být jistá, nejistá nebo prázdná")
+    if ucel not in ("trenink", "kontrola"):
+        h.chyba(kde, f"ucel „{ucel}“ musí být trenink nebo kontrola")
+    kontrola_kdo(kde, prepsal, h, "prepsal")
+
+
 def kontrola_pridaneho(kde, typ, datum, obec, jistota, h):
     if not (DATUM.fullmatch(datum) or (typ == "J" and not datum)):
         h.chyba(kde, f"datum „{datum}“: použijte 1756-01-14, 1757-04, ~1723 nebo rozsah 1756–1758; neznámý den "
@@ -429,6 +462,11 @@ def kontrola_tsv(p, hlavicka, h, pridane=None):
             kontrola_kdo(kde, r[9], h, "kdo")
             if i in pridane:
                 h.pridane_jine[("opravy", rel(p))] += 1
+            continue
+        if p.name == "prepisy-radku.tsv":
+            kontrola_prepisu(r, kde, h)
+            if i in pridane:
+                h.pridane_jine[("prepisy-radku", rel(p))] += 1
             continue
         if p.name != "precteno.tsv":
             continue

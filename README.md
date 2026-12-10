@@ -104,6 +104,8 @@ knihy/<archiv>/<kniha>/
   snimky.tsv      jen Porta fontium: snímek (pořadí na portálu) a soubor obrázku; z tools/scan/pf_snimky.py
   opravy.tsv      opravy strojového čtení (viz Vrstvy a opravy)
   vyklad.tsv      chyby písaře doložené jinými zápisy (formát níže)
+  prepisy-radku.tsv  řádky přepsané pro doladění čtecího modelu: doslovný text řádku s polohou na snímku
+                  (formát níže)
   doladeni.tsv    pokusy o doladění čtecího modelu na ruku písaře (tools/ocr, CTENI-KNIHY.md), i neúspěšné:
                   datum, ruka, úseky, řádků tréninku a kontroly, přesnost znaků doladěného a startovního modelu,
                   TužkyOCR a jiných čtení (např. pero 65.8), náskok před nejlepším z nich, výsledek (zapsáno,
@@ -245,6 +247,28 @@ s řádky skenu, takže každý takový zápis poslouží i k doladění čtecí
 ([CTENI-KNIHY.md](CTENI-KNIHY.md)), a `tools/hledej.py` v něm najde i jména, která `osoby` a `ostatni` vynechávají.
 Hlavička bez `text` platí také; kdo do takového souboru přidává první zápis s textem, připíše `text` na konec hlavičky. Prázdné
 poslední sloupce (`odkaz`, `text`) smí v řádku chybět.
+
+## prepisy-radku.tsv – přepsané řádky pro doladění modelů
+
+Řádky, které člověk nebo Claude přepsal, aby se na nich doladil čtecí model na ruku písaře ([CTENI-KNIHY.md](CTENI-KNIHY.md)).
+Jsou to nejdražší data celého postupu (hodina až dvě člověka nebo miliony tokenů na ruku), a proto zůstávají v indexu,
+i když doladěný model nevedl: kdykoli se na nich dá doladit jiný nebo lepší model. Výřezy řádků se do indexu nedávají;
+snímek se stáhne z archivu a řádek se vyřízne podle polohy. Zapisuje je `tools/ocr/ocr.py dokonci` sám
+(`tools/ocr/prepisy.py`). Sloupce oddělené tabulátorem, první řádek hlavička:
+
+| sloupec | obsah |
+|---|---|
+| snimek, soubor, strana | snímek jako v `ocr-*.tsv` knihy, název obrázku a strana (L, R) |
+| x, y, sirka, vyska | rámeček řádku v pixelech obrázku: z účaří a výšky písma TužkaOCR, proto zasahuje i do sousedních řádků; přesný výřez dá nové rozložení TužkaOCR (řádek, jehož rámeček se s tímto nejvíc překrývá) |
+| sirka_obrazku, vyska_obrazku | rozměry obrázku, ke kterým se poloha vztahuje (jiné rozlišení se přepočítá poměrem) |
+| text | doslovný přepis řádku podle pravidel v CTENI-KNIHY.md: pravopis písaře, zkratky nerozvedené, bez závorek a otazníků |
+| jistota | `jistá`, `nejistá` (sporné místo popisuje poznámka) nebo prázdná |
+| ucel | `trenink` nebo `kontrola` (řádky, na kterých se měřila přesnost a na kterých se netrénovalo) |
+| ruka | označení ruky písaře v té knize (jako v `doladeni.tsv`) |
+| prepsal | kdo a kdy přepsal, jako `cetl` v `precteno.tsv` |
+| poznamka | poznámka přepisujícího k řádku |
+
+Řádky z cizích přepisů se nemění ani nemažou. Přepisy řádků jen z knih, které končí nejpozději před 100 lety.
 
 ## vyklad.tsv – chyby písaře
 

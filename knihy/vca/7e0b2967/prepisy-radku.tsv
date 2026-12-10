@@ -1,0 +1,303 @@
+snimek	soubor	strana	x	y	sirka	vyska	sirka_obrazku	vyska_obrazku	text	jistota	ucel	ruka	prepsal	poznamka
+196	p1314_0196	L	366	119	303	77	2400	1953	Leta Panie	jistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	nad L tah ozdoby z okraje
+196	p1314_0196	L	726	108	380	95	2400	1953	1682	nejistá	kontrola	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	mezi číslicemi drobné oddělovače (křížky podobné 4), nepřepsány; poslední číslice tvaru z = 2; dole zasahuje nadpis Sponsy
+196	p1314_0196	L	726	226	342	68	2400	1953	Frantjssek Wener	jistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	nahoře tahy z nadpisu Testes
+196	p1314_0196	L	303	234	394	70	2400	1953	18 Kasspar Syn Nebo	jistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	18 je den ve sloupci data; Nebo = zkratka Nebosstjka (po b zřetelné o)
+196	p1314_0196	L	717	273	308	58	2400	1953	z dolnjho Zamjestj	jistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	nahoře spodky písmen z 196L_07
+196	p1314_0196	L	337	280	356	66	2400	1953	Lorencze Synkera	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	Synkera: druhé písmeno y/j/i nejisté; za slovem možná tečka
+196	p1314_0196	L	717	308	385	62	2400	1953	Waczaw Brauisky z mesta	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	Waczaw bez viditelného l (snad Waczlaw); Brauisky: písmena po Brau nejistá (i, ss?); mesta/miesta; nahoře zasahuje 196L_09
+196	p1314_0196	L	337	327	356	62	2400	1953	Dorota czera Nebo:	jistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	czera: z s horní smyčkou (srov. 196R_21); D malé i velké podoby nerozlišitelné
+196	p1314_0196	L	337	377	366	55	2400	1953	Waczlawa Lokage	jistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	W částečně překryto svislou linkou
+196	p1314_0196	L	342	420	361	60	2400	1953	oba z dolnjho Zamjestj	jistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	
+196	p1314_0196	L	313	488	394	54	2400	1953	18 Mateg Syn Waczla	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	druhá číslice dne (8/9) leží na svislé lince; konec Waczla oříznut (pokračuje wa v 196L_18)
+196	p1314_0196	L	717	486	380	63	2400	1953	wa Francz Parolsky	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	wa je konec Waczlawa ze sloupce ženicha; příjmení Parolsky nejisté (P = kmen + ß, l/w, sk)
+196	p1314_0196	L	346	529	356	56	2400	1953	Libuska z mjesta Lan	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	první písmeno L/S nejisté, přetíná svislou linku; Lan pokračuje skrauna v dalším řádku
+196	p1314_0196	L	717	559	433	77	2400	1953	Girzik Gisskra z Hornjho	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	nad Girzik zasahuje celé slovo z Lane z řádku nad ním
+196	p1314_0196	L	346	607	337	54	2400	1953	Marygana czera	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	písmeno po r má tečku (y/j); gana/ganna
+196	p1314_0196	L	346	647	327	53	2400	1953	N. Jana Macza	jistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	nahoře smyčky z 196L_24
+196	p1314_0196	L	322	746	385	61	2400	1953	19 Walentjn Syn Girzi	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	druhá číslice dne (9/8) na svislé lince; Girzi oříznuto na pravém okraji
+196	p1314_0196	L	722	749	404	75	2400	1953	Urban Hanka z nemcz	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	Hanka/Wanka: počáteční písmeno nejisté; nemcz/niemcz (počet minim)
+196	p1314_0196	L	346	785	361	59	2400	1953	ka Kaczka Strako	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	ka je konec Girzika; Strako, možná Stranko; nahoře smyčky z řádku nad ním
+196	p1314_0196	L	722	807	447	65	2400	1953	Martjn Kaczek Strakowa	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	Kaczek a Strakowa nejisté, S tvaru jako v Syn
+196	p1314_0196	R	1438	118	688	102	2400	1953	Leta Panie 1682	nejistá	kontrola	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	horní přeložený proužek listu; nad e dvě tečky (ë?); mezi číslicemi oddělovače (křížky) nepřepsány; svislá linka mezi slovy
+196	p1314_0196	R	1438	220	760	82	2400	1953	Leta Panje 1682 387.	nejistá	kontrola	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	mezi číslicemi oddělovače (křížky) nepřepsány; 387. je číslo strany
+196	p1314_0196	R	1433	321	351	63	2400	1953	Lukass Syn girzika	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	nahoře spodek nadpisu Sponsy; vlevo okrajový zbytek čísla dne; g malé
+196	p1314_0196	R	1833	334	409	78	2400	1953	Sebestjan Skobis, oba	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	Sebestjan: ss/st nejasné; Skobis nejisté; nahoře spodek nadpisu Testes
+196	p1314_0196	R	1424	363	380	64	2400	1953	Popelarze, ze czbanowa	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	czbanowa (Čbánov = Džbánov?) nejisté, c malé
+196	p1314_0196	R	1828	395	467	68	2400	1953	zed Waczlaw Chmel, z mjesta	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	zed je pokračování slova z 196R_13 (Wn-zed?); Chmel nejisté (C+h?); vpravo okraj strany
+196	p1314_0196	R	1419	402	394	64	2400	1953	Anna czera Lorencze, Wn	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	konec Wn oříznut svislou linkou, pokračuje zed v 196R_12
+196	p1314_0196	R	1376	507	414	64	2400	1953	28 Mateg Syn N. Jarowj	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	2 zčásti za svislou linkou; Jarowj nejisté (Jacowj?)
+196	p1314_0196	R	1833	516	433	91	2400	1953	Pawel Hanuss oba, z nemczicz	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	nemczicz/niemczjcz nejisté
+196	p1314_0196	R	1419	552	375	56	2400	1953	barawaj z Brandeisa	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	barawaj nejisté (pokračování 196R_15); Brandeisa psáno s mezerou Bran deisa, s/ss nejisté
+196	p1314_0196	R	1419	591	375	57	2400	1953	nad orlicj, Katerzina	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	i/j v Katerzina nejisté; nahoře tahy z řádku nad ním
+196	p1314_0196	R	1424	629	409	66	2400	1953	czera gana Haske z nemczicz	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	Haske nejisté; nemczicz/niemczjcz
+196	p1314_0196	R	1424	700	385	59	2400	1953	Waczlaw Syn, girzika, Ma	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	konec Ma oříznut svislou linkou
+196	p1314_0196	R	1823	705	467	80	2400	1953	Waczlaw Hrubess z dolnjho Zam	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	Zam oříznuto na okraji (Zamjestj)
+196	p1314_0196	R	1414	740	390	62	2400	1953	Ligcze zalsse, Johanna	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	Ligcze (Liczcze?) pokračuje z Ma v 196R_22; zalsse nejisté (z Alsse?); vlevo nahoře zbytek čísla dne
+196	p1314_0196	R	1823	749	428	89	2400	1953	Martjn Hagek z Horzemiestj	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	Horzemiestj/Horzeniestj (počet minim)
+196	p1314_0196	R	1409	779	399	61	2400	1953	Wdo: Nebo Martjna, Wese	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	Wdo: (Wda:?) nejisté; Wese oříznuto svislou linkou
+196	p1314_0196	R	1405	875	394	65	2400	1953	5 Jan Syn Matiege Hornjho	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	5 je okrajový zbytek čísla dne (25?)
+196	p1314_0196	R	1409	914	394	70	2400	1953	Skeczjn dorosta, Katerzjn	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	Skeczjn nejisté; po dorost plochý tah (a?); Katerzjn oříznuto
+196	p1314_0196	R	1818	930	414	75	2400	1953	Jan Lesli, oba s Hrazjcz	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	Lesli (ss/f?) nejisté; s = písmeno tvaru S z Syn; Hrazjcz nejisté; kaňka nad slovem
+198	p1314_0198	L	342	107	606	85	2400	1953	Leta. Panje 1682	nejistá	kontrola	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	mezi číslicemi oddělovače (křížky) nepřepsány; svislá tečkovaná linka za Panje
+198	p1314_0198	L	154	178	380	68	2400	1953	Februarjus Sponsy	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	nahoře zasahuje nadpis Den; vlevo tmavý okraj; konec us nejistý
+198	p1314_0198	L	322	232	399	72	2400	1953	Girzik Syn Neb. gana	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	za Neb tečka a krátký tah (Neb: ?); gana/gano
+198	p1314_0198	L	722	240	366	64	2400	1953	Danjhel Kaczimbersky	jistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	nahoře spodky z nadpisu Testes
+198	p1314_0198	L	317	283	399	63	2400	1953	wj Maurzjkowj z Gan	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	wj je konec slova z 198L_05; Maurzjkowj nejisté (písmena mezi a a rz); Gan pokračuje na dalším řádku
+198	p1314_0198	L	317	328	390	60	2400	1953	Margita z Gansstorffu	nejistá	kontrola	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	celý řádek přeškrtnut, čteno odhadem; nad ním vpisek
+198	p1314_0198	L	717	330	317	65	2400	1953	Lukass Hradaur	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	Hradaur nejisté (H, au/aw)
+198	p1314_0198	L	317	377	592	59	2400	1953	Lidmjlla czera Nebosstjka z Hrassowj	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	nad řádkem vpisek z Gansstorffu (opravený 198L_10); Lidmjlla i/j; Hrassowj/Hrussowj
+198	p1314_0198	L	317	421	370	59	2400	1953	Dawjda Morawczka	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	Dawjda psáno Dawj da; Morawczka nejisté (bez viditelné dolní smyčky z)
+198	p1314_0198	L	322	465	308	58	2400	1953	z dolnjho Zamjestj	jistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	
+198	p1314_0198	L	327	526	731	64	2400	1953	Waczlaw Syn Nebosstjka Girzik Podhagsky	jistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	řádek přes oba sloupce
+198	p1314_0198	L	327	573	361	55	2400	1953	girzika Sachanka	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	Sachanka/Sochanka nejisté
+198	p1314_0198	L	712	615	332	57	2400	1953	Lukass Syn gana	jistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	
+198	p1314_0198	L	322	655	390	59	2400	1953	Katerzjna czera barto	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	i/j v Katerzjna nejisté; barto pokračuje nje v 198L_24
+198	p1314_0198	L	327	694	385	67	2400	1953	nje Kraulika, z nemczicz	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	nemczicz/niemczicz; nahoře tahy z řádku nad ním
+198	p1314_0198	L	327	750	390	56	2400	1953	Mateg Syn Nebosstjkowj	jistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	vlevo drobný tah ze sloupce data
+198	p1314_0198	L	327	793	375	51	2400	1953	Pechanczowj z Lubnjho	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	Lubnjho nejisté
+198	p1314_0198	L	322	837	399	51	2400	1953	Rozjna czera Nebosstjka	jistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	
+198	p1314_0198	L	327	877	375	55	2400	1953	Waczlawa Sklenarze	jistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	
+198	p1314_0198	L	303	974	423	59	2400	1953	8 Waczlaw Syn Nebosstj	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	konec Nebosstj oříznut na pravém okraji
+198	p1314_0198	R	1414	123	409	89	2400	1953	Leta Panje 1	nejistá	kontrola	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	za 1 oddělovač (křížek) nepřepsán; zbytek letopočtu mimo výřez
+198	p1314_0198	R	1419	282	404	72	2400	1953	Martjn Syn Waczlawa	jistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	
+198	p1314_0198	R	1838	291	356	77	2400	1953	Waczlaw Hrazlik	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	Hrazlik nejisté (mezi a a l dvě písmena s dolní smyčkou, snad zd); nad a dvě tečky z řádku nad ním
+198	p1314_0198	R	1838	344	457	82	2400	1953	Lukass Wach oba z mjesta	jistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	oba a z psáno těsně
+198	p1314_0198	R	1409	382	423	66	2400	1953	Marygana czera Nebosst	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	konec oříznut svislou linkou
+198	p1314_0198	R	1409	430	438	72	2400	1953	Jana Hornesse, z Hornjho	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	Hornesse/Harnesse
+198	p1314_0198	R	1376	565	457	75	2400	1953	19 Jan Syn gana Hagn Pa	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	Hagn nejisté; Pa oříznuto (pokračuje chta)
+198	p1314_0198	R	1857	581	419	81	2400	1953	Martjn Libertjn z mjesta	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	Libertjn/Liberkjn; před z možná čárka
+198	p1314_0198	R	1409	615	423	72	2400	1953	chta oba z dolnjho Zamjestj	jistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	
+198	p1314_0198	R	1862	632	414	76	2400	1953	Danjhel Paredle, Mess	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	Paredle a Mess nejisté
+198	p1314_0198	R	1400	661	433	70	2400	1953	Marygana czera Nebosstj	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	konec Nebosstj nejistý (t?) u svislé linky
+198	p1314_0198	R	1405	707	356	67	2400	1953	girzika Sseybale	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	konec Sseybale (e/a) nejistý
+198	p1314_0198	R	1376	776	457	75	2400	1953	21 Karel Syn Nebosstjka, gan	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	den 21/27 nejistý; gan oříznuto
+198	p1314_0198	R	1847	791	404	66	2400	1953	Martjn Myslikowsky	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	y/j/i v Myslikowsky nejisté
+198	p1314_0198	R	1381	868	447	69	2400	1953	Anna Wdowa, Nebosstjka	jistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	
+198	p1314_0198	R	1852	880	418	78	2400	1953	Pawel Wapalek, s Trze	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	Wapalek nejisté; s = písmeno tvaru S z Syn; Trze pokračuje bicze
+198	p1314_0198	R	1395	914	438	66	2400	1953	gana Korasse, oba z mjesta	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	Korasse (s/ss) nejisté
+198	p1314_0198	R	1847	927	390	68	2400	1953	bicze, oba z morawanj	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	m malé; konec j/y
+198	p1314_0198	R	1852	1009	375	78	2400	1953	Hendrych Kolarz	nejistá	trenink	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	H tvaru blízkého B; Kolarz: mezi o a a možná další písmeno
+198	p1314_0198	R	1414	1023	409	70	2400	1953	leczneho a Wisocze Wege	nejistá	kontrola	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	silně zasahují řádky nad i pod; leczneho a Wege nejisté
+220	p1314_0220	L	188	133	914	102	2400	1953	Za Diekana Pana, Girzjho Bedliczky, a Kaplana Pana Waczlawa	nejistá	kontrola	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	Bedliczky nejisté; i/j v Girzjho; nahoře dlouhé tahy z okraje
+220	p1314_0220	L	274	226	818	131	2400	1953	434. Zenich, a Niewesta oddanj Leta 1688.	nejistá	kontrola	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	Z/Ž nejisté; dole zasahují vršky Miesycze February
+220	p1314_0220	L	582	300	443	88	2400	1953	Miesycze February	nejistá	kontrola	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	F podobné S; konec ry/rij nejistý
+220	p1314_0220	L	250	355	803	83	2400	1953	Jakub Syn po Neb. Urbanowy, oddanj od Pana Kaplana	nejistá	kontrola	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	J zčásti za svislou linkou; Neb. (Neb:?); -owy/-owj
+220	p1314_0220	L	207	411	779	97	2400	1953	Zastiery ze wsy Nemczicz, W przitomnosti	nejistá	kontrola	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	Nemczicz/Niemczicz; W przitomnosti psáno skoro dohromady, rz nejisté
+220	p1314_0220	L	255	499	866	72	2400	1953	Alzbieta Dczera po Neb. Pawlowy, Lukas se Rozaka, oba z nemczicz	nejistá	kontrola	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	Lukas se Rozaka nejisté (Lukass e…?); dole zasahuje řádek Mikulass…; A zčásti za linkou
+220	p1314_0220	R	1236	86	1025	109	2400	1953	Za Diekana Pana Girzjho Bedliczky, a kaplana Pana Waczlawa Rubina	nejistá	kontrola	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	Bedliczky nejisté; k v kaplana malé; nad Rubina ozdobný tah; nahoře tahy z okraje
+220	p1314_0220	R	1467	175	317	80	2400	1953	Zienich, a Niewesta	nejistá	kontrola	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	Z/Ž a ie nejisté
+220	p1314_0220	R	1785	178	346	77	2400	1953	oddanj Leta 1688:	nejistá	kontrola	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	interpunkce za 1688 (dvojtečka?) nejistá
+220	p1314_0220	R	1780	244	414	71	2400	1953	February 435.	nejistá	kontrola	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	F podobné S; konec ry/rij; nahoře tahy z nadpisu
+220	p1314_0220	R	1799	304	423	70	2400	1953	oddanj od Pana Kaplana	jistá	kontrola	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	
+220	p1314_0220	R	1299	310	471	83	2400	1953	Girzik Syn po Neb. martinowy	nejistá	kontrola	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	-owy/-owj; m malé
+230	p1314_0230	L	236	78	943	119	2400	1953	Za Diekana Pana Girzjho Bedliczky a Kaplana Pana Frantisska Zanuchy	nejistá	kontrola	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	Bedliczky a Zanuchy (Hanuchy?) nejisté; za Diekana možná čárka
+230	p1314_0230	L	298	160	851	101	2400	1953	454. Leta Pani 1689. Mesycze Novembry	nejistá	kontrola	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	Pani (Panie?) a konec Novembry (Novembris?) nejisté; ozdobné vlnovky vynechány
+230	p1314_0230	L	765	255	342	82	2400	1953	oddanj, od Pana Diekana	jistá	kontrola	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	nahoře vodorovná linka a smyčky
+230	p1314_0230	L	216	268	491	114	2400	1953	18 Lukass Syn po Neb. Martinowy	nejistá	kontrola	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	vlevo nahoře zasahuje nadpis Dne; -owy/-owj
+230	p1314_0230	L	717	349	443	74	2400	1953	Matiege Zacharze Martina Smoly	nejistá	kontrola	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	Matiege/Mateze a Zacharze nejisté
+230	p1314_0230	L	274	343	423	104	2400	1953	Wawrzinowy, Mariana Wdowa	nejistá	kontrola	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	vlevo před W nečitelné písmeno (z? a?), nepřepsáno; -owy/-owj
+230	p1314_0230	R	1256	83	1005	120	2400	1953	Za Diekana, Pana Girzjho Bedliczky a Kaplana P: Frantisska Zanuchy.	nejistá	kontrola	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	Z na levém okraji zčásti oříznuto; Bedliczky a Zanuchy nejisté
+230	p1314_0230	R	1746	172	471	106	2400	1953	Mesycze Novembris 455.	jistá	kontrola	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	ozdobná vlnovka před 455. vynechána
+230	p1314_0230	R	1308	276	361	114	2400	1953	Martyn Syn po Neb.	jistá	kontrola	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	nad y drobné znaménko
+230	p1314_0230	R	1765	288	418	108	2400	1953	oddanj od Pana Kaplana	jistá	kontrola	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	
+230	p1314_0230	R	1308	359	414	106	2400	1953	Jakubowy Kuczerowy ze	jistá	kontrola	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	
+230	p1314_0230	R	1304	444	428	108	2400	1953	wsy Nedossyna, Alzbieta	nejistá	kontrola	L	pe-pan + claude-opus-5-5/xhigh 2026-12-08	Nedossyna: s/ss nejisté; konec Alzbieta u svislé linky
+150	p1314_0150	L	375	94	370	71	2400	1953	Letha 1668	jistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	jednička psaná jako j s tečkou
+150	p1314_0150	L	337	187	370	61	2400	1953	Jan Syn Nebosstjka Ssym	jistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Ssym pokračuje ona v 150L_07; N ve tvaru h s horní smyčkou
+150	p1314_0150	L	731	203	433	77	2400	1953	Matygass Brezowsky z mesta	nejistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Matygass: písmena mezi M a ss nejistá (snad Matyass); Brezowsky: nad r snad znaménko (ř), e/c nejisté; nahoře tahy z nadpisu Testes
+150	p1314_0150	L	332	223	370	57	2400	1953	ona abgrustskyho z mest	nejistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	ona = konec Ssymona z 150L_05; abgrustskyho čteno po písmenech (g/y, r, st/ss nejisté); konec mest oříznut, a mimo výřez; nahoře spodní polovina řádku Jan Syn Nebosstjka
+150	p1314_0150	L	722	258	438	64	2400	1953	Jan Duchomel ze Straznjcze	nejistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Straznjcze: písmeno po n (j/i) nejisté; nahoře tahy z řádku nad ním
+150	p1314_0150	L	322	262	375	57	2400	1953	Dorota Wdo. Nebosstjka	nejistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	D tvaru malého d se smyčkou; Nebosstjka: i/j nejisté
+150	p1314_0150	L	322	363	332	59	2400	1953	Zykmund Frantjssek	jistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Zyk mund psáno s mezerou; nahoře vodorovná linka
+150	p1314_0150	L	717	369	438	70	2400	1953	Waczlaw Sstanl z hornjho před	nejistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Sstanl: na začátku dvě dlouhá s (srov. 152L_13 Sstanel); nad r drobné znaménko (ř); d zvednuté na konci výřezu, pokračuje mestj
+150	p1314_0150	L	317	405	380	64	2400	1953	Syn Pana Jana Sschray	nejistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	mezi Pana a Jana drobná tečka (snad dvojtečka) a náběh J, nepřepsáno; za y tečka, nepřepsána; Sschray pokračuje begera v 150L_20; nahoře spodek řádku Zykmund
+150	p1314_0150	L	317	445	380	52	2400	1953	begera z města Kutny hory	nejistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	města: nad e tečka (ě), snad i; nahoře tahy z řádku nad ním
+150	p1314_0150	L	722	441	428	70	2400	1953	Jan Ssmidek z města bystrzycze	nejistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	nahoře celé slovo mesti z řádku nad ním, nepřepsáno; města: tečka nad e (ě, snad i); bystrzycze: rz a tečky nad ry nejisté
+150	p1314_0150	L	313	484	385	57	2400	1953	Kerle Wdo. Nebo Kasspara	nejistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Kerle nejisté (K/R, r); Kasspara: p podobné y; nahoře tahy z řádku nad ním
+150	p1314_0150	L	317	563	380	60	2400	1953	Vrban Kratochwjle z hornjho	nejistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Vrban psáno s V (= Urban); Kratochwjle: r ve tvaru v, w a j nejisté; nahoře vodorovná linka
+150	p1314_0150	L	722	619	438	63	2400	1953	Waczlaw Kjchj z hornjho předmestj	nejistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Kjchj nejisté (j/y, h); ř: nad r znaménko ve tvaru stříšky; nahoře tahy z řádku nad ním
+150	p1314_0150	L	317	638	370	56	2400	1953	Anna czera Nebo. Waczlawa	jistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	svislé tahy nad czera jsou dotahy z řádku nad ním
+150	p1314_0150	L	327	673	375	54	2400	1953	gelynka z hornjho předmestj	nejistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	ř: nad r tečka; koncové j/i nejisté; nahoře spodní polovina řádku Anna czera Nebo. Waczlawa
+150	p1314_0150	L	322	739	342	52	2400	1953	Ssymon Syn. gana worany	nejistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	za Syn tečka; worany: počáteční smyčka w podobná a, snad wrany (Vrána)
+150	p1314_0150	L	722	791	414	60	2400	1953	Mjchalal Mjller z ho předmestj	nejistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Mjchalal: konec alal nejistý (snad zdvojeno); z ho psáno takto (z hornjho?), za ho snad tečka; ř nejisté; nahoře spodek řádku Jan gille z nemcicz
+150	p1314_0150	L	317	816	375	62	2400	1953	Salomena czera Nebosstjka	jistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	nahoře tahy z řádku nad ním
+150	p1314_0150	L	308	859	327	57	2400	1953	Tomasse czernyho z Desny	jistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	D tvaru malého d
+150	p1314_0150	R	1520	93	317	78	2400	1953	Letha 166	nejistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	poslední číslice 8 mimo výřez; jednička psaná jako j
+150	p1314_0150	R	1833	187	361	65	2400	1953	Jan Kazyl z mestjecz austj	nejistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	mestjecz nejisté (nad e tah, ě?; tj se smyčkou dole, snad th); austj = Ústí
+150	p1314_0150	R	1419	191	356	68	2400	1953	Matauss Syn gana Mausse	jistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	t ve tvaru l s příčkou; nad a čárka z řádku nad ním
+150	p1314_0150	R	1828	232	428	65	2400	1953	Waczlaw Syn Matcege Moregna	nejistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Matcege: po t písmeno tvaru c bez smyčky (snad Matiege); nahoře tahy z řádku nad ním
+150	p1314_0150	R	1419	274	399	56	2400	1953	Mandalena czera Nebo. giřy	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	czera přeškrtnuto, čteno odhadem; nad ním vpisek Wdow (nepřepsán); giřy: háček nad ry (ř), pokračuje ka v 150R_14
+150	p1314_0150	R	1419	307	394	63	2400	1953	ka psstrosa z hornjho před	nejistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	ka = konec giřy ka; psstrosa: p a počet s nejisté; ř: znaménko nad r splývá s tahem y z řádku nad ním; d na konci výřezu
+150	p1314_0150	R	1842	410	370	56	2400	1953	Jan czastku oba z němcycz	nejistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	czastku: k/h nejisté; němcycz: tečka nad e (ě), y/j nejisté; na začátku náběh J
+150	p1314_0150	R	1419	406	351	70	2400	1953	Mjchal Sstagdl z němcycz	nejistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Sstagdl nejisté (g/p, d/e); němcycz: oblouček nad e (ě), mezi c a y snad ještě e; nahoře vodorovná linka
+150	p1314_0150	R	1419	457	409	57	2400	1953	Kateřyna cera Nebo Martjna Slona	nejistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	ř: tečka nad r; Slona na pravém okraji výřezu
+150	p1314_0150	R	1424	566	385	54	2400	1953	Martjn Syn Lorenče Krutjny	nejistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Lorenče: nad c dvě tečky (č?); Krutjny: r ve tvaru v, u nejisté
+150	p1314_0150	R	1847	613	370	61	2400	1953	Jan Folcz oba z augezda	jistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	
+150	p1314_0150	R	1424	635	370	61	2400	1953	Alzbeta cera Nebo Jakuba	jistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	nad b tah z řádku nad ním
+150	p1314_0150	R	1433	861	303	44	2400	1953	Mandalena Dczera Jana Worla z miesta,	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	jiná ruka (frakturní kurzíva); Worla: W podobné B; nad ie znaménko; nahoře spodní polovina řádku Mikulass Syn Jana ... z Benatek
+150	p1314_0150	R	1433	898	361	46	2400	1953	Jyrzik Zambersky Messtenjn miesta Lithomyssle,	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	jiná ruka; Jyrzik: druhé písmeno y/i; nad rz a Z drobná znaménka (rž, Ž?), nepřepsána; tečky nad y nepřepsány; Lithomyssle: l/k po ss nejisté; nad L horní smyčka
+150	p1314_0150	R	1862	899	409	44	2400	1953	J. M. Pan Diekan Lithomysslsky Vicariꝰ Foraneꝰ, Narzizeny	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	jiná ruka; ꝰ = zkratka -us tvaru 9 u Vicari a Forane; za M tečka nebo čárka; Lithomysslsky: počet dlouhých s nejistý; nad z snad háčky
+150	p1314_0150	R	1433	931	342	40	2400	1953	Alzbeta Dczera Jana Jandy z Mandowa,	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	jiná ruka; nad z v Alzbeta a Dczera a nad e drobná znaménka (ž, ě?), nepřepsána; Mandowa nejisté
+150	p1314_0150	R	1862	950	390	40	2400	1953	Vrozeny C. M. S. M. Pan Adam Otto Danczer, Hegtman	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	jiná ruka; první zkratka C/G/J nejistá; Vrozeny psáno s V; nahoře spodní polovina řádku Polomiczneho Krage Hradeczkeho
+150	p1314_0150	R	1857	978	390	46	2400	1953	a Inspector wssech Panstwj J. W. S. M, Pana Hrabete	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	jiná ruka; Inspector: I a J mají stejný tvar; Panstwj: konec j/y; Pana s ocáskem (Pang?); nad e v Hrabete znaménka; nahoře spodek řádku 150R_43
+150	p1314_0150	R	1448	1044	346	43	2400	1953	Jyrzik Syn Nebo: Matege Papaczka Mlynarze	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	jiná ruka; Jyrzik: druhé písmeno y/i, nad rz znaménko; Matege snad Matiege; dole horní polovina řádku Rageczkeho ... Malirzskeho
+150	p1314_0150	R	1443	1083	361	42	2400	1953	Mandalena Dczera Pawla Wrzasaka Obywatele	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	jiná ruka; Wrzasaka: k/t nejisté; nahoře spodní polovina řádku Rageczkeho ... Malirzskeho
+152	p1314_0152	L	693	211	313	57	2400	1953	Petr Frstka z bohňowjcz	nejistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Frstka: mezi r a st snad chybí písmeno (Frystka?); ň: háček nad n
+152	p1314_0152	L	342	250	327	50	2400	1953	Salomena Wdowa Nebosstjka	jistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	nahoře spodní polovina řádku Tomass Kral z bohňowjcz
+152	p1314_0152	L	693	252	327	54	2400	1953	Mateg woryssek z horek	nejistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	nad e v Mateg tečka (ě?); woryssek: počáteční smyčka w podobná a, snad wryssek; počet s nejistý
+152	p1314_0152	L	346	344	308	53	2400	1953	Jiřyk Herbrecht z města	nejistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	ř: háček nad ry; ě: oblouček nad e
+152	p1314_0152	L	698	350	438	51	2400	1953	Waczlaw Sstanel z hornjho předměstj	nejistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Sstanel: S ve tvaru d a dlouhé s; ř a ě: tečka nad r a čárka nad e
+152	p1314_0152	L	342	407	332	53	2400	1953	Anna czera Jiřyka Kolejaw	nejistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	ř: znaménko nad ry; Kolejaw oříznuto na pravém okraji; nahoře spodek slova Braumowa
+152	p1314_0152	L	698	482	322	43	2400	1953	Jakub Ssyldner z lanu	jistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	nahoře vodorovná linka
+152	p1314_0152	L	346	509	313	40	2400	1953	Kateřyna czera Matausse	nejistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Matausse: t ve tvaru l (snad Malausse); nahoře spodní polovina řádku Jakub Ssyldner z lanu
+152	p1314_0152	L	698	511	317	48	2400	1953	Mateg czastek z nemczjcz	jistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	nahoře spodní polovina řádku Jakub Ssyldner z lanu
+152	p1314_0152	L	698	600	380	46	2400	1953	Waczlaw wacha oba z němczjcz	jistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	ě: tečka nad e
+152	p1314_0152	L	342	598	337	48	2400	1953	Waczlaw Syn Nebosstjka ada	jistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	ada pokračuje ma v dalším řádku
+152	p1314_0152	L	346	663	337	44	2400	1953	Kateřyna czera Ssymona Rau	nejistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	ř: kroužek nad r; Rau: R/K nejisté (srov. Rytjrze v 152L_60), pokračuje ra v dalším řádku
+152	p1314_0152	L	707	733	356	43	2400	1953	Jakub Kolarz oba z Kozlowa	nejistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	nad ar drobné tečky (á, ř?), nepřepsány; nahoře vodorovná linka
+152	p1314_0152	L	342	733	342	46	2400	1953	Jiřyk Faltys oba z Kozlowa	nejistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	ř: znaménko nad ry; nahoře vodorovná linka a tahy
+152	p1314_0152	L	342	763	337	41	2400	1953	Marusse Wdowa Nebo. Jana	jistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	nahoře spodní polovina řádku Jiřyk Faltys
+152	p1314_0152	L	342	845	356	44	2400	1953	Mjkulass Syn gregora Malyra.	nejistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Malyra: l/t nejisté (snad Matyra); tečka na konci
+152	p1314_0152	L	346	877	351	41	2400	1953	Kateřyna czera Nebo. Waczlawa	jistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	ř: háček nad r; nahoře spodní polovina řádku 152L_40
+152	p1314_0152	L	717	1082	380	50	2400	1953	Jakub gropst z dolnjho předměstj	nejistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	gropst nejisté (g/y, p/s; snad Grosst nebo Propst); ř a ě: tečky nad r a e
+152	p1314_0152	L	351	1105	342	50	2400	1953	Kyrysse z lunkowcze blyz Miesta	nejistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	lunkowcze: počet čar po l (un/uu) nejistý; Miesta: M s vysokou smyčkou, snad k miesta; nahoře spodní polovina řádku Stanislaw Syn Pawla
+152	p1314_0152	L	346	1167	332	45	2400	1953	Anna czera Jakuba Rytjrze	jistá	trenink	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	nahoře tahy z řádku nad ním
+152	p1314_0152	R	1818	146	346	54	2400	1953	Waczlaw Kypl oba z ansstorffa	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Kypl: K/R nejisté; z ansstorffa: po z chybí g (srov. 152R_15 z gansstorffa)
+152	p1314_0152	R	1409	156	375	72	2400	1953	Adam Ssworcz z ansstorffa oba	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Ssworcz: po w snad a (Sswarcz); z ansstorffa bez g
+152	p1314_0152	R	1414	190	380	65	2400	1953	Krystyna czera Lorencze braunera	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Krystyna: počet s nejistý; braunera: poslední a zčásti oříznuto
+152	p1314_0152	R	1419	258	327	55	2400	1953	Hawel loman z dolnjho předmestj	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	loman: první písmeno l/h nejisté; ř: tečka nad r
+152	p1314_0152	R	1419	283	380	59	2400	1953	Marygana N. Jana glezaka z před	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	N. ve tvaru h (= Nebosstjka); ř: znaménko nad r; nahoře spodní polovina řádku Hawel loman
+152	p1314_0152	R	1833	363	332	42	2400	1953	Lorencz hruby oba z gansstorffa	jistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	nahoře vodorovná linka
+152	p1314_0152	R	1414	360	394	55	2400	1953	Adam Syn Kasspara Domas oba z ganss	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	konec ganss oříznut na pravém okraji; Domas a oba psáno těsně
+152	p1314_0152	R	1419	385	361	58	2400	1953	Marygana czera Ssymona skalussa	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	skalussa: první písmeno dlouhé s nebo f, u nejisté, konec u okraje; svislá linka mezi czera a Ssymona; nahoře spodek řádku 152R_16
+152	p1314_0152	R	1838	458	303	37	2400	1953	Jan Daubrawa oba zahradj	jistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	zahradj psáno jako jedno slovo (Záhradí)
+152	p1314_0152	R	1424	454	394	56	2400	1953	Martjn Syn gregora Falkysa z lytrbach	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Falkysa: počet s nejistý; lytrbach: konec ch u svislé linky, c nezřetelné
+152	p1314_0152	R	1424	484	390	55	2400	1953	Kateřyna czera Nebo. Matege roz	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	ř: znaménko nad r; roz pokračuje unysse v dalším řádku; nahoře spodní polovina řádku 152R_20
+152	p1314_0152	R	1424	560	332	51	2400	1953	Pawel Syn Nebo: Waczlawa	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	za Nebo dvojtečka nebo tečka; nahoře vodorovná linka
+152	p1314_0152	R	1828	573	433	44	2400	1953	Waczlaw Korzynek z hornjho zamiestj	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Korzynek: rz splývá, snad jen z; pod ho tečka
+152	p1314_0152	R	1424	621	394	54	2400	1953	Kateřyna czera Mjkulasse njkl	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	njkl oříznuto svislou linkou (njkle); ř nejisté
+152	p1314_0152	R	1424	708	390	43	2400	1953	Pawel Syn Mjkulasse blasska	jistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	nahoře vodorovná linka
+152	p1314_0152	R	1424	762	390	57	2400	1953	Marygana czera brauma Mutle	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	brauma: m/n nejisté (brauna?); Mutle nejisté
+152	p1314_0152	R	1429	853	375	42	2400	1953	Jakub Syn gakuba Fezaka	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Fezaka: první písmeno tvaru f (snad L, Lezaka); dole tahy z řádku pod ním
+152	p1314_0152	R	1828	854	322	46	2400	1953	Jiřyk Kolejnsky z miesta	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	ř: znaménko nad ry; Kolejnsky: j/y nejisté; nahoře tahy z řádku nad ním
+152	p1314_0152	R	1438	884	366	39	2400	1953	zahage gyndel Kotorynskyho	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	gyndel a Kotorynskyho přeškrtnuty šikmými tahy, čteno odhadem; konec slova s kaňkou
+152	p1314_0152	R	1828	892	433	42	2400	1953	Waczlaw Korzynek z hornjho zamiestj	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Korzynek: nad rz háček, rz splývá; nad e v zamiestj tečka
+170	p1314_0170	L	313	240	366	69	2400	1953	Jan Syn Nebo. gakub	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	jiná ruka; gakub oříznuto svislou linkou (gakuba), nad g tah
+170	p1314_0170	L	698	246	332	77	2400	1953	Jirzik Kowarzu	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	nahoře spodek nadpisu Testes (čitelná písmena); Kowarzu nejisté
+170	p1314_0170	L	308	292	322	64	2400	1953	czernjho Slaponjcze	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Slaponjcze: p/au nejisté (Sloupnice?); nad o tah z řádku nad ním
+170	p1314_0170	L	298	346	351	64	2400	1953	Mandalena dczera	jistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Man dalena psáno s mezerou
+170	p1314_0170	L	702	364	303	59	2400	1953	Waczaw Braužek	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Waczaw bez l; ž: tečka nad z
+170	p1314_0170	L	298	392	380	64	2400	1953	Nebo. Martjne giraczk	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Martjne: konec e/a nejistý; giraczk: první písmeno g/z, konec oříznut svislou linkou (giraczka?)
+170	p1314_0170	L	313	505	370	62	2400	1953	Martjn Syn Waczlawa	jistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	
+170	p1314_0170	L	702	513	404	66	2400	1953	Waczlaw Morcegn z mjesta	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Morcegn: c/z nejisté (srov. Moregna v 150R_11)
+170	p1314_0170	L	308	554	375	56	2400	1953	holeczjusa z Dlauhy Lu	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	holeczjusa nejisté (h/f, počet s); Dlauhy: y/j; Lu oříznuto svislou linkou, nad u znaménko
+170	p1314_0170	L	707	566	342	71	2400	1953	Jirzik Ssrajml z hor	jistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	z hor pokračuje njho v dalším řádku
+170	p1314_0170	R	1583	99	428	76	2400	1953	etha. Panie: 1676	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	jiná ruka; L mimo výřez vlevo; oddělovače v letopočtu vynechány; vpravo začátek nadpisu Testes, nepřepsán
+170	p1314_0170	R	1756	174	452	55	2400	1953	Andreas Ottr nowsky z rzybora.	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Ottr (Otter?) a nowsky nejisté, snad jedno slovo; rzybora nejisté (písmena mezi z a bora); nahoře spodek nadpisu Testes
+170	p1314_0170	R	1246	195	977	57	2400	1953	Januarj 12 Martin Postussny Sausid Andreas Ottr nowsky z rzybora.	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	chybný výřez přes celou šíři strany: nahoře řádek Januarj ... Sausid a 170R_03, dole horní části řádků z Przedmesti Benatskeho a Waczlaw Swoboda z dolnjho przedmesti; křížek před 12 vynechán; doporučuji vyřadit z tréninku
+170	p1314_0170	R	1405	252	356	57	2400	1953	Werssyla Dczera Pozůstala po Nebo:	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Werssyla nejisté (e/o, y/i; Voršila?); Dczera: e podobné t; ů: kroužek nad u
+170	p1314_0170	R	1376	286	361	62	2400	1953	Baltissowj Schyllerowj ze Wsy	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Baltissowj nejisté (konec or/ow); velké ozdobné tahy z okraje
+170	p1314_0170	R	1419	361	337	64	2400	1953	Matiy Praust ze Wsy Osyka.	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Praust: s/k a t nejisté; Osyka: k podobné t; nahoře vodorovná linka a tahy
+170	p1314_0170	R	1761	366	452	91	2400	1953	Waczlaw Sstindlu, oba ze wsy Osyka.	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	složená závorka mezi Sstindlu, a oba vynechána; nad u znaménko (ů?); nahoře řádek Matiy Walda, téměř celý
+170	p1314_0170	R	1409	400	342	58	2400	1953	Anna Dczera Wlastny Jakuba	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	velké ozdobné tahy z řádků nad a pod; Jakuba: J překryto tahem
+170	p1314_0170	R	1395	439	313	58	2400	1953	Bohacze, ze wsy Dasse.	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	první slovo pod kaňkou, čitelné jen Boh...ze; Dasse nejisté; nahoře ozdobné tahy
+170	p1314_0170	R	1804	490	433	66	2400	1953	atiy Walda, oba ze Wsy Osyka.	nejistá	kontrola	L4	pe-pan + claude-opus-5-5/xhigh 2026-12-09	vlevo jen zbytek M (Matiy), nepřepsán; složená závorka vynechána; interpunkce na konci nejistá
+209	p1314_0209	L	346	59	789	66	2400	1953	Za Dekana P. Girzjho Gedliczky a Kaplana P. Waczlawa Rubina	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Z na levém okraji zčásti oříznuto; G v Girzjho i Gedliczky má tvar Z (čteno G podle podpisu Geor. Gedlička dole na straně); Dekana bez i; i/y v Gedliczky nejisté
+209	p1314_0209	L	293	122	390	71	2400	1953	412. Leta Panie 1685	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	412 je číslo strany, podtržené; za 2 drobný znak (tečka? kroužek?); jednička letopočtu má tvar dlouhého s
+209	p1314_0209	L	736	160	443	66	2400	1953	Oddanj od P. Kaplana w przjtomnosti	jistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	nahoře zasahuje spodek nadpisu Swedkowe; w tvaru u
+209	p1314_0209	L	337	183	385	67	2400	1953	Frantkz Syn po Neb: Jakubowj	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Frantkz: písmeno po t (k? dlouhé s?) a znaménko nad z nejisté; Jakubowj u svislé linky, w/o nezřetelné
+209	p1314_0209	L	327	230	385	57	2400	1953	tomaskowy Zahradem, Dorota	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	tomaskowy: jedno dlouhé s, snad ss (s splývá s vysokým k); t malé; nahoře tahy z řádku nad ním
+209	p1314_0209	L	726	244	428	78	2400	1953	mestj: Lukasse Hradaura oba Zahradj:	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	mestj: je konec slova Zamestj ze sloupce ženicha (řádek 209L_11), začátek mimo výřez; složená závorka před oba nepřepsána
+209	p1314_0209	L	332	270	375	65	2400	1953	Dczera wawrzincze Olejoj, z Hor	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Olejoj nejisté (třetí písmeno z/j/g s tečkou, konec -ioj); za Hor u svislé linky znak (tečka? e?)
+209	p1314_0209	L	726	301	443	68	2400	1953	Oddanj od P. Dekana w przjtomnosti	jistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	přes horní část textu vede vodorovná linka oddílu (není škrt)
+209	p1314_0209	L	332	318	385	55	2400	1953	Waczlaw Syn Jana Hrubsse z mesta	jistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	nahoře vodorovná linka oddílu; z psáno velkým tvarem spojeně s mesta
+209	p1314_0209	L	774	343	390	69	2400	1953	Mattege Kolczowj, oba z dol. Zamest	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Kolczowj nejisté (c mezi l a z?, konec -owj s kaňkou); Zamest na pravém okraji, koncové j snad oříznuto
+209	p1314_0209	L	337	354	327	51	2400	1953	Katerzina Dczera waczlawa	jistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	nad rz drobné znaménko, nepřepsáno; nahoře spodky řádku nad ním
+209	p1314_0209	L	760	382	380	59	2400	1953	Jakuba Syn. Neb. Samuele Doraj	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	koncové j v Doraj může být závorka; nahoře konec z dol. Zame z řádku 209L_14
+209	p1314_0209	L	722	422	423	62	2400	1953	Oddanj od P. Dekana w przjtomnosti	jistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	nad textem vodorovná linka oddílu
+209	p1314_0209	L	332	435	370	58	2400	1953	matteg Syn po Neb: wawrzinczowj	jistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	vlevo svislá linka
+209	p1314_0209	L	765	472	380	65	2400	1953	Jakuba Rzihy Oba z wosjka	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	za Rzihy kaňka a drobný tah, nepřepsány; wosjka: po o dva dlouhé tahy (sj? ss?), snad Osík
+209	p1314_0209	L	332	478	366	54	2400	1953	Zanusowj, Anna Dczera mattege	jistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	
+209	p1314_0209	L	722	553	433	57	2400	1953	Oddanj od P. Dekana w przjtomnosti	jistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	nad textem vodorovná linka oddílu
+209	p1314_0209	L	327	564	370	68	2400	1953	Girzik Jakosta wdowecz	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	první písmeno příjmení J/H/K nejisté; G tvaru Z/D; vlevo tečka a svislá linka
+209	p1314_0209	L	765	601	370	56	2400	1953	Mattege Zacharze oba z Pazuchj	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Pazuchj: písmeno po z vypadá spíš jako a, čteno P (Pazucha)
+209	p1314_0209	L	327	603	385	62	2400	1953	maryana wdowa po Neb: Waczla	jistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Waczla pokračuje wowj na dalším řádku; nahoře tahy z řádku nad ním
+209	p1314_0209	R	1443	54	317	72	2400	1953	Za Diekana P: Girzjho	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	za P dvě tečky (P: nebo P.); G tvaru D/Z
+209	p1314_0209	R	1770	60	476	70	2400	1953	Gedlyczky a Kaplana P: waczlawa Rubina	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	G tvaru nz (čteno Gedlyczky, děkan Jedlička); y/i po l nejisté
+209	p1314_0209	R	1770	125	443	68	2400	1953	W Przitomnosti; Swedkuw 413	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	413 je číslo strany, 3 zčásti oříznuta; středník a Swedkuw (Swiedkuw?) nejisté
+209	p1314_0209	R	1357	166	322	70	2400	1953	Zienich a Niewiesta	jistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	vlevo svislá linka
+209	p1314_0209	R	1785	171	418	60	2400	1953	Od Dani od P. Kaplana	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Dani: koncové i bez dolní kličky (Danj?); za P tečka nejistá; vpravo ozdobný tah vynechán; nahoře tah z řádku nad ním
+209	p1314_0209	R	1357	219	390	65	2400	1953	Mataus Syn wlastny adama	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	za Mataus horní tah (snad druhé s); pod tny podtržení
+209	p1314_0209	R	1780	230	423	59	2400	1953	mattege Gedlyczky ze wsy tassku	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Gedlyczky: G tvaru z; tassku nejisté (název vsi, dva dlouhé tahy, snad Trzku?)
+209	p1314_0209	R	1357	263	361	69	2400	1953	Skluny ze wsy tassku	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Skluny nejisté (nad u dvě tečky); tassku jako v 209R_08
+209	p1314_0209	R	1785	264	462	67	2400	1953	waczlawa Zigduka, Sedlysstiek	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Zigduka: i/e a t/k nejisté; Sedlysstiek nejisté; koncová vlnovka vynechána; vpravo tmavý okraj
+209	p1314_0209	R	1352	308	394	62	2400	1953	Mariana Dczera po Neb: Matesowj	jistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	vpravo svislá linka
+209	p1314_0209	R	1357	346	375	66	2400	1953	pifterllowy ze wsy Janstorffa	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	pifterllowy: p malé, druhé písmeno i/y nejisté; za wsy znak (tečka? středník?) nepřepsán
+209	p1314_0209	R	1785	402	342	58	2400	1953	Od Dany od P: Kaplana	jistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	nahoře vodorovná linka oddílu
+209	p1314_0209	R	1357	414	375	56	2400	1953	Mateg Martynek wdowecz ze	jistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	
+209	p1314_0209	R	1357	453	394	60	2400	1953	wsy Augezda S Katerzinau Dczerau	jistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	S tvaru jako v Syn
+209	p1314_0209	R	1780	484	366	58	2400	1953	Girzika turnowskeho z miesta	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	G tvaru K, i/j v Girzika nejisté
+209	p1314_0209	R	1352	491	399	60	2400	1953	po Neb: ondrzegowy Smegkalowy	jistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	vlevo a vpravo svislá linka
+209	p1314_0209	R	1785	522	394	53	2400	1953	Mikulasse Sedlaczka z Buzini	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Mikulasse: druhé písmeno s dolním tahem (i/y); Buzini: první písmeno nejisté (B? H?), totéž místo jako v 209R_22
+209	p1314_0209	R	1371	551	337	53	2400	1953	ze wsy Buziny.	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	první písmeno Buziny nejisté (B? t?); dole vodorovná linka oddílu a vršky řádku pod ní
+209	p1314_0209	R	1366	573	385	70	2400	1953	Adam Syn wlastny adama Keiss	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	příjmení na konci (Keiss?) nečitelné, přetíná ho svislá linka; nahoře linka oddílu
+209	p1314_0209	R	1818	577	332	61	2400	1953	Od Dany od P: Kaplana	jistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	
+211	p1314_0211	L	231	87	943	95	2400	1953	416. Za Diekana Pana Girzjho Gedlyczky a Kaplana P: waczlawa Rubin	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Za Diekana psáno skoro dohromady; G tvaru D/Z; y/i v Gedlyczky; Rubin na pravém okraji, koncové a oříznuto
+211	p1314_0211	L	462	151	722	91	2400	1953	Zenich a Niewiesta od Dany Leta 1686, mesycze Ma	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	konec slova Mage oříznut; Zenich/Zenych nejisté
+211	p1314_0211	L	313	224	351	66	2400	1953	Jakub Syn po Neb: girzikowj	jistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	konec u svislé linky; nahoře tahy z okraje
+211	p1314_0211	L	722	230	385	69	2400	1953	Od Dany od P: Kaplana.	jistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	nahoře spodek nadpisu Swedkowe
+211	p1314_0211	L	308	278	346	64	2400	1953	Kebrtowj z mesta Chrudime.	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	K/R v Kebrtowj; Chrudime nejisté, konec přetíná svislá linka; nad řádkem vpisek (Ow?), nepřepsán
+211	p1314_0211	L	303	327	303	63	2400	1953	Mariana Dczera po Neb:	jistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	
+211	p1314_0211	L	698	326	385	83	2400	1953	girzika Ruzyczky z Zahage	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	znak před Zahage vypadá jako a, čteno z; Zahage: h/s nejisté
+211	p1314_0211	L	298	377	337	64	2400	1953	girzikowj Sedlaczkowj	jistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	vlevo svislá linka; koncová klička
+211	p1314_0211	L	698	385	308	61	2400	1953	Jana Macha z mjsta	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	mjsta/miesta: po m písmeno s dolní kličkou a vlnovkou nad ním
+211	p1314_0211	L	693	456	375	57	2400	1953	Od Dany od P: Kaplana	jistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	nahoře linka oddílu
+211	p1314_0211	L	192	454	452	74	2400	1953	2A. 19 Girzjk Syn wlastnj Jana	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	2A. je okrajová poznámka (A/K nejisté); mezi sloupci svislé linky; G tvaru D, i/j nejisté
+211	p1314_0211	L	317	502	327	64	2400	1953	Wenczle ze wsy Swatek	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Swatek nejisté (S? D? a vlastní název); vpravo svislá linka
+211	p1314_0211	L	702	569	438	59	2400	1953	Jakuba Rzihy obauch z wosika	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	wosika: po s písmeno i a vysoká klička (k? sk?); h v Rzihy podobné dlouhému s
+211	p1314_0211	L	313	587	351	60	2400	1953	girzika Pazdernika z wosjka	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	wosjka: j/y nejisté; konec u svislé linky
+211	p1314_0211	L	722	623	342	68	2400	1953	Od Dany od P. Kaplana	jistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	přes vršky písmen linka oddílu
+211	p1314_0211	L	317	650	337	60	2400	1953	Martyn Syn wlastny Wa	jistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Wa pokračuje czlawa v 211L_32; nahoře linka oddílu
+211	p1314_0211	L	317	689	308	55	2400	1953	czlawa tobka alzbieta	jistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	czlawa je pokračování Wa z 211L_29
+211	p1314_0211	L	317	726	351	61	2400	1953	Dczera girzika Wodehnala	jistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	
+211	p1314_0211	R	1289	76	977	90	2400	1953	Za Diekana Pana Girzjho Gedlyczky a Kaplana P: waczlawa Rubina	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Z na levém okraji zčásti oříznuto; G tvaru D; Gedlyczky podtrženo ozdobným tahem; y/i nejisté
+211	p1314_0211	R	1381	136	765	82	2400	1953	Zenich a Niewiesta od Dany Leta, 1686: Mesycze	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	čárka za Leta a dvojtečka za 1686 nejisté; jednička tvaru dlouhého s; nad letopočtem dlouhý tah
+211	p1314_0211	R	1332	221	866	98	2400	1953	Dne Mateg Regsek Wdowecz Od Dany od Pana Diekana	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Dne je záhlaví sloupce data, zčásti oříznuto; nahoře spodek nadpisu Augusti; za Pana možná tečka
+211	p1314_0211	R	1328	318	418	77	2400	1953	K. Dolnym z Katerzinau	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	K. je okrajová poznámka (K/R nejisté); z/s před Katerzinau nejisté
+211	p1314_0211	R	1328	386	880	72	2400	1953	D. Dczerau po Neb: martinowj Jana Chlumeczkyho z miesta Przelaucze	jistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	D. je okrajová poznámka; dole tahy z řádku pod ním
+211	p1314_0211	R	1371	421	808	78	2400	1953	Oseczkym Nekdy missta Jakuba Sotny z Dolniho Zamiestj	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	missta nejisté (pokračuje nu na dalším řádku); Sotny nejisté; konec Zamiestj u okraje a kaňky
+211	p1314_0211	R	1332	537	851	102	2400	1953	25 Girzjk Syn Wlastny Jakuba, Od Dany od Pana Kaplana	jistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	G tvaru K
+211	p1314_0211	R	1342	604	327	73	2400	1953	filjpa ze wsy Osyka	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	vlevo zbytky okrajové poznámky nepřepsány; Osyka nejisté (snad Osík)
+211	p1314_0211	R	1328	668	688	90	2400	1953	S. S Alzbietau Dczerau Mattege Zanusa,	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	okrajová poznámka S. nejistá; S před Alzbietau tvaru jako v Syn
+211	p1314_0211	R	1366	719	842	87	2400	1953	Jakuba Zanuse wes z osika Waczlawa Trachtle, obauch z osyka	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	wes nejisté (šikmý tah s tečkou a es); nahoře spodky Mattege Zanusa z 211R_13; J zčásti za svislou linkou
+211	p1314_0211	R	1520	801	327	72	2400	1953	Mesycze Sebtembrys	jistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	mezi slovy svislá linka
+211	p1314_0211	R	1332	859	741	72	2400	1953	1 Mateg Zegt Wdowecz Od Dany od P: Kaplana	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Zegt nejisté (t přeškrtnuté); vedle Mateg kaňka
+211	p1314_0211	R	1337	908	346	64	2400	1953	Saused z Horniho Zamiesti	jistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	vlevo okrajový tah
+211	p1314_0211	R	1337	953	380	62	2400	1953	S. Jeronykau Dczerau wlastnj	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	S. je okrajová poznámka (nejistá); Jeronykau: první písmeno J/I/S nejisté, nad ním drobné je
+211	p1314_0211	R	1741	971	418	70	2400	1953	Frantysska tossla Zahradj	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	tossla nejisté (t/K, ss); za Zahradj ozdobný tah vynechán
+211	p1314_0211	R	1371	997	303	61	2400	1953	tobiasse Kratochwyle	jistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	
+211	p1314_0211	R	1737	1020	346	68	2400	1953	Girzjka Swody z miesta	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Swody: dlouhé s a W (M?) nejisté; miesta/mjsta
+211	p1314_0211	R	1371	1092	346	63	2400	1953	Mateg Syn wlastny Mattege,	jistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	nahoře linka oddílu
+211	p1314_0211	R	1751	1094	308	66	2400	1953	oddany od P: Kaplana	jistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	nahoře linka oddílu
+211	p1314_0211	R	1371	1136	361	62	2400	1953	Wentzike ze wsy Przywrata	nejistá	trenink	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Wentzike: W/M a tz nejisté; Przywrata nejisté (snad Přívrat), konec přetíná svislá linka
+190	p1314_0190	L	443	106	375	85	2400	1953	Leta 1680	jistá	kontrola	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	tečky mezi číslicemi vynechány; jednička psána jako j
+190	p1314_0190	L	404	227	370	60	2400	1953	Wawrzjnecz Syn Nebo	jistá	kontrola	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	
+190	p1314_0190	L	837	243	332	61	2400	1953	Jan Walda z hrustowj	nejistá	kontrola	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	hrustowj: u/a a st/ss nejisté (snad Hrušová)
+190	p1314_0190	L	823	282	322	58	2400	1953	Waczlaw Walda z ass	nejistá	kontrola	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	písmeno po z (a/o) nejisté, slovo pokračuje syka na dalším řádku; koncové dělicí znaménko vynecháno; nahoře spodky Jan Walda
+190	p1314_0190	L	404	316	390	53	2400	1953	Alzbeta dczera Rehorze	nejistá	kontrola	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	mezi z a b drobný tah (i?); vlevo svislá linka
+190	p1314_0190	L	404	358	370	52	2400	1953	Lomacze oba z wossyka	nejistá	kontrola	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	přes Lomacze vede tlustá linka oddílu; L nejisté; wossyka nejisté (snad Osík)
+190	p1314_0190	L	404	415	409	55	2400	1953	Jakub Syn Jana gerzab	jistá	kontrola	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	nad r tečka; nahoře linka oddílu; gerzab pokračuje ka na dalším řádku
+190	p1314_0190	L	837	418	317	63	2400	1953	Jan czerchwjczky	nejistá	kontrola	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	czerchwjczky nejisté (w/o, psáno s mezerou czerchwj czky)
+190	p1314_0190	L	409	490	414	52	2400	1953	Alzbeta dczera Nebosstika	nejistá	kontrola	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	mezi z a b drobný tah (i?); i/j v Nebosstika
+190	p1314_0190	L	837	518	313	69	2400	1953	Martjn zeljnka	nejistá	kontrola	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	j/y v Martjn a zeljnka nejisté; za slovem apostrof
+190	p1314_0190	R	1506	82	414	90	2400	1953	Leta Panje 1680	jistá	kontrola	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	tečky mezi číslicemi vynechány; jednička psána jako j
+190	p1314_0190	R	1462	221	467	80	2400	1953	Jan Syn Nebosstjka Kass	jistá	kontrola	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Kass pokračuje para na dalším řádku
+190	p1314_0190	R	1458	282	467	66	2400	1953	para Worla oba z mjsta	nejistá	kontrola	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	para: mezi r a a další tah (w?); mjsta/mjesta nejisté
+190	p1314_0190	R	1448	330	471	66	2400	1953	Anna Wdowa Nebosstjka	jistá	kontrola	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	
+190	p1314_0190	R	1453	379	404	70	2400	1953	Wacslawa Strzjely	nejistá	kontrola	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Strzjely: t a koncové y nejisté; koncová čárka vynechána; dole linka oddílu
+190	p1314_0190	R	1453	441	447	70	2400	1953	Jan Syn Nebosstjka gana	jistá	kontrola	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	
+190	p1314_0190	R	1939	454	308	67	2400	1953	Kasspar Kynter	nejistá	kontrola	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	y/j v Kynter nejisté
+190	p1314_0190	R	1458	486	414	68	2400	1953	czermaka oba z mjesta	jistá	kontrola	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	
+190	p1314_0190	R	1939	503	337	70	2400	1953	z dolnjho Zamjestj	nejistá	kontrola	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	Zamjestj: st psáno tvarem podobným d
+190	p1314_0190	R	1453	539	471	63	2400	1953	Katerzjna dcera Jakuba	nejistá	kontrola	L6	pe-pan + claude-opus-5-5/xhigh 2026-12-09	e v Katerzjna podobné o; Jakuba psáno Ja kuba
