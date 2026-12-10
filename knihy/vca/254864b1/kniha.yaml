@@ -4,3 +4,18 @@ nazev: "Sbírka matrik Východočeského kraje, sign.: 586 (poř.č. 2346), 1816
 farnost: "Habry"
 url: "https://aron.vychodoceskearchivy.cz/apu/254864b1-7421-47c5-bef4-7d0a3e34945c"
 obsah: "snímek = číslo snímku na portálu; strojový text celé knihy (PERO OCR)"
+import:
+  prefix: "habry586"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "adda07af-23bc-42c2-873d-9d8c73d06f60"
+  model: "Kurrent (German, Czech)"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-10"
+  export: "habry586.pagexml.zip"
+  snimky: "1–127"
+  stranek: 127
+  radku: 46690
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"

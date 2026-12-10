@@ -4,3 +4,18 @@ nazev: "Sbírka matrik Východočeského kraje, sign.: 570 (poř.č. 2325), 1688
 url: "https://aron.vychodoceskearchivy.cz/apu/2a4cd436-2509-409a-a226-30185024aecf"
 obsah: "snímek = číslo snímku na portálu; zatím jen jednotlivé zápisy"
 poznamka: "zápisy přečtené při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"
+import:
+  prefix: "habry570"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "e0602fb9-b994-453f-8e2a-c91d157f3a1a"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-10"
+  export: "habry570.pagexml.zip"
+  snimky: "1–271"
+  stranek: 271
+  radku: 22541
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"

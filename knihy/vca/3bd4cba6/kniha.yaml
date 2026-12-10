@@ -4,3 +4,18 @@ nazev: "Sbírka matrik Východočeského kraje, sign.: 578 (poř.č. 2333), 1828
 farnost: "Habry"
 url: "https://aron.vychodoceskearchivy.cz/apu/3bd4cba6-fd2f-4d63-b838-5339f7e0dff7"
 obsah: "snímek = číslo snímku na portálu; strojový text celé knihy (PERO OCR)"
+import:
+  prefix: "habry578"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "3b823a92-f643-4f86-b70c-53cf1aa0ecf4"
+  model: "Kurrent (German, Czech)"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-10"
+  export: "habry578.pagexml.zip"
+  snimky: "1–264"
+  stranek: 264
+  radku: 123598
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"

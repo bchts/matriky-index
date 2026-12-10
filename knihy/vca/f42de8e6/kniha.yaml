@@ -4,3 +4,18 @@ nazev: "Sbírka matrik Východočeského kraje, sign.: 569 (poř.č. 2324), 1673
 farnost: "Habry"
 url: "https://aron.vychodoceskearchivy.cz/apu/f42de8e6-09db-4d2b-a763-0dea6fa08f1c"
 obsah: "snímek = číslo snímku na portálu; strojový text celé knihy (PERO OCR)"
+import:
+  prefix: "habry569"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "dc3031f3-2719-46c3-8087-512f350b0cfa"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-10"
+  export: "habry569.pagexml.zip"
+  snimky: "1–161"
+  stranek: 161
+  radku: 13744
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
