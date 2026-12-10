@@ -2,9 +2,14 @@
 
     python tools/ocr/ocr.py over                         prostředí: Python, TužkaOCR, kraken, překladač, model
     python tools/ocr/ocr.py priprav <archiv/kniha>       stažení, řádky, úseky písařů, podklady k přepisu
-    python tools/ocr/ocr.py archy <archiv/kniha> <ruka>  znovu podklady ruky (po opravě useky.tsv)
+    python tools/ocr/ocr.py archy <archiv/kniha> <ruka>  znovu podklady ruky (po opravě useky.tsv); hotový přepis
+                                                         nepřepíše, s --znovu ho uloží vedle
+    python tools/ocr/ocr.py uloz <archiv/kniha> <ruka> --prepsal <kdo>
+                                                         přepis ruky do indexu (prepisy-radku.tsv, zápisy do
+                                                         precteno.tsv) bez tréninku
     python tools/ocr/ocr.py dokonci <archiv/kniha> <ruka> --prepsal <kdo>
-                                                         trénink, kontrola přesnosti, čtení úseků, zápis do indexu
+                                                         přepis do indexu, trénink, kontrola přesnosti, čtení
+                                                         úseků, zápis do indexu
     python tools/ocr/ocr.py dokonci <archiv/kniha> <ruka> --bez-treninku
                                                          čtení úseků startovním modelem (ruka s doporučením
                                                          „bez tréninku“ v shoda.tsv), zápis do indexu
@@ -128,7 +133,8 @@ def precteno(kniha):
 
 def archy(a):
     d = prace(a.kniha, koren(a))
-    spust("tuzka", "archy.py", d, a.ruka, "--trenink", a.trenink, "--kontrola", a.kontrola, *precteno(a.kniha))
+    spust("tuzka", "archy.py", d, a.ruka, "--trenink", a.trenink, "--kontrola", a.kontrola, *precteno(a.kniha),
+          *(["--znovu"] if a.znovu else []))
 
 
 def cist_a_zapsat(a, d, model, nazev, *volby):
@@ -163,10 +169,15 @@ def pokus(a, d, vysledek, cteni="", poznamka=""):
         "startovni": pr.get("start", ""), "tuzka": pr.get("tz", ""), "jina_cteni": jina,
         "naskok": "" if vysledek == "bez tréninku" else p.get("naskok", ""), "vysledek": vysledek, "cteni": cteni,
         "start": otisk(start_model(a)), "prepsal": a.prepsal or "", "poznamka": poznamka})
-    if vysledek != "bez tréninku" and a.prepsal and (ruka / "prepis.tsv").exists():
-        from prepisy import SOUBOR, s_datem, z_prace, zapis
-        pridano, bylo = zapis(a.kniha, z_prace(d, a.ruka, a.kniha, s_datem(a.prepsal, ruka / "prepis.tsv")))
-        print(f"{SOUBOR}: přidáno {pridano} přepsaných řádků" + (f", {bylo} už tam bylo" if bylo else ""))
+
+
+def uloz_prepis(a, d):
+    """Přepis ruky do indexu ještě před tréninkem: řádky do prepisy-radku.tsv, celé zápisy ze zapisy.tsv do
+    precteno.tsv. Přepis je nejdražší část postupu a nesmí se ztratit, ani když trénink nebo měření nedoběhne."""
+    from prepisy import SOUBOR, uloz
+    radku, zapisu = uloz(d, a.ruka, a.kniha, a.prepsal)
+    print(f"{SOUBOR}: přidáno {radku[0]} přepsaných řádků" + (f", {radku[1]} už tam bylo" if radku[1] else "")
+          + (f"; precteno.tsv: přidáno {zapisu[0]} zápisů ze zapisy.tsv" if zapisu[0] else ""))
 
 
 def dokonci(a):
@@ -188,6 +199,7 @@ def dokonci(a):
         sys.exit("chybí --prepsal <kdo přepsal řádky> (nebo --bez-treninku)")
     if not (ruka / "prepis.tsv").exists():
         sys.exit(f"chybí {ruka / 'prepis.tsv'}; nejdřív ocr.py priprav a přepis řádků")
+    uloz_prepis(a, d)
     model = ruka / "model.safetensors"
     start = start_model(a)
     if not model.exists() or (ruka / "prepis.tsv").stat().st_mtime > model.stat().st_mtime:
@@ -248,7 +260,14 @@ p.add_argument("kniha")
 p.add_argument("ruka")
 p.add_argument("--trenink", type=int, default=50)
 p.add_argument("--kontrola", type=int, default=20)
+p.add_argument("--znovu", action="store_true",
+               help="nové řádky i přes rozpracovaný přepis (ten se uloží vedle jako prepis-<čas>.tsv)")
 p.set_defaults(fn=archy)
+p = sub.add_parser("uloz", help="přepis ruky do indexu bez tréninku (dokonci to dělá samo na začátku)")
+p.add_argument("kniha")
+p.add_argument("ruka")
+p.add_argument("--prepsal", required=True)
+p.set_defaults(fn=lambda a: uloz_prepis(a, prace(a.kniha, koren(a))))
 p = sub.add_parser("dokonci")
 p.add_argument("kniha")
 p.add_argument("ruka")

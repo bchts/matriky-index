@@ -107,8 +107,8 @@ tools/ocr/ocr.py`; `<kniha>` = `<archiv>/<složka knihy>` jako v `knihy/`.
 | 2 | stažení, řádky, úseky písařů, podklady | 🤖 | `ocr.py priprav <kniha>` | `~/matriky-ocr/<kniha>/`: `useky.html`, `useky.tsv`, `shoda.tsv`, `ruce/<ruka>/prepis.html`, `arch_*.jpg` | stažení minuty až desítky minut (VČA 319 snímků za 3 min); řádky 5 min / 130 snímků na 16 jádrech, 3 h / 319 snímků na 2 jádrech |
 | 3 | kontrola hranic písařů | 🧑 💬 | `useky.html`: je na hranici opravdu jiná ruka? Opravy v `useky.tsv` (sloupec `ruka` sloučí úseky, `od`/`do` posune hranici, `ladit`), pak `ocr.py archy <kniha> <ruka>`. Kniha řazená po obcích střídá písaře v každém oddílu znovu a jinou ruku uvnitř úseku hranice neukážou: projděte i snímky, kde se mění hustota řádků (výpis `priprav`) nebo rok skočí zpět | potvrzené ruce | 10–20 min |
 | 4 | přepis 50 + 20 řádků každé ruky, kterou `shoda.tsv` doporučuje doladit | 🧑 💬 | `prepis.html` v prohlížeči (oddíl [Cesta 3](#cesta-3-jen-přepis-řádků)); `prepis.tsv` patří do `ruce/<ruka>/` | `prepis.tsv` | 1–2 h člověk / 25–45 min Claude |
-| 5 | trénink, kontrola, čtení, zápis | 🤖 | `ocr.py dokonci <kniha> <ruka> --prepsal "<jméno>"` | `knihy/<kniha>/ocr-pp6-…tsv` a položka v `kniha.yaml`; nebo „model nevede“ a zapíše se jen řádek pokusu do `doladeni.tsv`. Ruka „bez tréninku“: `ocr.py dokonci <kniha> <ruka> --bez-treninku` zapíše čtení startovním modelem (`ocr-pp6start-…tsv`) | asi 1 h na 16 jádrech, 2 h na 4 |
-| 6 | zápisy přečtené při přepisu | 🧑 💬 | celé zápisy, které čtenář při přepisu přečetl, do `precteno.tsv` podle [README](README.md#precteno-tsv--zápisy-přečtené-očima) | nové řádky `precteno.tsv` | |
+| 5 | přepis do indexu, trénink, kontrola, čtení, zápis | 🤖 | `ocr.py dokonci <kniha> <ruka> --prepsal "<jméno>"`; jen uložit přepis bez tréninku: `ocr.py uloz <kniha> <ruka> --prepsal "<jméno>"` | hned na začátku přepsané řádky do `prepisy-radku.tsv` a celé zápisy ze `zapisy.tsv` do `precteno.tsv`; pak `knihy/<kniha>/ocr-pp6-…tsv` a položka v `kniha.yaml`, nebo „model nevede“ a zapíše se jen řádek pokusu do `doladeni.tsv`. Ruka „bez tréninku“: `ocr.py dokonci <kniha> <ruka> --bez-treninku` zapíše čtení startovním modelem (`ocr-pp6start-…tsv`) | asi 1 h na 16 jádrech, 2 h na 4 |
+| 6 | zápisy přečtené při přepisu | 🧑 💬 | Claude je vypíše do `ruce/<ruka>/zapisy.tsv` a krok 5 je převezme sám; člověk, který při přepisu přečetl celý zápis, ho může do `precteno.tsv` dopsat podle [README](README.md#precteno-tsv--zápisy-přečtené-očima) (jeho řádky jsou v indexu i bez toho) | nové řádky `precteno.tsv` | |
 | 7 | odeslání | 🧑 | `python tools/kontrola.py`, pull request podle [CONTRIBUTING](CONTRIBUTING.md); do popisu ruce, přesnost z kontroly, model | pull request | |
 
 Každý krok jde přerušit a spustit znovu; hotové části se přeskočí. Stav knihy: `ocr.py stav <kniha>`. Skripty brání
@@ -166,8 +166,10 @@ automaticky na GitHubu, bez cizího počítače.
 
 Vše běží přes issue „Čtu: <archiv>/<kniha>“: kdo knihu připravil, napíše tam, které ruce hledají čtenáře, přidá
 štítek „hledá čtenáře“ a přiloží zip s `prepis.html`; čtenář přiloží zip s hotovým `prepis.tsv`; výsledek přijde jako
-pull request s `Closes #<issue>`. Přepsané řádky jdou do indexu samy: `ocr.py dokonci` je zapíše do
-`prepisy-radku.tsv` knihy s polohou na snímku, i když model nevede, aby se na nich dal kdykoli doladit nový model.
+pull request s `Closes #<issue>`. Přepsané řádky jdou do indexu samy: `ocr.py dokonci` je hned na začátku zapíše do
+`prepisy-radku.tsv` knihy s polohou na snímku, i když trénink nedoběhne nebo model nevede, aby se na nich dal kdykoli
+doladit nový model. Kdo přepis od čtenáře dostane a hned trénovat nemůže, uloží ho `ocr.py uloz`; `ocr.py archy`
+hotový přepis nepřepíše (s `--znovu` ho nechá vedle jako `prepis-<čas>.tsv`).
 Model ruky (`ruce/<ruka>/model.safetensors`, 13 MB) si nechte; hodí se jako start pro podobnou ruku a správce indexu
 o něj může požádat.
 

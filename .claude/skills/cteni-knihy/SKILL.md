@@ -135,9 +135,11 @@ přepisy s high a xhigh shodly na 95 % znaků a každý se spletl v jiných jmé
 z `roky.tsv`. Člověk: pošli mu `prepis.html` (přepis ukládá průběžně v prohlížeči, tlačítkem uloží `prepis.tsv`;
 tlačítkem „načíst“ otevře i přepis Clauda k opravě). Hotový `prepis.tsv` patří do `ruce/<ruka>/`.
 
-Celé zápisy, které se při přepisu přečtou (agent je vypíše do `ruce/<ruka>/zapisy.tsv`), zapiš do
-`knihy/<archiv>/<kniha>/precteno.tsv` podle AGENTS.md: `jistota nízká`, v `ostatni` poznámka, že jde jen o řádky
-vybrané k tréninku, v `text` doslovné znění s konci řádků `|` (sloupec `text` ze `zapisy.tsv`).
+Celé zápisy, které se při přepisu přečtou, agent vypíše do `ruce/<ruka>/zapisy.tsv` (sloupec `radky` s id řádků).
+`ocr.py dokonci` (nebo `ocr.py uloz` bez tréninku) je hned na začátku převezme do `knihy/<archiv>/<kniha>/precteno.tsv`
+(`jistota nízká`, v `ostatni` poznámka, že jde jen o řádky vybrané k tréninku, `text` složený z přepsaných řádků
+s konci `|`) a přepsané řádky zapíše do `prepisy-radku.tsv`. Zkontroluj, že `zapisy.tsv` existuje a má `radky`;
+přepis od člověka ve formuláři zápisy nemá, jeho řádky se uloží i tak.
 
 ## 7. Dokončení ruky
 

@@ -43,7 +43,8 @@ if kniha_dir.exists():
     shutil.rmtree(kniha_dir)
 kniha_dir.mkdir(parents=True)
 (kniha_dir / "kniha.yaml").write_text(
-    'archiv: "testy"\nkniha: "ocr-ci"\nnazev: "Zkouška tools/ocr na vykreslené knize"\nimport:\n  prefix: "ocr-ci"\n',
+    'archiv: "testy"\nkniha: "ocr-ci"\nnazev: "Zkouška tools/ocr na vykreslené knize"\nroky: "1700–1710"\n'
+    'import:\n  prefix: "ocr-ci"\n',
     encoding="utf-8")
 
 # vykreslené dvojstrany: na každé straně 18 řádků po 5–7 slovech

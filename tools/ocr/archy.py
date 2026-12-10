@@ -31,7 +31,22 @@ ap.add_argument("--trenink", type=int, default=50)
 ap.add_argument("--kontrola", type=int, default=20)
 ap.add_argument("--min-sirka", type=int, default=300)
 ap.add_argument("--precteno", help="precteno.tsv knihy: návrhy přepisu a nápověda jmen ze zápisů v indexu")
+ap.add_argument("--znovu", action="store_true", help="i přes rozpracovaný přepis; ten se uloží jako prepis-<čas>.tsv")
 a = ap.parse_args()
+# Přepis je nejdražší část postupu: nové podklady ho nesmí tiše přepsat.
+_stary = Path(a.prace) / "ruce" / a.ruka / "prepis.tsv"
+if _stary.exists():
+    with open(_stary, encoding="utf-8") as _f:
+        _s_textem = sum(1 for r in csv.DictReader(_f, delimiter="\t") if (r.get("text") or "").strip()
+                        and not (r.get("poznamka") or "").startswith("návrh:"))
+    if _s_textem and not a.znovu:
+        raise SystemExit(f"{_stary} už má {_s_textem} přepsaných řádků; nejdřív je uložte do indexu (ocr.py uloz), "
+                         f"nové podklady s --znovu (dosavadní přepis zůstane vedle jako prepis-<čas>.tsv)")
+    if _s_textem:
+        import datetime as _dt
+        _zaloha = _stary.with_name(f"prepis-{_dt.datetime.now():%Y%m%d-%H%M%S}.tsv")
+        _stary.rename(_zaloha)
+        print(f"dosavadní přepis: {_zaloha}")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from navrhy import napovedy, navrhy, strana_zapisu  # noqa: E402
 from roky import zapis_roky  # noqa: E402
