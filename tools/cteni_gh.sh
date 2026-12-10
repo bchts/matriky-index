@@ -153,6 +153,31 @@ cteni_podklady() {
   done < "$1"
 }
 
+# Web indexu (pages.yml) se sestaví znovu, aby formulář na webu ukázal nový stav knihy (příprava, převzatý přepis).
+cteni_web() {
+  gh workflow run pages.yml --repo "$REPO" --ref main || echo "web indexu se nepodařilo obnovit"
+}
+
+# Oznámení prostředníkovi (tools/cteni_relay), který pošle čekající e-maily čtenářů: cteni_oznam <událost> [ruce JSON].
+# Bez CTENI_RELAY a CTENI_OZNAM (proměnná a tajemství repozitáře) se nic neposílá.
+cteni_oznam() {
+  if [ -z "${CTENI_RELAY:-}" ] || [ -z "${CTENI_OZNAM:-}" ]; then return 0; fi
+  python -I -c 'import json, sys
+d = {"issue": int(sys.argv[1]), "udalost": sys.argv[2]}
+if sys.argv[3]:
+    d["ruce"] = json.loads(sys.argv[3])
+print(json.dumps(d))' "$ISSUE" "$1" "${2:-}" > "$TMP/oznam.json"
+  curl -sS --fail-with-body --max-time 60 -X POST "${CTENI_RELAY%/}/oznam" -H "Authorization: Bearer $CTENI_OZNAM" \
+    -H "Content-Type: application/json" --data @"$TMP/oznam.json" || echo "prostředník oznámení nepřijal"
+  echo
+}
+
+# Bot prostředníka (GitHub App) smí dávat štítky jako správce; jeho jméno je proměnná repozitáře CTENI_BOT.
+cteni_spravce_nebo_bot() {
+  if [ -n "${CTENI_BOT:-}" ] && [ "$1" = "$CTENI_BOT" ]; then return 0; fi
+  cteni_opravneni "$1"
+}
+
 cteni_kostra_stahni() {
   gh release download "$VYDANI" --repo "$REPO" -p "$(kostra_jmeno "$1")" -D "$2" --clobber
 }

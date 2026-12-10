@@ -1,0 +1,22 @@
+# Cloudflare Worker prostředníka cesty 3 (README.md). Nasazení:  npx wrangler deploy  (ze složky tools/cteni_relay)
+# Tajemství se nastavují zvlášť:  npx wrangler secret put GH_APP_KEY  (a TURNSTILE_SECRET, OZNAM_TAJEMSTVI, …)
+name = "prepis-matriky"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+GITHUB_REPO = "pe-pan/matriky-index"
+POVOLENY_PUVOD = "https://pe-pan.github.io"
+WEB = "https://pe-pan.github.io/matriky-index/"
+# archivy, u kterých žádost z webu spustí přípravu sama; Porta fontium jen se správcem
+PRIPRAV_ARCHIVY = "vca"
+PRIPRAV_ZA_DEN = "3"
+ZADOSTI_ZA_DEN = "20"
+# doplní správce podle README.md
+GH_APP_ID = ""
+GH_INSTALLATION_ID = ""
+ODESILATEL = ""
+
+[[kv_namespaces]]
+binding = "EMAILY"
+id = "doplnit-id-kv"

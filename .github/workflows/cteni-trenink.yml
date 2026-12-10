@@ -21,7 +21,7 @@ permissions:
   contents: write
   issues: write
   pull-requests: write
-  actions: read
+  actions: write
 env:
   REPO: ${{ github.repository }}
   ISSUE: ${{ github.event.issue.number || inputs.issue }}
@@ -137,6 +137,12 @@ jobs:
           cteni_vetev
           volby=()
           if [ "$BEZ" = true ]; then volby+=(--bez-treninku); fi
+          # přepis z formuláře na webu je vložený v komentáři bota: komentář se načte znovu z API
+          komentar=$(jq -r --arg r "$RUKA" '.ruce[$r].prepis | select(.zdroj == "komentar") | .komentar // empty' "$TMP/stav.json")
+          if [ -n "$komentar" ]; then
+            gh api "repos/$REPO/issues/comments/$komentar" > "$TMP/komentar-$RUKA.json"
+            volby+=(--komentar "$TMP/komentar-$RUKA.json")
+          fi
           set +e
           "$VPY" -I tools/cteni_issue.py trenuj "$TMP/stav.json" "$RUKA" "$OCR_PRACE/$KNIHA" "$TMP/vysledky" \
             --kniha "$KNIHA" "${volby[@]}"
@@ -147,6 +153,13 @@ jobs:
             stav=$(jq -r .stav "$TMP/vysledky/vysledek-$RUKA.json")
             git commit -q -m "$KNIHA: ruka $RUKA, $stav (issue #$ISSUE)"
             cteni_push
+          fi
+          # kontrolní řádky (výřez, přepis čtenáře, čtení modelů) pro stránku výsledku na webu
+          if [ "$BEZ" != true ] && [ -f "$OCR_PRACE/$KNIHA/ruce/$RUKA/presnost.json" ]; then
+            jmeno="${KNIHA//\//-}-$RUKA-kontrola.json"
+            "$VPY" -I tools/cteni_issue.py kontrola "$OCR_PRACE/$KNIHA" "$RUKA" "$TMP/$jmeno" --kniha "$KNIHA"
+            printf '%s\t%s\n' "$TMP/$jmeno" "$jmeno" > "$TMP/kontrola-assets.tsv"
+            cteni_podklady "$TMP/kontrola-assets.tsv"
           fi
           exit "$kod"
       - name: Výsledek ruky
@@ -208,3 +221,4 @@ jobs:
           cteni_stav_uloz
           cteni_komentuj "$TMP/zaver/komentar.md"
           cteni_bez_stitku trénovat
+          cteni_web

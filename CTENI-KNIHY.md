@@ -137,18 +137,25 @@ Skripty stahují přes `tools/scan/slusne.py`, který sám dodržuje limity arch
 
 ## Cesta 3: jen přepis řádků
 
-**Chcete přepisovat?** [Přihlaste se formulářem „Přepíšu řádky“](../../issues/new?template=prepisu-radky.yml), nebo si
-vyberte knihu, která čtenáře hledá: [knihy hledající čtenáře](../../issues?q=is%3Aissue+is%3Aopen+label%3A%22hled%C3%A1+%C4%8Dten%C3%A1%C5%99e%22).
-Stačí prohlížeč a účet na GitHubu (kvůli komentáři); nic se neinstaluje a váš počítač nemusí nic počítat.
+**Chcete přepisovat?** Otevřete stránku [Přepis řádků](https://pe-pan.github.io/matriky-index/cist.html) na webu
+indexu. Stačí prohlížeč; nic se neinstaluje, účet nepotřebujete a váš počítač nemusí nic počítat.
 
-1. V issue knihy „Čtu: <archiv>/<kniha>“ je komentář s tabulkou rukou písařů. U ruky, která hledá čtenáře, stáhněte
-   odkaz `prepis.html` a soubor otevřete v prohlížeči (dvojklikem).
-2. Přepište řádky podle pravidel níže; práce se ukládá průběžně v prohlížeči.
-3. Hotový přepis uložte tlačítkem „Uložit prepis.tsv“ a soubor přetáhněte do nového komentáře v témže issue (jde
-   i zip s ním). Na samostatný řádek komentáře napište, jak chcete být uvedeni v indexu, např. `Jméno: Jan Novák`;
-   bez toho se uvede jméno vašeho účtu na GitHubu.
-4. Za pár minut odpoví GitHub: přepis převzal a přepsané řádky uložil do indexu (pull request), nebo vypíše, co
-   v souboru opravit. Trénink a čtení zbytku knihy spustí správce a výsledek přijde do issue.
+1. **Vybrat knihu:** najdete knihu své obce nebo farnosti (hledáním, nebo podle kraje a okresu) a kliknete na „Chci
+   číst tuto knihu“. Kniha se připraví za několik hodin; mezitím si ji můžete prohlédnout v archivu. Chcete-li,
+   necháte e-mail a přijde vám zpráva, až bude připravená.
+2. **Číst připravenou knihu:** vyberete písaře připravené knihy a přepíšete jeho 70 řádků přímo na stránce, podle
+   pravidel níže. U každého řádku je výřez, tlačítko „Celá strana“ ukáže stranu, ze které řádek je. Rozpracovaný
+   přepis si stránka pamatuje v prohlížeči, takže můžete pokračovat jindy.
+3. **Odeslat:** napíšete jméno, jak chcete být uvedeni v indexu, a přepis odešlete. Index ho do pár minut převezme
+   a správce pak spustí učení a čtení zbytku knihy.
+4. **Výsledek:** v rámečku „Moje knihy“ na stránce (a e-mailem, pokud jste ho nechali) se dozvíte, jak počítač po
+   učení čte: kolik znaků kontrolních řádků přečte správně, srovnání vašeho a jeho čtení a odkaz na celý strojově
+   přečtený text knihy, ve kterém jde hledat jména.
+
+Kdo má účet na GitHubu, může místo formuláře na webu stáhnout `prepis.html` z komentáře v issue knihy „Čtu:
+<archiv>/<kniha>“, uložit přepis tlačítkem „Uložit prepis.tsv“ a soubor přetáhnout do nového komentáře v témže issue
+s řádkem `Jméno: Jan Novák`; jde i zip s ním. O knihu, kterou web nenabízí (jiný archiv), si řekněte formulářem
+[„Přepíšu řádky“](../../issues/new?template=prepisu-radky.yml).
 
 Nahoře ve formuláři jsou dva vzorové řádky, jeden přepsaný správně a jeden s chybou, kterou si můžete zkusit opravit.
 U každého řádku knihy je výřez a pole:
@@ -166,28 +173,35 @@ U každého řádku knihy je výřez a pole:
   řádky), interpunkce je jiná a slova bývají přiřazená k sousednímu řádku, takže řádek přepište podle výřezu;
 - modrý rámeček nad prvním řádkem strany vypisuje zápisy té strany z indexu: jména, která se vám na výřezu
   špatně čtou, v něm najdete, ale přepisujte, jak je napsáno na výřezu;
-- práce se ukládá průběžně v prohlížeči; hotovou uložte tlačítkem „Uložit prepis.tsv“ a přiložte do komentáře
-  v issue knihy. Tlačítkem „načíst“ otevřete i rozpracovaný nebo Claudův přepis k opravě.
+- práce se ukládá průběžně v prohlížeči. Ve staženém `prepis.html` uložíte hotovou práci tlačítkem „Uložit
+  prepis.tsv“ a tlačítkem „načíst“ otevřete i rozpracovaný nebo Claudův přepis k opravě.
 
-Opravený přepis téže ruky přiložte do dalšího komentáře; nahradí ten dřívější.
+Opravený přepis téže ruky odešlete znovu (nebo přiložte do dalšího komentáře); nahradí ten dřívější.
 
 ## Předávání mezi cestami
 
-Vše běží přes issue „Čtu: <archiv>/<kniha>“ (formulář „Čtu knihu“); `<archiv>/<kniha>` podle složky v `knihy/`
-patří do názvu issue, např. `Čtu: vca/62112025`. U knih z Porta fontium a VČA udělá všechno kromě přepisu GitHub
-(workflow `cteni-priprava.yml`, `cteni-prepis.yml` a `cteni-trenink.yml`):
+Vše běží přes issue „Čtu: <archiv>/<kniha>“; `<archiv>/<kniha>` podle složky v `knihy/` patří do názvu issue, např.
+`Čtu: vca/62112025`. Issue založí čtenář na webu („Chci číst tuto knihu“, za něj bot prostředníka), nebo kdokoli
+formulářem „Čtu knihu“. U knih z Porta fontium a VČA udělá všechno kromě přepisu GitHub (workflow
+`cteni-priprava.yml`, `cteni-prepis.yml`, `cteni-trenink.yml` a `cteni-zverejneno.yml`; web `cist.html` sestavuje
+`pages.yml`):
 
 | krok | kdo | jak | co se stane |
 |---|---|---|---|
-| příprava | správce | štítek `připravit` na issue | GitHub stáhne skeny (přes `tools/scan/slusne.py`; při 403, 429 nebo 503 skončí a napíše to do issue), spustí `ocr.py priprav` a do issue napíše tabulku rukou s odkazy na `prepis.html` a `useky.html`; přidá štítek `hledá čtenáře`. Na 300 snímků asi 1–2 h |
+| příprava | čtenář na webu (VČA, nejvýš 3 knihy denně) nebo správce | „Chci číst tuto knihu“ na webu, nebo štítek `připravit` na issue | GitHub stáhne skeny (přes `tools/scan/slusne.py`; při 403, 429 nebo 503 skončí a napíše to do issue), spustí `ocr.py priprav`, do issue napíše tabulku rukou a na web dá formuláře rukou, které hledají čtenáře; přidá štítek `hledá čtenáře`. Na 300 snímků asi 1–2 h. Knihy z Porta fontium připravuje vždy správce |
 | kontrola hranic | správce | `useky.html` z komentáře | je na hranici úseků opravdu jiná ruka? Opravu hranic workflow zatím neumí (viz níže) |
-| přepis | čtenář | `prepis.tsv` do komentáře | GitHub přílohu zkontroluje (jen jako data: sloupce, id řádků z přípravy, účel) a přepsané řádky hned zapíše do `prepisy-radku.tsv` v pull requestu z větve `cteni-<issue>`; odpoví komentářem |
+| přepis | čtenář | „Odeslat“ ve formuláři na webu, nebo `prepis.tsv` do komentáře | z webu přijde přepis jako komentář bota s blokem ```` ```tsv ````; GitHub ho zkontroluje (jen jako data: sloupce, id řádků z přípravy, účel) a přepsané řádky hned zapíše do `prepisy-radku.tsv` v pull requestu z větve `cteni-<issue>`; odpoví komentářem |
 | trénink | správce | štítek `trénovat` | pro každou ruku s přepisem `ocr.py dokonci` (asi 1–3 h na ruku), ruce „bez tréninku“ přečte startovní model; výsledek, i „model nevede“, přidá do pull requestu a napíše do issue. Až má výsledek každá ruka k doladění, dostane pull request `Closes #<issue>` |
-| sloučení | správce | pull request | kontrola dat je v komentáři pull requestu jako u ostatních; přepis jde sloučit i před tréninkem |
+| sloučení | správce | pull request | kontrola dat je v komentáři pull requestu jako u ostatních; přepis jde sloučit i před tréninkem. Po sloučení dostanou čtenáři e-mail (nechali-li ho) a na webu je stránka výsledku |
 
-Štítky `připravit` a `trénovat` smí dávat jen člověk s právem zápisu; workflow je po doběhnutí sundá, takže jdou dát
-znovu (`trénovat` jen tehdy, když trénink neběží). Oba kroky jdou spustit i ručně v Actions s číslem issue.
-Kde co zůstane: `prepis.html`, `useky.html` a kostra knihy (id a polohy řádků, šablony přepisu, bez obrázků)
+Štítky `připravit` a `trénovat` smí dávat jen člověk s právem zápisu (a `připravit` bot prostředníka); workflow je
+po doběhnutí sundá, takže jdou dát znovu (`trénovat` jen tehdy, když trénink neběží). Oba kroky jdou spustit i ručně
+v Actions s číslem issue. Formulář na webu odesílá přes prostředníka u Cloudflare, protože statická stránka sama do
+repozitáře psát nemůže; jeho nastavení je v [tools/cteni_relay/README.md](tools/cteni_relay/README.md). E-mail
+čtenáře zůstává jen u prostředníka a po odeslání zprávy se smaže.
+
+Kde co zůstane: `prepis.html`, podklady formulářů na webu (výřezy a zmenšené celé strany, ze kterých jsou),
+kontrolní řádky po tréninku, `useky.html` a kostra knihy (id a polohy řádků, šablony přepisu, bez obrázků)
 v předběžném vydání [podklady-k-prepisu](../../releases/tag/podklady-k-prepisu); pracovní složka bez skenů pro
 trénink v artefaktu běhu přípravy (90 dní); model každé doladěné ruky v artefaktu běhu tréninku (90 dní); stav knihy
 v komentáři workflow v issue. Vyprší-li pracovní složka dřív, než se trénuje, stačí znovu štítek `připravit`:
@@ -228,6 +242,8 @@ nezkusil; kontrola v kroku 5 ukáže, jestli model vede. Kdo to zkusí, napište
 
 Při každé změně v `tools/ocr/` projde automatická zkouška na Linuxu, macOS a Windows
 ([`.github/workflows/ocr.yml`](.github/workflows/ocr.yml)): instalace, kontrola prostředí a celý postup na vykreslené
-knize s tréninkem jedné epochy. Kroky cesty 3 na GitHubu (kniha z issue, stav, kontrola přílohy, plán a výsledky
-tréninku, popis pull requestu) zkouší bez GitHubu a bez OCR [`tools/zkouska_cteni_issue.py`](tools/zkouska_cteni_issue.py)
+knize s tréninkem jedné epochy. Kroky cesty 3 na GitHubu (kniha z issue, stav, kontrola přepisu z přílohy i z webu,
+podklady formulářů a data webu, plán a výsledky tréninku, popis pull requestu) zkouší bez GitHubu a bez OCR
+[`tools/zkouska_cteni_issue.py`](tools/zkouska_cteni_issue.py), prostředníka bez Cloudflare
+[`tools/cteni_relay/zkouska.js`](tools/cteni_relay/zkouska.js)
 ([`.github/workflows/cteni-zkouska.yml`](.github/workflows/cteni-zkouska.yml)).

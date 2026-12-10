@@ -2,8 +2,10 @@
 # ručně s číslem issue). Workflow stáhne skeny (jen Porta fontium a VČA, přes tools/scan/slusne.py), spustí
 # ocr.py priprav a do issue napíše úseky písařů s odkazy na prepis.html každé ruky k doladění.
 #
-# Kde co zůstane: prepis.html, useky.html a kostra knihy (id a polohy řádků, šablony přepisu, bez obrázků) ve
-# vydání podklady-k-prepisu, trvale; pracovní složka bez skenů jako artefakt prace-<issue> pro trénink (90 dní);
+# Štítek dává správce, nebo bot prostředníka (proměnná CTENI_BOT), když si čtenář knihu vybere na webu (cist.html).
+#
+# Kde co zůstane: prepis.html, podklady formuláře na webu (<kniha>-<ruka>-formular.json), useky.html a kostra knihy
+# (id a polohy řádků, šablony přepisu, bez obrázků) ve vydání podklady-k-prepisu, trvale; pracovní složka bez skenů jako artefakt prace-<issue> pro trénink (90 dní);
 # skeny jako artefakt jen 3 dny, pro opakování přípravy bez nového stahování. Stav knihy je v komentáři workflow.
 #
 # Text issue čte jen tools/cteni_issue.py (python -I); do příkazů jdou jen čísla a ověřená kniha. Štítek smí dát jen
@@ -22,9 +24,10 @@ on:
 permissions:
   contents: write
   issues: write
-  actions: read
+  actions: write
 env:
   REPO: ${{ github.repository }}
+  CTENI_BOT: ${{ vars.CTENI_BOT }}
   ISSUE: ${{ github.event.issue.number || inputs.issue }}
   PYTHONUTF8: "1"
 jobs:
@@ -52,7 +55,7 @@ jobs:
           KDO: ${{ github.event.sender.login || github.actor }}
         run: |
           . tools/cteni_gh.sh
-          if ! cteni_opravneni "$KDO"; then
+          if ! cteni_spravce_nebo_bot "$KDO"; then
             echo "štítek připravit dal uživatel bez práva zápisu, nic se nedělá"
             cteni_bez_stitku připravit
             exit 1
@@ -181,22 +184,26 @@ jobs:
             !${{ runner.temp }}/ocr/${{ env.KNIHA }}/skeny
           retention-days: 90
           compression-level: 1
-      - name: Podklady do vydání, stav a komentář do issue
+      - name: Podklady do vydání, stav a komentář do issue, web
         env:
           GH_TOKEN: ${{ github.token }}
+          CTENI_RELAY: ${{ vars.CTENI_RELAY_URL }}
+          CTENI_OZNAM: ${{ secrets.CTENI_OZNAM }}
         run: |
           . tools/cteni_gh.sh
           PRACE="$OCR_PRACE/$KNIHA"
           cteni_stav_nacti
           "$VPY" -I tools/cteni_issue.py kostra "$PRACE" "$TMP/$(kostra_jmeno "$KNIHA")"
           "$VPY" -I tools/cteni_issue.py priprava "$PRACE" "$TMP/stav.json" "$TMP/priprava" --kniha "$KNIHA" \
-            --issue "$ISSUE" --run "$GITHUB_RUN_ID" --repo "$REPO"
+            --issue "$ISSUE" --run "$GITHUB_RUN_ID" --repo "$REPO" --formulare
           printf '%s\t%s\n' "$TMP/$(kostra_jmeno "$KNIHA")" "$(kostra_jmeno "$KNIHA")" >> "$TMP/priprava/assets.tsv"
           cteni_podklady "$TMP/priprava/assets.tsv"
           cteni_stav_uloz
           cteni_komentuj "$TMP/priprava/komentar.md"
           if [ "$(hodnota hleda)" = 1 ]; then cteni_stitek "hledá čtenáře"; fi
           cteni_bez_stitku připravit
+          cteni_web
+          cteni_oznam pripraveno
 
   chyba:
     needs: [over, stazeni, priprav]

@@ -1,10 +1,13 @@
-# Zkouška kroků cesty 3 na GitHubu (tools/cteni_issue.py) bez GitHubu a bez OCR, při každé jejich změně.
+# Zkouška kroků cesty 3 na GitHubu (tools/cteni_issue.py) a prostředníka (tools/cteni_relay) bez GitHubu, bez
+# Cloudflare a bez OCR, při každé jejich změně.
 name: Zkouška čtení z issue
 on:
   push:
-    paths: ["tools/cteni_*", "tools/zkouska_cteni_issue.py", "tools/ocr/prepisy.py", ".github/workflows/cteni-*.yml"]
+    paths: ["tools/cteni_*", "tools/cteni_relay/**", "tools/zkouska_cteni_issue.py", "tools/ocr/prepisy.py",
+            "web/cist.html", ".github/workflows/cteni-*.yml"]
   pull_request:
-    paths: ["tools/cteni_*", "tools/zkouska_cteni_issue.py", "tools/ocr/prepisy.py", ".github/workflows/cteni-*.yml"]
+    paths: ["tools/cteni_*", "tools/cteni_relay/**", "tools/zkouska_cteni_issue.py", "tools/ocr/prepisy.py",
+            "web/cist.html", ".github/workflows/cteni-*.yml"]
   workflow_dispatch:
 jobs:
   zkouska:
@@ -14,6 +17,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pyyaml
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install pyyaml pillow
       - run: bash -n tools/cteni_gh.sh
       - run: python tools/zkouska_cteni_issue.py
+      - run: node tools/cteni_relay/zkouska.js

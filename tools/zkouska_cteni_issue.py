@@ -89,6 +89,14 @@ def priprav_umelou_knihu(d):
             [[f"0006L_{i:02d}", "trenink", "", "", "", ""] for i in range(15)])
     (d / "ruce" / "r1" / "prepis.html").write_text("<!doctype html>", encoding="utf-8")
     (d / "useky.html").write_text("<!doctype html>", encoding="utf-8")
+    from PIL import Image
+    (d / "skeny").mkdir(exist_ok=True)
+    for sn in range(1, 9):
+        Image.new("L", (2400, 1800), 230).save(d / "skeny" / f"{sn:04d}.jpg")
+        for strana in "LR":
+            for i in range(15):
+                Image.new("L", (900, 80), 200).save(d / "radky" / f"{sn:04d}" / f"{sn:04d}{strana}_{i:02d}.png")
+    pis_tsv(d / "ruce" / "r1" / "napovedy.tsv", ["snimek", "datum", "osoby"], [["1L", "1701-02-03", "Jan Novák"]])
     return sablona
 
 
@@ -255,9 +263,93 @@ try:
     over(sum(1 for _ in open(kniha_dir / "prepisy-radku.tsv", encoding="utf-8")) == 139,
          "vadné přepisy nic nezapsaly")
 
-    # jméno z komentáře
+    # přepis z formuláře na webu: komentář bota s blokem ```tsv
     sys.path.insert(0, str(INDEX / "tools"))
     import cteni_issue as ci  # noqa: E402
+    vlozeny = prepis_soubor(tmp / "vlozeny" / "prepis.tsv", sablona, lambda r: r[0].__setitem__(2, "Pokrztien w Lhotie"))
+    telo_bota = (f"{ci.VLOZENY_ZNACKA}\nPřepis ruky **r1** z formuláře na webu indexu.\nJméno: Eva Malá\n\n```tsv\n"
+                 + vlozeny.read_text(encoding="utf-8").rstrip("\n") + "\n```\n")
+    kb = tmp / "komentar-bota.json"
+    kb.write_text(json.dumps({"id": 77, "body": telo_bota, "user": {"login": "matriky-prepis[bot]", "type": "Bot"},
+                              "updated_at": "2026-12-12T09:00:00Z"}), encoding="utf-8")
+    v = spust("prepis", kb, prace, stav, tmp / "pweb", "--kniha", KNIHA, "--issue", 7, "--repo", REPO)
+    s = json.loads(stav.read_text(encoding="utf-8"))
+    p = s["ruce"]["r1"]["prepis"]
+    over(v.get("prijato") == "r1" and p["zdroj"] == "komentar" and p["prepsal"] == "Eva Malá" and p["komentar"] == 77
+         and p["datum"] == "2026-12-12", "přepis z webu (komentář bota): převzatý, jméno z řádku Jméno")
+    over(any(r["text"] == "Pokrztien w Lhotie" and r["prepsal"] == "Eva Malá 2026-12-12"
+             for r in csv.DictReader(open(kniha_dir / "prepisy-radku.tsv", encoding="utf-8"), delimiter="\t")),
+         "přepis z webu: řádky v prepisy-radku.tsv")
+    over(ci.obnov_prepis(s, "r1", prace, komentar=kb) == "Eva Malá 2026-12-12", "trénink obnoví přepis z komentáře")
+    spatny = tmp / "komentar-zmeneny.json"
+    spatny.write_text(json.dumps({"id": 77, "body": telo_bota.replace("w Lhotie", "v Lhotě")}), encoding="utf-8")
+    try:
+        ci.obnov_prepis(s, "r1", prace, komentar=spatny)
+        over(False, "změněný komentář se odmítne")
+    except ci.Chyba:
+        over(True, "změněný komentář se odmítne")
+    zly = tmp / "komentar-zly.json"
+    zly.write_text(json.dumps({"id": 78, "body": f"{ci.VLOZENY_ZNACKA}\nJméno: X\n\n```tsv\nradek\tucel\ttext\n0009L_00\ttrenink\tx\n```",
+                               "user": {"login": "matriky-prepis[bot]"}}), encoding="utf-8")
+    v = spust("prepis", zly, prace, stav, tmp / "pzly", "--kniha", KNIHA, "--issue", 7, "--repo", REPO)
+    over(v.get("prijato") == "" and "Přepis z formuláře na webu jsem nepřevzal" in
+         (tmp / "pzly" / "komentar.md").read_text(encoding="utf-8"), "vadný přepis z webu: odpověď bez názvu přílohy")
+
+    # podklady formuláře a kontrolní řádky pro web
+    spust("formular", prace, "r1", tmp / "formular.json", "--kniha", KNIHA)
+    f = json.loads((tmp / "formular.json").read_text(encoding="utf-8"))
+    over(len(f["radky"]) == 70 and f["radky"][0]["img"].startswith("data:image/jpeg;base64,")
+         and f["radky"][0]["ram"] == [100, 70, 1000, 130] and set(f["snimky"]) == {"1", "2", "3", "4"}
+         and f["snimky"]["1"]["meritko"] == round(1400 / 2400, 5) and f["napovedy"] == {"1L": ["1701-02-03 Jan Novák"]},
+         "formulář: výřezy, poloha řádku, zmenšené snímky a nápovědy")
+    kd = prace / "ruce" / "r1" / "kontrola"
+    kd.mkdir(exist_ok=True)
+    from PIL import Image
+    Image.new("L", (900, 80), 200).save(kd / "0002L_00.png")
+    (kd / "0002L_00.gt.txt").write_text("Pokrztien gest", encoding="utf-8")
+    (kd / "0002L_00.model.txt").write_text("Pokrztien yest", encoding="utf-8")
+    (prace / "ruce" / "r1" / "presnost.json").write_text('{"presnost": {"model": 88.4, "start": 82.6}}', encoding="utf-8")
+    spust("kontrola", prace, "r1", tmp / "kontrola.json", "--kniha", KNIHA)
+    k = json.loads((tmp / "kontrola.json").read_text(encoding="utf-8"))
+    over(k["radky"][0]["prepis"] == "Pokrztien gest" and k["radky"][0]["model"] == "Pokrztien yest"
+         and k["presnost"]["presnost"]["model"] == 88.4, "kontrolní řádky pro stránku výsledku")
+    v = spust("priprava", prace, tmp / "stav-f.json", tmp / "priprava-f", "--kniha", KNIHA, "--issue", 7, "--run", 3,
+              "--repo", REPO, "--formulare")
+    over("testy-cteni-zkouska-r1-formular.json" in (tmp / "priprava-f" / "assets.tsv").read_text(encoding="utf-8")
+         and "cist.html#prepis/testy/cteni-zkouska/r1" in (tmp / "priprava-f" / "komentar.md").read_text(encoding="utf-8"),
+         "příprava s formuláři: podklady pro web do vydání a odkaz na formulář v komentáři")
+
+    # data webu: strom knih, ruce hledající čtenáře, výsledky
+    site, vyd = tmp / "_site", tmp / "vydani"
+    vyd.mkdir()
+    (vyd / "vca-9765b1ce-r2-formular.json").write_text("{}", encoding="utf-8")
+    (vyd / "vca-9765b1ce-r3-kontrola.json").write_text("{}", encoding="utf-8")
+    (tmp / "issues.json").write_text(json.dumps([{
+        "issue": 12, "title": "Čtu: vca/9765b1ce", "state": "open", "labels": ["čtu"], "stav": {
+            "kniha": "vca/9765b1ce", "priprava": {"run": 5}, "ruce": {
+                "r2": {"ladit": True, "doporuceni": "doladit", "radku": 900, "useky": "3L–40R"},
+                "r3": {"ladit": True, "doporuceni": "doladit", "prepis": {"prepsal": "Eva Malá", "datum": "2026-12-12",
+                                                                          "trenink": 50, "kontrola": 20},
+                       "vysledek": {"stav": "zapsáno", "cteni": "ocr-pp6-9765b1ce-r3.tsv", "presnost": {"model": 87.0}}}}}},
+        {"issue": 13, "title": "Čtu: vca/0484f35a", "state": "open", "labels": ["čtu", "připravit"], "stav": {}}]),
+        encoding="utf-8")
+    spust("web", site, "--repo", REPO, "--vydani", vyd, "--issues", tmp / "issues.json")
+    kn = {x["id"]: x for x in json.loads((site / "data" / "cteni-knihy.json").read_text(encoding="utf-8"))}
+    ruce = json.loads((site / "data" / "cteni-ruce.json").read_text(encoding="utf-8"))
+    vys = json.loads((site / "data" / "cteni-vysledky.json").read_text(encoding="utf-8"))
+    over(kn["vca/9765b1ce"]["stav"] == "pripraveno" and kn["vca/9765b1ce"]["kraj"] == "Královéhradecký"
+         and kn.get("vca/0484f35a", {}).get("stav") in ("pripravuje", None) and "testy/cteni-zkouska" not in kn,
+         "web: strom knih s krajem a stavem čtení")
+    over(ruce == [{"kniha": "vca/9765b1ce", "ruka": "r2", "issue": 12, "radku": 900, "useky": "3L–40R",
+                   "formular": "prepis/vca-9765b1ce-r2-formular.json"}], "web: ruka hledající čtenáře s formulářem")
+    over(len(vys) == 1 and vys[0]["ruka"] == "r3" and vys[0]["kontrolni"] == "vysledky/vca-9765b1ce-r3-kontrola.json"
+         and vys[0]["prepsal"] == "Eva Malá", "web: výsledek ruky s kontrolními řádky")
+    over((site / "cist.html").exists() and (site / "prepis" / "vca-9765b1ce-r2-formular.json").exists()
+         and (site / "vzor" / "chyba.png").exists()
+         and json.loads((site / "data" / "cteni-config.json").read_text(encoding="utf-8"))["relay"] == "",
+         "web: stránka, podklady, vzory a prázdná adresa prostředníka")
+
+    # jméno z komentáře
     over(ci.jmeno_z_komentare("Jméno: <b>Eva</b> @admin #3", "x") == "b Eva b admin", "jméno očištěné na písmena")
     over(ci.jmeno_z_komentare("bez jména", "ctenar-1") == "ctenar-1", "bez jména: účet na GitHubu")
     over(ci.md("@kdo #12 `x` <img>") == "@​kdo #​12 x img", "text do komentáře bez označení a HTML")

@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Přepis řádků</title>
+<style>
+:root {
+  --bg: #fbfaf7; --panel: #ffffff; --text: #1f2328; --muted: #5a626a; --line: #dcd8ce; --accent: #8a4b16;
+  --accent-bg: #f6ede3; --navrh: #fff8c5; --napoveda: #ddf4ff; --ok: #1a7f37; --ok-bg: #e6f4ea; --chyba: #b42318;
+  --chyba-bg: #fdecea; --rozdil: #ffd8a8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17191c; --panel: #1f2226; --text: #ece9e3; --muted: #a3aab1; --line: #3a3e44; --accent: #e3a066;
+    --accent-bg: #2c241d; --navrh: #4a4214; --napoveda: #183447; --ok: #7ccf95; --ok-bg: #1d3325; --chyba: #f0a37b;
+    --chyba-bg: #3a2420; --rozdil: #6b4a14;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #17191c; --panel: #1f2226; --text: #ece9e3; --muted: #a3aab1; --line: #3a3e44; --accent: #e3a066;
+  --accent-bg: #2c241d; --navrh: #4a4214; --napoveda: #183447; --ok: #7ccf95; --ok-bg: #1d3325; --chyba: #f0a37b;
+  --chyba-bg: #3a2420; --rozdil: #6b4a14;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 19px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--accent); }
+header { padding: 18px 16px 4px; max-width: 1100px; margin: 0 auto; }
+header h1 { margin: 0; font-size: 28px; }
+header h1 a { color: inherit; text-decoration: none; }
+header p { margin: 4px 0 0; color: var(--muted); }
+main { max-width: 1100px; margin: 0 auto; padding: 8px 16px 60px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin: 14px 0; }
+h2 { font-size: 24px; margin: 0 0 8px; }
+h3 { font-size: 21px; margin: 16px 0 6px; }
+.muted { color: var(--muted); }
+.small { font-size: 16px; }
+button, .tlacitko { font: inherit; padding: 10px 18px; border-radius: 8px; border: 2px solid var(--accent); background: var(--accent);
+  color: #fff; cursor: pointer; text-decoration: none; display: inline-block; }
+button.ghost, .tlacitko.ghost { background: transparent; color: var(--accent); }
+button:disabled { opacity: .5; cursor: default; }
+.velke { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.velke a { display: block; padding: 18px; border: 2px solid var(--accent); border-radius: 12px; text-decoration: none; color: var(--text);
+  background: var(--panel); }
+.velke a b { display: block; font-size: 22px; color: var(--accent); margin-bottom: 4px; }
+input[type=text], input[type=search], input[type=email] { font: inherit; padding: 8px 10px; border: 2px solid var(--line);
+  border-radius: 8px; background: var(--panel); color: var(--text); width: 100%; }
+input:focus { outline: 3px solid var(--accent); outline-offset: 1px; }
+label.zaskrt { display: inline-flex; gap: 8px; align-items: center; margin-right: 18px; cursor: pointer; }
+label.zaskrt input { width: 22px; height: 22px; }
+details > summary { cursor: pointer; padding: 6px 0; }
+details.kraj > summary { font-weight: 700; font-size: 21px; }
+details.okres { margin-left: 18px; }
+details.okres > summary { font-weight: 600; }
+ul.knihy { list-style: none; margin: 0 0 8px 18px; padding: 0; }
+ul.knihy li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.stitek { display: inline-block; font-size: 15px; padding: 1px 10px; border-radius: 12px; background: var(--accent-bg); color: var(--accent);
+  margin-left: 6px; white-space: nowrap; }
+.stitek.ok { background: var(--ok-bg); color: var(--ok); }
+.zadost { margin-top: 10px; padding: 12px; border: 2px dashed var(--accent); border-radius: 10px; }
+.radek { margin: 22px 0; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.radek .cislo { color: var(--muted); font-size: 16px; }
+.radek .obal { overflow-x: auto; margin: 6px 0; }
+.radek img.vyrez { max-width: 100%; display: block; background: #fff; border-radius: 4px; cursor: zoom-in; }
+/* zvětšený výřez: větší písmo, do stran se posouvá (na mobilu je jinak písmo drobné) */
+.radek img.vyrez.velky { cursor: zoom-out; max-width: none; height: 150px; width: auto; }
+@media (max-width: 700px) { .radek img.vyrez { max-width: none; height: 64px; width: auto; } }
+.radek input.t { font-size: 22px; padding: 10px; }
+.radek input.p { font-size: 17px; margin-top: 6px; }
+.radek .volby { margin-top: 6px; }
+.navrh { background: var(--navrh); padding: 6px 10px; border-radius: 6px; font-size: 17px; }
+.napoveda { background: var(--napoveda); padding: 8px 12px; border-radius: 8px; margin-top: 26px; font-size: 17px; }
+.snimek { position: relative; margin: 8px 0; }
+.snimek img { width: 100%; display: block; border-radius: 4px; }
+.snimek .ram { position: absolute; border: 3px solid #e03131; border-radius: 3px; pointer-events: none; }
+.postup { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 8px 0; border-bottom: 1px solid var(--line); }
+.postup .pruh { height: 10px; background: var(--line); border-radius: 5px; overflow: hidden; }
+.postup .pruh div { height: 100%; background: var(--ok); width: 0; }
+.zprava { padding: 12px 14px; border-radius: 8px; margin: 10px 0; }
+.zprava.ok { background: var(--ok-bg); color: var(--ok); }
+.zprava.chyba { background: var(--chyba-bg); color: var(--chyba); }
+.vzor { background: var(--accent-bg); padding: 10px 14px; border-radius: 8px; }
+.vzor img { max-width: 100%; display: block; margin: 6px 0; background: #fff; }
+.srovnani { font-family: ui-monospace, Consolas, monospace; font-size: 18px; }
+.srovnani .r { display: grid; grid-template-columns: 9em 1fr; gap: 8px; }
+.srovnani .r span:first-child { color: var(--muted); font-family: system-ui, sans-serif; font-size: 16px; }
+.srovnani mark, mark.rozdil { background: var(--rozdil); color: inherit; }
+.cisla { display: flex; flex-wrap: wrap; gap: 12px; }
+.cisla div { background: var(--accent-bg); border-radius: 10px; padding: 10px 14px; min-width: 170px; }
+.cisla b { display: block; font-size: 26px; }
+</style>
+</head>
+<body>
+<header>
+  <h1><a href="#">Přepis řádků</a></h1>
+  <p>Pomozte přečíst celou matriku: přepíšete 70 řádků jednoho písaře a podle vás se počítač naučí číst zbytek knihy.
+    <a href="./">Index matrik</a></p>
+</header>
+<main id="app"><div class="panel">Načítám…</div></main>
+<script>
+"use strict";
+const app = document.getElementById("app");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const num = n => Number(n || 0).toLocaleString("cs-CZ");
+const pct = v => v == null || v === "" ? "–" : `${Number(v).toLocaleString("cs-CZ", { maximumFractionDigits: 1 })} %`;
+let KNIHY = [], RUCE = [], VYSLEDKY = [], CONFIG = {};
+const ulozene = {
+  cti(k, z) { try { return JSON.parse(localStorage.getItem(k)) ?? z; } catch { return z; } },
+  pis(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } },
+};
+const MOJE = "cteni-moje";
+function pridejMoje(zaznam) {
+  const m = ulozene.cti(MOJE, []).filter(x => !(x.typ === zaznam.typ && x.kniha === zaznam.kniha && x.ruka === zaznam.ruka));
+  m.unshift({ ...zaznam, kdy: new Date().toISOString().slice(0, 10) });
+  ulozene.pis(MOJE, m.slice(0, 30));
+}
+const kniha = id => KNIHY.find(k => k.id === id);
+const nazevKnihy = k => k ? `${k.fara || k.nazev}${k.roky ? ` ${k.roky}` : ""}` : "";
+const asset = (id, co) => `${id.replace("/", "-")}-${co}`;
+
+// --- Turnstile (ověření, že odesílá člověk, bez hádanek) --------------------------------------------------------------
+let turnstileNacteno = null;
+function nactiTurnstile() {
+  turnstileNacteno ??= new Promise((ok, ne) => {
+    const s = document.createElement("script");
+    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    s.onload = ok; s.onerror = () => ne(new Error("ověření se nenačetlo"));
+    document.head.appendChild(s);
+  });
+  return turnstileNacteno;
+}
+async function overeni(el) {
+  const stav = { token: "" };
+  if (!CONFIG.relay || !CONFIG.turnstile) return stav;
+  await nactiTurnstile();
+  window.turnstile.render(el, { sitekey: CONFIG.turnstile, language: "cs", callback: t => { stav.token = t; },
+    "expired-callback": () => { stav.token = ""; } });
+  return stav;
+}
+async function odeslat(cesta, data) {
+  const r = await fetch(CONFIG.relay.replace(/\/$/, "") + cesta, { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok || !d.ok) throw new Error(d.chyba || `chyba ${r.status}`);
+  return d;
+}
+const odesilaniZapnute = () => Boolean(CONFIG.relay && CONFIG.turnstile);
+
+// --- úvod ------------------------------------------------------------------------------------------------------------
+function uvod() {
+  app.innerHTML = `
+    <div class="panel">
+      <p>Staré matriky čte počítač zatím špatně. Když mu ale někdo, kdo staré písmo umí, přepíše 70 řádků jednoho písaře,
+        naučí se z nich číst celou knihu toho písaře. Výsledek pak pomůže všem, kdo v knize hledají své předky.</p>
+      <div class="velke">
+        <a href="#vybrat"><b>1. Vybrat knihu</b>Najdete knihu své obce nebo farnosti a požádáte o ni. Připravená bude za
+          několik hodin.</a>
+        <a href="#cist"><b>2. Číst připravenou knihu</b>Vyberete si knihu, která je připravená, a přepíšete její řádky
+          přímo tady na stránce.</a>
+      </div>
+    </div>
+    ${mojeKnihy()}
+    <div class="panel small muted">Nic se neinstaluje a nepotřebujete žádný účet. Rozpracovaný přepis si stránka pamatuje
+      v tomto prohlížeči, takže můžete pokračovat jindy. Podrobnosti o postupu:
+      <a href="https://github.com/${esc(CONFIG.repo || "pe-pan/matriky-index")}/blob/main/CTENI-KNIHY.md">CTENI-KNIHY.md</a>.</div>`;
+}
+
+function mojeKnihy() {
+  const m = ulozene.cti(MOJE, []);
+  if (!m.length) return "";
+  const radky = m.map(z => {
+    const k = kniha(z.kniha);
+    if (z.typ === "prepis") {
+      const v = VYSLEDKY.find(x => x.kniha === z.kniha && x.ruka === z.ruka);
+      let stav = "přepis odeslaný, čeká na převzetí";
+      if (v && v.zverejneno && ["zapsáno", "bez tréninku", "nevede"].includes(v.stav)) stav = `<span class="stitek ok">přečteno!</span>`;
+      else if (v && ["zapsáno", "bez tréninku", "nevede"].includes(v.stav)) stav = "přečteno, čeká na kontrolu správce";
+      else if (v) stav = "přepis převzatý, čeká na trénink";
+      return `<li>${esc(nazevKnihy(k) || z.kniha)}, písař ${esc(z.ruka)}: ${stav}
+        · <a href="#vysledek/${esc(z.kniha)}/${esc(z.ruka)}">podrobnosti</a></li>`;
+    }
+    const st = k && k.stav;
+    const text = k && k.precteno ? `<span class="stitek ok">přečtená</span>`
+      : st === "pripraveno" ? `<span class="stitek ok">připravená</span> · <a href="#cist/${esc(z.kniha)}">číst</a>`
+      : st === "ceka" ? "čeká, až ji správce připraví" : "připravuje se (zkuste to za pár hodin)";
+    return `<li>${esc(nazevKnihy(k) || z.kniha)}: ${text}</li>`;
+  }).join("");
+  return `<div class="panel"><h2>Moje knihy</h2><ul>${radky}</ul>
+    <p class="small muted">Seznam si pamatuje jen tento prohlížeč.</p></div>`;
+}
+
+// --- krok 1: výběr knihy -----------------------------------------------------------------------------------------------
+function stavKnihy(k) {
+  if (k.precteno) return `<span class="stitek ok">přečtená</span>`;
+  if (k.stav === "pripraveno") return `<span class="stitek ok">připravená</span>`;
+  if (k.stav === "pripravuje") return `<span class="stitek">připravuje se</span>`;
+  if (k.stav === "ceka") return `<span class="stitek">čeká na správce</span>`;
+  return "";
+}
+function knihaHtml(k) {
+  const akce = k.precteno ? `<a href="./#kniha/${esc(k.id)}/ocr">prohlédnout přečtený text</a>`
+    : k.stav === "pripraveno" ? `<a class="tlacitko" href="#cist/${esc(k.id)}">Číst</a>`
+    : k.stav ? "" : `<button data-chci="${esc(k.id)}">Chci číst tuto knihu</button>`;
+  return `<li><b>${esc(nazevKnihy(k))}</b> ${stavKnihy(k)}<br>
+    <span class="small muted">${esc(k.nazev)}</span>
+    ${k.obsah ? `<details class="small"><summary>co v knize je</summary>${esc(k.obsah)}</details>` : ""}
+    <div class="small">${k.url ? `<a href="${esc(k.url)}" target="_blank" rel="noopener">Prohlédnout knihu v archivu ↗</a>` : ""}</div>
+    <div style="margin-top:6px">${akce}</div><div class="misto-zadosti"></div></li>`;
+}
+function vybrat() {
+  app.innerHTML = `
+    <div class="panel">
+      <h2>1. Vybrat knihu</h2>
+      <p>Napište obec nebo farnost, nebo knihu najděte podle kraje a okresu. Nabízíme matriky ze dvou archivů, které umíme
+        stáhnout: Porta fontium (Plzeňsko) a Východočeské archivy.</p>
+      <input type="search" id="hledat" placeholder="Obec nebo farnost, např. Velká Jesenice" aria-label="Hledat obec nebo farnost">
+    </div>
+    <div class="panel" id="strom"></div>`;
+  const strom = document.getElementById("strom");
+  const kresli = dotaz => {
+    const q = norm(dotaz).trim();
+    const vybrane = q ? KNIHY.filter(k => norm(`${k.fara} ${k.nazev} ${k.obsah}`).includes(q)) : KNIHY;
+    if (q) {
+      strom.innerHTML = vybrane.length ? `<p>Nalezeno knih: ${num(vybrane.length)}.</p><ul class="knihy">${vybrane.slice(0, 80).map(knihaHtml).join("")}</ul>`
+        : `<p>Takovou obec ani farnost v nabízených knihách nenacházíme. Zkuste jiný tvar jména, nebo sousední farnost.</p>`;
+      return;
+    }
+    const kraje = {};
+    for (const k of vybrane) {
+      const kr = k.kraj || "Ostatní knihy", ok = k.okres || "okres neurčen";
+      ((kraje[kr] ??= {})[ok] ??= []).push(k);
+    }
+    strom.innerHTML = Object.keys(kraje).sort((a, b) => (a === "Ostatní knihy") - (b === "Ostatní knihy") || a.localeCompare(b, "cs"))
+      .map(kr => `<details class="kraj"><summary>${esc(/ /.test(kr) ? kr : kr + " kraj")} <span class="muted small">(${num(Object.values(kraje[kr]).flat().length)})</span></summary>
+        ${Object.keys(kraje[kr]).sort((a, b) => a.localeCompare(b, "cs")).map(ok => `<details class="okres"><summary>${esc(ok)}
+          <span class="muted small">(${kraje[kr][ok].length})</span></summary><ul class="knihy">
+          ${kraje[kr][ok].sort((a, b) => nazevKnihy(a).localeCompare(nazevKnihy(b), "cs")).map(knihaHtml).join("")}</ul></details>`).join("")}
+      </details>`).join("");
+  };
+  let t;
+  document.getElementById("hledat").oninput = e => { clearTimeout(t); t = setTimeout(() => kresli(e.target.value), 200); };
+  strom.onclick = e => {
+    const b = e.target.closest("button[data-chci]");
+    if (b) zadost(b.dataset.chci, b.closest("li").querySelector(".misto-zadosti"), b);
+  };
+  kresli("");
+}
+
+async function zadost(id, misto, tlacitko) {
+  tlacitko.disabled = true;
+  const k = kniha(id);
+  misto.innerHTML = `<div class="zadost">
+    <p><b>Žádost o knihu ${esc(nazevKnihy(k))}</b></p>
+    <p class="small">Kniha se připraví za několik hodin (stáhne se z archivu a počítač v ní najde řádky a písaře).
+      ${id.startsWith("portafontium/") ? "U knih z Porta fontium přípravu spouští správce, může to trvat déle." : ""}
+      Mezitím si ji můžete prohlédnout v archivu; čím víc knihu znáte, tím líp se vám pak bude číst.</p>
+    <label>Vaše jméno (nepovinné)<input type="text" class="jmeno" autocomplete="name"></label>
+    <label style="display:block;margin-top:8px">E-mail, chcete-li zprávu, až bude kniha připravená (nepovinné)
+      <input type="email" class="email" autocomplete="email"></label>
+    <label class="zaskrt small"><input type="checkbox" class="souhlas"> Souhlasím, aby mi Index matrik poslal jednu zprávu
+      na tento e-mail; adresa se pak smaže.</label>
+    <div class="ts" style="margin:10px 0"></div>
+    <button class="poslat">Odeslat žádost</button> <button class="ghost zrusit">Zpět</button>
+    <div class="vysledek" aria-live="polite"></div></div>`;
+  misto.querySelector(".zrusit").onclick = () => { misto.innerHTML = ""; tlacitko.disabled = false; };
+  const v = misto.querySelector(".vysledek");
+  if (!odesilaniZapnute()) {
+    v.innerHTML = `<div class="zprava chyba">Odesílání žádostí ještě není zapnuté. Napište prosím správci indexu.</div>`;
+    misto.querySelector(".poslat").disabled = true;
+    return;
+  }
+  let ts;
+  try { ts = await overeni(misto.querySelector(".ts")); } catch (e) { v.innerHTML = `<div class="zprava chyba">${esc(e.message)}</div>`; return; }
+  misto.querySelector(".poslat").onclick = async e => {
+    const email = misto.querySelector(".email").value.trim();
+    if (email && !misto.querySelector(".souhlas").checked) {
+      v.innerHTML = `<div class="zprava chyba">Zaškrtněte prosím souhlas se zprávou na e-mail, nebo e-mail smažte.</div>`;
+      return;
+    }
+    if (!ts.token) { v.innerHTML = `<div class="zprava chyba">Počkejte prosím, až se dokončí ověření nahoře, a zkuste to znovu.</div>`; return; }
+    e.target.disabled = true;
+    v.innerHTML = "Odesílám…";
+    try {
+      const d = await odeslat("/zadost", { kniha: id, jmeno: misto.querySelector(".jmeno").value, email,
+        souhlas: misto.querySelector(".souhlas").checked, turnstile: ts.token });
+      pridejMoje({ typ: "zadost", kniha: id });
+      const text = d.stav === "uz-cte" ? "Tuto knihu už někdo čte nebo se připravuje. Podívejte se do kroku 2, jestli je v ní pro vás písař."
+        : d.stav === "ceka-na-spravce" ? "Žádost je přijatá; knihu připraví správce. Uvidíte ji v kroku 2."
+        : "Žádost je přijatá a kniha se připravuje. Za několik hodin ji najdete v kroku 2 (Číst připravenou knihu).";
+      v.innerHTML = `<div class="zprava ok">Děkujeme! ${text} Tuto stránku si můžete uložit do záložek; vaše kniha bude
+        i v rámečku „Moje knihy“ na úvodní stránce.</div>`;
+    } catch (err) {
+      e.target.disabled = false;
+      v.innerHTML = `<div class="zprava chyba">Žádost se nepodařilo odeslat: ${esc(err.message)}</div>`;
+    }
+  };
+}
+
+// --- krok 2: připravené knihy ------------------------------------------------------------------------------------------
+function cist(jen) {
+  const ruce = jen ? RUCE.filter(r => r.kniha === jen) : RUCE;
+  const knihy = [...new Set(ruce.map(r => r.kniha))];
+  app.innerHTML = `
+    <div class="panel"><h2>2. Číst připravenou knihu</h2>
+      <p>Každá kniha je rozdělená podle písařů, kteří ji psali. U každého písaře přepíšete 70 řádků: 50 se z nich počítač
+        učí, na 20 se pak ověří, jak dobře čte. Trvá to asi hodinu až dvě a nemusíte to stihnout najednou.</p>
+      ${jen ? `<p><a href="#cist">Ukázat všechny připravené knihy</a></p>` : ""}</div>
+    <div class="panel">${knihy.length ? knihy.map(id => {
+      const k = kniha(id);
+      return `<h3>${esc(nazevKnihy(k) || id)}</h3><p class="small muted">${esc(k ? k.nazev : "")}
+        ${k && k.url ? ` · <a href="${esc(k.url)}" target="_blank" rel="noopener">kniha v archivu ↗</a>` : ""}</p><ul>${
+        ruce.filter(r => r.kniha === id).map(r => `<li style="margin:8px 0">Písař ${esc(r.ruka)}: v knize ${num(r.radku)} řádků
+          (snímky ${esc(r.useky)}) <a class="tlacitko" href="#prepis/${esc(r.kniha)}/${esc(r.ruka)}">Číst</a></li>`).join("")}</ul>`;
+    }).join("") : `<p>Teď žádná kniha na čtenáře nečeká${jen ? " (tato kniha se možná ještě připravuje, nebo ji už někdo přepsal)" : ""}.
+      V kroku 1 si můžete o knihu požádat.</p><p><a href="#vybrat">Vybrat knihu</a></p>`}</div>`;
+}
+
+// --- formulář přepisu ------------------------------------------------------------------------------------------------
+const VZOR_CIL = "Trzebomyslyczkeho, a Dorothy Mž. geho. Kmotrowe";
+const pismena = s => s.toLowerCase().replace(/[^\p{L}]/gu, "");
+const cisty = s => String(s ?? "").replace(/[\t\r\n]+/g, " ").trim();
+
+async function prepis(id, ruka) {
+  const r = RUCE.find(x => x.kniha === id && x.ruka === ruka);
+  const k = kniha(id);
+  app.innerHTML = `<div class="panel">Načítám řádky…</div>`;
+  let F;
+  try {
+    if (!r) throw new Error("ruka nečeká na čtenáře");
+    F = await fetch(r.formular).then(x => { if (!x.ok) throw new Error(x.status); return x.json(); });
+  } catch {
+    app.innerHTML = `<div class="panel">Tohoto písaře teď přepsat nejde: už ho někdo přepsal, nebo ještě není připravený.
+      <a href="#cist">Zpět na připravené knihy</a></div>`;
+    return;
+  }
+  const KLIC = `cteni-prepis-${id}-${ruka}`;
+  const ulozeno = ulozene.cti(KLIC, {});
+  let predchozi = "";
+  const radkyHtml = F.radky.map((x, i) => {
+    const strana = `${x.snimek}${x.strana}`;
+    let hlava = "";
+    if (strana !== predchozi) {
+      const n = F.napovedy[strana];
+      hlava = `<h3>Snímek ${x.snimek}, ${x.strana === "L" ? "levá" : "pravá"} strana</h3>` + (n ? `<div class="napoveda"><b>Zápisy této strany,
+        které už někdo do indexu přečetl</b> (nápověda ke jménům; přepisujte podle obrázku):<br>${n.map(esc).join("<br>")}</div>` : "");
+      predchozi = strana;
+    }
+    const u = ulozeno[x.id] || {};
+    const navrh = x.navrh ? `<div class="navrh">Předvyplněno ze zápisu v indexu (${esc(x.odkud)}), jen přibližně: porovnejte
+      s obrázkem a opravte. <label class="zaskrt"><input type="checkbox" class="k" ${u.k ? "checked" : ""}> zkontrolováno</label></div>` : "";
+    return `${hlava}<div class="radek" data-i="${i}">
+      <div class="cislo">Řádek ${i + 1} ze ${F.radky.length}${x.ucel === "kontrola" ? " · kontrolní" : ""}</div>
+      <div class="obal"><img class="vyrez" src="${x.img}" alt="výřez řádku ${i + 1}" title="Kliknutím zvětšíte"></div>${navrh}
+      <input type="text" class="t" spellcheck="false" autocomplete="off" aria-label="přepis řádku ${i + 1}"
+        value="${esc(u.t ?? x.navrh ?? "")}" placeholder="přepis řádku">
+      <div class="volby"><label class="zaskrt"><input type="checkbox" class="n" ${u.n ? "checked" : ""}> nejisté</label>
+        <label class="zaskrt"><input type="checkbox" class="v" ${u.v ? "checked" : ""}> vyřadit (škrt, cizí text, špatný výřez)</label>
+        ${F.snimky[x.snimek] ? `<button class="ghost cela">Celá strana</button>` : ""}</div>
+      <input type="text" class="p" placeholder="poznámka (nepovinná), třeba proč je řádek nejistý" value="${esc(u.p || "")}">
+      <div class="snimek-misto"></div></div>`;
+  }).join("");
+  app.innerHTML = `
+    <div class="panel"><h2>${esc(nazevKnihy(k) || id)}, písař ${esc(ruka)}</h2>
+      <p class="small muted">${esc(k ? k.nazev : "")}${k && k.url ? ` · <a href="${esc(k.url)}" target="_blank" rel="noopener">celá kniha v archivu ↗</a>` : ""}</p>
+      <details open><summary><b>Jak přepisovat</b></summary><ul>
+        <li>Přepište každý řádek <b>doslova, jak je napsán</b>: stará ortografie (w, g za j, y, ss, cz, rz, au), velká a malá
+          písmena a interpunkce podle rukopisu.</li>
+        <li>Zkratky nerozvádějte a pište i s tečkou; dlouhé s pište jako „s“; dělicí znaménko na konci řádku vynechte.</li>
+        <li>V latině pište u/v, i/j a ij, æ a ę tak, jak jsou psané, a nadepsaná písmena do řádku (Stæ). Zkratkovou čárku
+          nebo vlnovku nad písmenem (Āna za Anna) vynechte, zkratku „et“ podobnou písmenu A nebo &amp; pište „et“.</li>
+        <li>Co nepřečtete jistě, označte <b>nejisté</b> a do poznámky napište proč. Řádek s přeškrtnutým nebo cizím textem
+          nebo špatně vyříznutý označte <b>vyřadit</b>.</li>
+        <li>Obrázek řádku zvětšíte kliknutím. Tlačítko <b>Celá strana</b> ukáže stranu, ze které řádek je, s řádkem
+          v červeném rámečku.</li>
+      </ul>
+      <div class="vzor"><b>Vzor</b> (z jiné knihy, do přepisu se neukládá)
+        <img src="vzor/spravne.png" alt="vzorový řádek">
+        <input type="text" value="ditie Dorotha, Bartholomiege Kossnarze, zewsy" readonly>
+        <div style="color:var(--ok)">✓ Správně: slova jsou přepsaná tak, jak je písař napsal.</div>
+        <img src="vzor/chyba.png" alt="vzorový řádek k opravě">
+        <input type="text" id="vzor" value="Třebomyslického, a Doroty manželky jeho. Kmotrové" spellcheck="false">
+        <div id="vzorZprava" style="color:var(--chyba)">✗ Tento řádek je převedený do dnešní češtiny. Přepisujte doslova: rz
+          místo ř, y místo i, g místo j, w místo v, zkratku „Mž.“ nerozvádějte. Zkuste ho opravit.</div></div>
+      </details></div>
+    <div class="postup" id="postup"></div>
+    <div class="panel">${radkyHtml}</div>
+    <div class="panel" id="odeslani"><h2>Odeslat přepis</h2>
+      <p>Až budete hotovi, napište své jméno, jak chcete být uvedeni v indexu, a přepis odešlete. Přepis se zveřejní pod
+        licencí CC BY 4.0 se jménem, které napíšete.</p>
+      <label>Jméno pro index (povinné)<input type="text" id="jmeno" autocomplete="name" value="${esc(ulozene.cti("cteni-jmeno", ""))}"></label>
+      <label style="display:block;margin-top:8px">E-mail, chcete-li zprávu, až bude kniha přečtená (nepovinné)
+        <input type="email" id="email" autocomplete="email"></label>
+      <label class="zaskrt small"><input type="checkbox" id="souhlas"> Souhlasím, aby mi Index matrik poslal jednu zprávu
+        na tento e-mail; adresa se pak smaže.</label>
+      <div id="ts" style="margin:10px 0"></div>
+      <button id="poslat">Odeslat přepis</button>
+      <button class="ghost" id="soubor">Uložit přepis do souboru</button>
+      <div id="vysledek" aria-live="polite"></div></div>`;
+
+  const radky = [...app.querySelectorAll(".radek")];
+  const stav = () => radky.map(el => {
+    const x = F.radky[+el.dataset.i], kk = el.querySelector(".k");
+    return { x, t: el.querySelector(".t").value, n: el.querySelector(".n").checked, v: el.querySelector(".v").checked,
+      p: el.querySelector(".p").value, k: !kk || kk.checked };
+  });
+  const platny = s => cisty(s.t) && !s.v && s.k;
+  const postup = () => {
+    const s = stav(), tr = s.filter(z => z.x.ucel === "trenink" && platny(z)).length,
+      ko = s.filter(z => z.x.ucel === "kontrola" && platny(z)).length;
+    const nT = F.radky.filter(x => x.ucel === "trenink").length, nK = F.radky.length - nT;
+    document.getElementById("postup").innerHTML = `<div class="small">Přepsáno ${tr + ko} z ${F.radky.length} řádků
+      (učení ${tr} z ${nT}, kontrola ${ko} z ${nK}) <span id="ulozeno" class="muted"></span></div>
+      <div class="pruh"><div style="width:${Math.round(100 * (tr + ko) / F.radky.length)}%"></div></div>`;
+    return { tr, ko };
+  };
+  const uloz = () => {
+    const o = {};
+    for (const s of stav()) o[s.x.id] = { t: s.t, n: s.n, v: s.v, p: s.p, k: s.k };
+    const ok = ulozene.pis(KLIC, o);
+    postup();
+    document.getElementById("ulozeno").textContent = ok ? "· uloženo v tomto prohlížeči" : "· prohlížeč neukládá, nezavírejte stránku";
+  };
+  app.addEventListener("input", e => {
+    if (e.target.id === "vzor") {
+      const z = document.getElementById("vzorZprava");
+      const ok = pismena(e.target.value) === pismena(VZOR_CIL);
+      z.style.color = ok ? "var(--ok)" : "var(--chyba)";
+      z.textContent = ok ? "✓ Správně, takhle se přepisuje." : "✗ Ještě ne: přepisujte doslova, jak je napsáno (rz, y, g, w, zkratka Mž.).";
+      return;
+    }
+    const el = e.target.closest(".radek");
+    if (!el) return;
+    // oprava předvyplněného textu je zároveň jeho kontrola
+    if (e.target.classList.contains("t") && el.querySelector(".k")) el.querySelector(".k").checked = true;
+    uloz();
+  });
+  app.addEventListener("change", e => { if (e.target.closest(".radek")) uloz(); });
+  app.addEventListener("click", e => {
+    if (e.target.classList.contains("vyrez")) { e.target.classList.toggle("velky"); return; }
+    if (!e.target.classList.contains("cela")) return;
+    celaStrana(e.target);
+  });
+  // zmenšené celé snímky jsou ve vedlejším souboru, načtou se až při prvním kliknutí na „Celá strana“
+  let snimky = null;
+  async function celaStrana(tlacitko) {
+    const el = tlacitko.closest(".radek"), misto = el.querySelector(".snimek-misto"), x = F.radky[+el.dataset.i];
+    if (misto.innerHTML) { misto.innerHTML = ""; tlacitko.textContent = "Celá strana"; return; }
+    if (!snimky) {
+      tlacitko.textContent = "Načítám…";
+      try { snimky = await fetch(r.formular.replace(/-formular\.json$/, "-snimky.json")).then(o => o.json()); }
+      catch { tlacitko.textContent = "Celá strana"; misto.innerHTML = `<p class="small muted">Stranu se nepodařilo načíst.</p>`; return; }
+    }
+    const s = F.snimky[x.snimek], m = s.meritko, [x0, y0, x1, y1] = x.ram;
+    misto.innerHTML = `<div class="snimek"><img src="${snimky[x.snimek]}" alt="celý snímek ${x.snimek}">
+      <div class="ram" style="left:${x0 * m}px;top:${y0 * m}px;width:${(x1 - x0) * m}px;height:${(y1 - y0) * m}px"></div></div>`;
+    const img = misto.querySelector("img"), ram = misto.querySelector(".ram");
+    // obrázek je zmenšený na šířku stránky: rámeček se přepočítá podle skutečné velikosti
+    const umisti = () => { const f = img.clientWidth / img.naturalWidth * m;
+      Object.assign(ram.style, { left: `${x0 * f}px`, top: `${y0 * f}px`, width: `${(x1 - x0) * f}px`, height: `${(y1 - y0) * f}px` }); };
+    img.complete ? umisti() : img.onload = umisti;
+    tlacitko.textContent = "Skrýt stranu";
+  }
+  postup();
+
+  const tsv = () => ["radek\tucel\ttext\tjistota\tvyradit\tpoznamka"].concat(stav().map(s =>
+    [s.x.id, s.x.ucel, cisty(s.t), s.n ? "nejistá" : (cisty(s.t) ? "jistá" : ""), s.v ? "ano" : "",
+     s.k ? cisty(s.p) : ["návrh: " + s.x.odkud, cisty(s.p)].filter(Boolean).join("; ")].join("\t"))).join("\n") + "\n";
+  const chyby = () => {
+    const out = [];
+    for (const [i, s] of stav().entries()) {
+      const t = cisty(s.t);
+      if (/[|\\]/.test(t)) out.push(`řádek ${i + 1}: znaky | a \\ do přepisu nepatří`);
+      if (t.startsWith('"') || cisty(s.p).startsWith('"')) out.push(`řádek ${i + 1}: uvozovku " na začátek nepište (použijte „)`);
+      if (t.length > 400 || cisty(s.p).length > 300) out.push(`řádek ${i + 1}: text je příliš dlouhý`);
+    }
+    const { tr, ko } = postup();
+    if (tr < 20) out.push(`přepsaných řádků na učení je ${tr}, potřeba je aspoň 20 (lépe všech 50)`);
+    if (ko < 10) out.push(`přepsaných kontrolních řádků je ${ko}, potřeba je aspoň 10 (lépe všech 20)`);
+    return out;
+  };
+  const vysl = document.getElementById("vysledek");
+  document.getElementById("soubor").onclick = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([tsv()], { type: "text/tab-separated-values" }));
+    a.download = "prepis.tsv"; a.click();
+  };
+  if (!odesilaniZapnute()) {
+    vysl.innerHTML = `<div class="zprava chyba">Odesílání ještě není zapnuté. Přepis se vám zatím ukládá v prohlížeči;
+      můžete ho také uložit do souboru a poslat správci.</div>`;
+    document.getElementById("poslat").disabled = true;
+    return;
+  }
+  let ts = { token: "" };
+  overeni(document.getElementById("ts")).then(x => { ts = x; }).catch(e => {
+    vysl.innerHTML = `<div class="zprava chyba">${esc(e.message)}</div>`; });
+  document.getElementById("poslat").onclick = async e => {
+    const jm = document.getElementById("jmeno").value.trim(), email = document.getElementById("email").value.trim();
+    const ch = chyby();
+    if (!jm) ch.unshift("napište prosím své jméno, jak chcete být uvedeni v indexu");
+    if (email && !document.getElementById("souhlas").checked) ch.unshift("zaškrtněte souhlas se zprávou na e-mail, nebo e-mail smažte");
+    if (!ts.token) ch.push("počkejte prosím, až se dokončí ověření nad tlačítkem");
+    if (ch.length) {
+      vysl.innerHTML = `<div class="zprava chyba">Ještě než přepis odešlete:<ul>${ch.map(c => `<li>${esc(c)}</li>`).join("")}</ul></div>`;
+      return;
+    }
+    e.target.disabled = true;
+    vysl.innerHTML = "Odesílám…";
+    try {
+      await odeslat("/prepis", { kniha: id, ruka, issue: r.issue, jmeno: jm, email, souhlas: document.getElementById("souhlas").checked,
+        prepis: tsv(), turnstile: ts.token });
+      ulozene.pis("cteni-jmeno", jm);
+      pridejMoje({ typ: "prepis", kniha: id, ruka });
+      vysl.innerHTML = `<div class="zprava ok">Děkujeme! Přepis je odeslaný. Do pár minut ho převezme index; počítač se z něj pak
+        naučí číst zbytek knihy. Jak to dopadlo, uvidíte v rámečku „Moje knihy“ na <a href="#">úvodní stránce</a>${email ? " a přijde vám e-mail" : ""}.</div>`;
+    } catch (err) {
+      e.target.disabled = false;
+      vysl.innerHTML = `<div class="zprava chyba">Přepis se nepodařilo odeslat: ${esc(err.message)}. Nic se neztratilo, přepis
+        je uložený v prohlížeči; zkuste to prosím později.</div>`;
+    }
+  };
+}
+
+// --- výsledek -------------------------------------------------------------------------------------------------------
+function rozdil(a, b) {
+  // znaky čtení b, které se liší od přepisu a (zarovnání podle Levenshteinovy vzdálenosti)
+  const n = a.length, m = b.length, d = Array.from({ length: n + 1 }, (_, i) => [i, ...Array(m).fill(0)]);
+  for (let j = 1; j <= m; j++) d[0][j] = j;
+  for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  const jine = new Set();
+  for (let i = n, j = m; j > 0;) {
+    if (i > 0 && d[i][j] === d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)) { if (a[i - 1] !== b[j - 1]) jine.add(j - 1); i--; j--; }
+    else if (d[i][j] === d[i][j - 1] + 1) { jine.add(j - 1); j--; }
+    else i--;
+  }
+  return [...b].map((c, j) => jine.has(j) ? `<mark>${esc(c)}</mark>` : esc(c)).join("");
+}
+
+async function vysledek(id, ruka) {
+  const v = VYSLEDKY.find(x => x.kniha === id && x.ruka === ruka), k = kniha(id);
+  const titul = `<h2>${esc(nazevKnihy(k) || id)}, písař ${esc(ruka)}</h2>`;
+  if (!v) {
+    app.innerHTML = `<div class="panel">${titul}<p>Přepis zatím index nepřevzal; obvykle to trvá pár minut, výjimečně déle.
+      Zkuste to prosím později.</p><p><a href="#">Úvodní stránka</a></p></div>`;
+    return;
+  }
+  const hotovo = ["zapsáno", "bez tréninku", "nevede"].includes(v.stav);
+  const p = v.presnost || {};
+  let text;
+  if (!hotovo) text = `<p>Děkujeme! Váš přepis (${num(v.trenink)} řádků na učení, ${num(v.kontrola)} kontrolních) je v indexu.
+    Teď čeká, až správce spustí učení počítače; to trvá jednu až tři hodiny. Pak se tu ukáže, jak počítač čte.</p>`;
+  else if (v.stav === "nevede") text = `<p>Děkujeme! Počítač se z vašeho přepisu učil, ale tohoto písaře čte pořád hůř
+    nebo stejně jako jiné nástroje, proto jeho čtení do indexu nedáváme. Váš přepis v indexu zůstává a poslouží, až bude
+    lepší výchozí model.</p>`;
+  else text = `<p>Děkujeme! Z vašeho přepisu se počítač naučil číst tohoto písaře a přečetl jeho úseky
+    knihy.${v.zverejneno ? "" : " Výsledek teď kontroluje správce indexu; na webu bude, až ho schválí."}</p>`;
+  app.innerHTML = `<div class="panel">${titul}${text}
+    ${hotovo && v.stav !== "bez tréninku" ? `<div class="cisla">
+      <div><b>${pct(p.model)}</b>znaků přečte správně počítač naučený na vašem přepisu</div>
+      <div><b>${pct(p.start)}</b>znaků přečetl předtím, bez vašeho přepisu</div>
+      ${p.tz ? `<div><b>${pct(p.tz)}</b>znaků přečte jiný nástroj (TužkaOCR)</div>` : ""}</div>
+      <p class="small muted">Měřeno na ${num(v.radku || v.kontrola)} kontrolních řádcích, které počítač při učení neviděl.</p>` : ""}
+    ${v.zverejneno && v.cteni ? `<p><a class="tlacitko" href="./#kniha/${esc(id)}/ocr?cteni=${encodeURIComponent(v.cteni)}">Prohlédnout celý
+      přečtený text knihy</a></p><p class="small">V textu knihy jde hledat jména, i přibližně: stroj se v jednotlivých písmenech
+      ještě plete.</p>` : ""}</div><div id="kontrolni"></div>`;
+  if (!hotovo || !v.kontrolni) return;
+  try {
+    const K = await fetch(v.kontrolni).then(x => x.json());
+    document.getElementById("kontrolni").innerHTML = `<div class="panel"><h2>Jak čte kontrolní řádky</h2>
+      <p class="small">Vaše čtení a čtení počítače pod sebou; <mark class="rozdil">zvýrazněné</mark> znaky počítač přečetl jinak než vy.</p>
+      ${K.radky.map(x => `<div class="radek"><img class="vyrez" src="${x.img}" alt="kontrolní řádek"><div class="srovnani">
+        <div class="r"><span>vaše čtení</span><span>${esc(x.prepis)}</span></div>
+        <div class="r"><span>počítač po učení</span><span>${rozdil(x.prepis, x.model)}</span></div>
+        <div class="r"><span>počítač předtím</span><span>${rozdil(x.prepis, x.start)}</span></div></div></div>`).join("")}</div>`;
+  } catch { /* bez kontrolních řádků zůstane jen souhrn */ }
+}
+
+// --- směrování -------------------------------------------------------------------------------------------------------
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  window.scrollTo(0, 0);
+  const casti = h.split("/");
+  if (h === "vybrat") return vybrat();
+  if (h === "cist") return cist();
+  if (casti[0] === "cist" && casti.length === 3) return cist(casti.slice(1).join("/"));
+  if (casti[0] === "prepis" && casti.length === 4) return prepis(casti.slice(1, 3).join("/"), casti[3]);
+  if (casti[0] === "vysledek" && casti.length === 4) return vysledek(casti.slice(1, 3).join("/"), casti[3]);
+  uvod();
+}
+
+(async () => {
+  try {
+    [KNIHY, RUCE, VYSLEDKY, CONFIG] = await Promise.all(["cteni-knihy", "cteni-ruce", "cteni-vysledky", "cteni-config"]
+      .map(n => fetch(`data/${n}.json`).then(r => r.json())));
+    window.onhashchange = route;
+    route();
+  } catch (e) {
+    app.innerHTML = `<div class="panel">Stránku se nepodařilo načíst (${esc(e.message)}). Zkuste ji prosím obnovit.</div>`;
+  }
+})();
+</script>
+</body>
+</html>

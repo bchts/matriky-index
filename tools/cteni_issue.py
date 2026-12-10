@@ -17,9 +17,15 @@ a jméno očištěné na písmena. Spouštět s python -I.
     priprava <pracovní složka> <stav.json> <výstup> --kniha K --issue N --run R --repo R
     prepis <komentář.json> <pracovní složka> <stav.json> <výstup> --kniha K --issue N --repo R
     plan <stav.json> <výstup>                         ruce k tréninku a ke čtení startovním modelem
-    trenuj <stav.json> <ruka> <pracovní složka> <výstup> --kniha K [--bez-treninku]
+    trenuj <stav.json> <ruka> <pracovní složka> <výstup> --kniha K [--bez-treninku] [--komentar <komentář.json>]
     vysledky <stav.json> <složka vysledek-*.json> <výstup> --issue N --run R --repo R
     pr <stav.json> <výstup> --issue N --repo R        název a popis pull requestu
+    formular <pracovní složka> <ruka> <výstup.json> --kniha K    podklady formuláře na webu (výřezy, snímky)
+    kontrola <pracovní složka> <ruka> <výstup.json> --kniha K    kontrolní řádky po tréninku pro stránku výsledku
+    web <_site> --repo R [--vydani <složka>]          cist.html a data cesty 3 pro web indexu
+
+Přepis přijde jako příloha komentáře (.tsv, .txt, .zip), nebo vložený do komentáře jako blok ```tsv: tak ho posílá
+formulář na webu přes prostředníka (tools/cteni_relay/), protože čtenář z webu nemá účet na GitHubu.
 """
 import argparse
 import base64
@@ -121,6 +127,11 @@ def asset(kniha, nazev):
 
 def asset_url(repo, kniha, nazev):
     return f"https://github.com/{repo}/releases/download/{VYDANI}/{asset(kniha, nazev)}"
+
+
+def web_url(repo):
+    vlastnik, nazev = repo.split("/", 1)
+    return f"https://{vlastnik.lower()}.github.io/{nazev}/"
 
 
 def navod(repo):
@@ -456,12 +467,16 @@ def cmd_priprava(a):
     pis(a.stav, json.dumps(stav, ensure_ascii=False, indent=1))
     out = Path(a.vystup)
     out.mkdir(parents=True, exist_ok=True)
+    hleda = [r for r, i in ruce.items() if i["ladit"] and i.get("doporuceni") != "bez tréninku"
+             and not i.get("prepis") and not i.get("vysledek")]
+    if a.formulare:
+        for r in hleda:
+            for cil in formular(prace, r, kniha, out / asset(kniha, f"{r}-formular.json")):
+                assets.append((cil, cil.name))
     with open(out / "assets.tsv", "w", encoding="utf-8", newline="") as f:
         for src, jmeno in assets:
             f.write(f"{src}\t{jmeno}\n")
 
-    hleda = [r for r, i in ruce.items() if i["ladit"] and i.get("doporuceni") != "bez tréninku"
-             and not i.get("prepis") and not i.get("vysledek")]
     bez = [r for r, i in ruce.items() if i["ladit"] and i.get("doporuceni") == "bez tréninku"]
     malo = [r for r, i in ruce.items() if not i["ladit"]]
     t = [f"Kniha `{kniha}` je připravená ([běh]({run_url(a.repo, a.run)})). Hranice písařů ukazuje "
@@ -469,19 +484,19 @@ def cmd_priprava(a):
          "| ruka | úseky (snímky) | řádků | shoda startovního modelu s TužkouOCR | co dál |", "|---|---|---|---|---|"]
     for r, i in ruce.items():
         if r in hleda:
-            dal = f"**hledá čtenáře:** [prepis.html]({asset_url(a.repo, kniha, r + '-prepis.html')})"
+            dal = (f"**hledá čtenáře:** [číst na webu]({web_url(a.repo)}cist.html#prepis/{kniha}/{r}) · "
+                   f"[prepis.html]({asset_url(a.repo, kniha, r + '-prepis.html')})")
         else:
             dal = stav_ruky(r, i)
         t.append(f"| {r} | {i['useky']} | {cislo(i['radku'])} | "
                  f"{procenta(i.get('shoda')) + ' %' if 'shoda' in i else '–'} | {dal} |")
     t.append("")
     if hleda:
-        t += ["**Čtenáři:** stáhněte `prepis.html` ruky, kterou chcete přepsat, a otevřete ho v prohlížeči (nic se "
-              "neinstaluje). Přepíšete 50 řádků na trénink a 20 na kontrolu podle "
-              f"[návodu]({navod(a.repo)}). Hotový přepis uložte tlačítkem "
-              "„Uložit prepis.tsv“ a soubor přetáhněte do nového komentáře v tomto issue (jde i zip). Na samostatný "
-              "řádek komentáře napište, jak chcete být uvedeni v indexu, např. `Jméno: Jan Novák`; bez toho se "
-              "uvede vaše jméno účtu na GitHubu. Přepis se uloží do indexu hned.", ""]
+        t += [f"**Čtenáři:** otevřete „číst na webu“ u ruky, kterou chcete přepsat ([přepis řádků]({web_url(a.repo)}"
+              "cist.html#cist)); řádky přepíšete přímo na stránce a odešlete, účet není potřeba. Přepíšete 50 řádků "
+              f"na trénink a 20 na kontrolu podle [návodu]({navod(a.repo)}). Kdo má účet na GitHubu, může místo toho "
+              "stáhnout `prepis.html`, uložit přepis tlačítkem „Uložit prepis.tsv“ a soubor přetáhnout do nového "
+              "komentáře v tomto issue s řádkem `Jméno: Jan Novák`. Přepis se uloží do indexu hned.", ""]
     if bez:
         t += [f"Ruce {', '.join(bez)} čte startovní model shodně s TužkouOCR; přečte je bez přepisu trénink.", ""]
     if malo:
@@ -650,6 +665,16 @@ def jmeno_z_komentare(telo, login):
     return login if re.match(r"^[A-Za-z0-9-]{1,39}$", login) else "neznámý čtenář"
 
 
+VLOZENY_ZNACKA = "<!-- cteni-prepis-web -->"
+VLOZENY = re.compile(r"^```tsv[ \t]*\r?\n(.*?)\r?\n```[ \t]*$", re.S | re.M)
+
+
+def prepis_v_textu(telo):
+    """Přepis vložený do komentáře jako blok ```tsv (z formuláře na webu přes prostředníka, nebo vložený ručně)."""
+    m = VLOZENY.search(telo or "")
+    return (m.group(1) + "\n").encode("utf-8") if m else None
+
+
 def sablony_prace(prace):
     return {f.parent.name: sablona(prace, f.parent.name) for f in sorted(Path(prace).glob("ruce/*/prepis.tsv"))
             if RUKA.match(f.parent.name)}
@@ -667,6 +692,9 @@ def cmd_prepis(a):
     else:
         prilohy = [(urllib.parse.unquote(u.rsplit("/", 1)[-1]), u) for u in dict.fromkeys(PRILOHA.findall(telo))
                    if urllib.parse.unquote(u).lower().endswith(PRIPONY)][:MAX_PRILOH]
+        vlozeny = prepis_v_textu(telo)
+        if vlozeny is not None:
+            prilohy.append(("prepis.tsv", vlozeny))
     if not prilohy:
         vystup(prijato="", odpovedet="0")
         return 0
@@ -682,7 +710,8 @@ def cmd_prepis(a):
         nazev = md(jmeno_prilohy)
         url = zdroj if isinstance(zdroj, str) else ""
         try:
-            data = zdroj.read_bytes() if isinstance(zdroj, Path) else stahni(zdroj)
+            data = zdroj if isinstance(zdroj, bytes) else zdroj.read_bytes() if isinstance(zdroj, Path) \
+                else stahni(zdroj)
             sha = hashlib.sha256(data).hexdigest()
             for jm, obsah in soubory_prepisu(jmeno_prilohy, data):
                 ruka, zaznamy, pocty, chyby = rozeber_prepis(obsah, sablony)
@@ -699,6 +728,7 @@ def cmd_prepis(a):
                 from prepisy import uloz
                 (radku, stejnych), _ = uloz(prace, ruka, kniha, prepsal)
                 info["prepis"] = {"url": url, "sha256": sha, "soubor": jm, "prepsal": jmeno,
+                                  "zdroj": "komentar" if isinstance(zdroj, bytes) else "priloha",
                                   "datum": datum, "komentar": komentar.get("id"), "autor": login, **pocty}
                 prijate.append(ruka)
                 navrhy = (f"; {pocty['navrhu']} předvyplněných řádků bez zaškrtnutého „zkontrolováno“ se do "
@@ -713,6 +743,8 @@ def cmd_prepis(a):
         except (OSError, ValueError) as e:
             zpravy.append(f"Přílohu `{nazev}` se nepodařilo stáhnout ({type(e).__name__}); zkuste ji prosím "
                           "přiložit znovu.")
+    if VLOZENY_ZNACKA in telo:
+        zpravy = [z.replace("Přílohu `prepis.tsv` jsem", "Přepis z formuláře na webu jsem") for z in zpravy]
     if not zpravy:
         vystup(prijato="", odpovedet="0")
         return 0
@@ -748,10 +780,19 @@ def cmd_plan(a):
     return 0
 
 
-def obnov_prepis(stav, ruka, prace, soubor=None):
-    """Přepis ruky z přílohy, kterou workflow převzal: stáhne ji znovu, ověří otisk a znovu ji zkontroluje."""
+def obnov_prepis(stav, ruka, prace, soubor=None, komentar=None):
+    """Přepis ruky, který workflow převzal: příloha se stáhne znovu, vložený přepis se vezme z komentáře (JSON
+    z API); otisk musí sedět a přepis se znovu zkontroluje."""
     p = stav["ruce"][ruka]["prepis"]
-    data = Path(soubor).read_bytes() if soubor else stahni(p["url"])
+    if soubor:
+        data = Path(soubor).read_bytes()
+    elif p.get("zdroj") == "komentar":
+        k = cti_json(komentar, {}) if komentar else {}
+        if k.get("id") != p.get("komentar"):
+            raise Chyba("chybí komentář s přepisem")
+        data = prepis_v_textu(k.get("body")) or b""
+    else:
+        data = stahni(p["url"])
     if hashlib.sha256(data).hexdigest() != p["sha256"]:
         raise Chyba("příloha se od převzetí změnila")
     sablony = sablony_prace(prace)
@@ -773,7 +814,7 @@ def cmd_trenuj(a):
         cmd = [py, str(INDEX / "tools/ocr/ocr.py"), "dokonci", kniha, ruka, "--bez-treninku", "--procesu", "2"]
     else:
         try:
-            prepsal = obnov_prepis(stav, ruka, prace, a.soubor)
+            prepsal = obnov_prepis(stav, ruka, prace, a.soubor, a.komentar)
         except (Chyba, OSError, KeyError) as e:
             vysl.update(stav="chyba", duvod=f"přepis nejde obnovit: {e}")
             pis(out / f"vysledek-{ruka}.json", json.dumps(vysl, ensure_ascii=False))
@@ -835,6 +876,244 @@ def cmd_vysledky(a):
                  "podobnou ruku.")
     pis(Path(a.vystup) / "komentar.md", "\n".join(t) + "\n")
     vystup(zmena="1" if zmena else "0")
+    return 0
+
+
+# --- web --------------------------------------------------------------------------------------------------------
+
+def jpeg_data(cesta, sirka=None, kvalita=85):
+    """Obrázek jako data:image/jpeg;base64 (zmenšený na šířku), pro formulář a výsledek na webu."""
+    from PIL import Image
+    im = Image.open(cesta).convert("L")
+    if sirka and im.width > sirka:
+        im = im.resize((sirka, round(im.height * sirka / im.width)), Image.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=kvalita)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode(), im.width
+
+
+def cmd_formular(a):
+    formular(Path(a.prace), ruka_ok(a.ruka), kniha_ok(a.kniha), a.vystup)
+    return 0
+
+
+def snimky_formulare(vystup):
+    return Path(str(vystup).removesuffix("-formular.json") + "-snimky.json")
+
+
+def formular(prace, ruka, kniha, vystup):
+    """Podklady formuláře ruky pro web (cist.html): řádky šablony s výřezy, návrhy ze zápisů v indexu, nápovědy
+    jmen a polohy řádků; zmenšené celé snímky, ze kterých řádky jsou, jdou do vedlejšího <…>-snimky.json, který
+    stránka načte, až je čtenář chce vidět. Vrací zapsané soubory."""
+    from navrhy import strana_zapisu
+    radky, sirky = {}, {}
+    for f in sorted(prace.glob("radky/*/radky.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        for r in d["radky"]:
+            radky[r["id"]] = r
+            sirky[r["snimek"]] = d["w"]
+    out = {"kniha": kniha, "ruka": ruka, "radky": [], "snimky": {}, "napovedy": {}}
+    for z in tsv(prace / "ruce" / ruka / "prepis.tsv"):
+        r = radky[z["radek"]]
+        pozn = z.get("poznamka") or ""
+        img, _ = jpeg_data(prace / "radky" / z["radek"][:4] / f"{z['radek']}.png", kvalita=75)
+        out["radky"].append({
+            "id": z["radek"], "ucel": z["ucel"], "snimek": r["snimek"], "strana": r["strana"], "img": img,
+            "ram": [r["x0"], r["top"], r["x1"], r["bottom"]],
+            "navrh": (z.get("text") or "") if pozn.startswith("návrh:") else "",
+            "odkud": pozn[len("návrh:"):].strip() if pozn.startswith("návrh:") else ""})
+    sken = {cislo: p for p in (prace / "skeny").glob("*.jpg") if (cislo := _cislo_skenu(p.stem)) is not None}
+    obrazky = {}
+    for sn in sorted({r["snimek"] for r in out["radky"]}):
+        if sn in sken:
+            obrazky[str(sn)], sirka = jpeg_data(sken[sn], 1400, 65)
+            out["snimky"][str(sn)] = {"meritko": round(sirka / sirky[sn], 5)}
+    p = prace / "ruce" / ruka / "napovedy.tsv"
+    if p.exists():
+        for z in tsv(p):
+            s = strana_zapisu(z.get("snimek") or "")
+            if s:
+                out["napovedy"].setdefault(f"{s[0]}{s[1]}", []).append(f"{z.get('datum', '')} {z.get('osoby', '')}".strip())
+    pis(vystup, json.dumps(out, ensure_ascii=False, separators=(",", ":")))
+    pis(snimky_formulare(vystup), json.dumps(obrazky, separators=(",", ":")))
+    print(f"formulář ruky {ruka}: {len(out['radky'])} řádků, {Path(vystup).stat().st_size // 1024} kB; "
+          f"{len(obrazky)} snímků, {snimky_formulare(vystup).stat().st_size // 1024} kB")
+    return [Path(vystup), snimky_formulare(vystup)]
+
+
+def _cislo_skenu(stem):
+    m = re.search(r"(\d{4})(?:-[a-z]+)?$", stem)
+    return int(m.group(1)) if m else None
+
+
+def cmd_kontrola(a):
+    """Kontrolní řádky ruky po tréninku pro stránku výsledku: výřez, přepis čtenáře a čtení doladěného modelu,
+    startovního modelu a TužkyOCR."""
+    prace, ruka, kniha = Path(a.prace), ruka_ok(a.ruka), kniha_ok(a.kniha)
+    d = prace / "ruce" / ruka / "kontrola"
+    out = {"kniha": kniha, "ruka": ruka, "presnost": (cti_json(prace / "ruce" / ruka / "presnost.json", {}) or {}),
+           "radky": []}
+
+    def cti(p):
+        return p.read_text(encoding="utf-8").strip() if p.exists() else ""
+    for png in sorted(d.glob("*.png")):
+        rid = png.stem
+        img, _ = jpeg_data(png)
+        out["radky"].append({"id": rid, "img": img, "prepis": cti(d / f"{rid}.gt.txt"),
+                             "model": cti(d / f"{rid}.model.txt"), "start": cti(d / f"{rid}.start.txt"),
+                             "tuzka": cti(prace / "radky" / rid[:4] / f"{rid}.tz.txt")})
+    pis(a.vystup, json.dumps(out, ensure_ascii=False, separators=(",", ":")))
+    print(f"kontrolní řádky ruky {ruka}: {len(out['radky'])}")
+    return 0
+
+
+# Kraje podle okresů (strom knih na webu); okresy jsou jména z RÚIAN jako v ciselniky/.
+KRAJE = {
+    "Hlavní město Praha": ["území Hlavního města Prahy"],
+    "Středočeský": ["Benešov", "Beroun", "Kladno", "Kolín", "Kutná Hora", "Mělník", "Mladá Boleslav", "Nymburk",
+                    "Praha-východ", "Praha-západ", "Příbram", "Rakovník"],
+    "Jihočeský": ["České Budějovice", "Český Krumlov", "Jindřichův Hradec", "Písek", "Prachatice", "Strakonice",
+                  "Tábor"],
+    "Plzeňský": ["Domažlice", "Klatovy", "Plzeň-jih", "Plzeň-město", "Plzeň-sever", "Rokycany", "Tachov"],
+    "Karlovarský": ["Cheb", "Karlovy Vary", "Sokolov"],
+    "Ústecký": ["Děčín", "Chomutov", "Litoměřice", "Louny", "Most", "Teplice", "Ústí nad Labem"],
+    "Liberecký": ["Česká Lípa", "Jablonec nad Nisou", "Liberec", "Semily"],
+    "Královéhradecký": ["Hradec Králové", "Jičín", "Náchod", "Rychnov nad Kněžnou", "Trutnov"],
+    "Pardubický": ["Chrudim", "Pardubice", "Svitavy", "Ústí nad Orlicí"],
+    "Vysočina": ["Havlíčkův Brod", "Jihlava", "Pelhřimov", "Třebíč", "Žďár nad Sázavou"],
+    "Jihomoravský": ["Blansko", "Brno-město", "Brno-venkov", "Břeclav", "Hodonín", "Vyškov", "Znojmo"],
+    "Olomoucký": ["Jeseník", "Olomouc", "Prostějov", "Přerov", "Šumperk"],
+    "Zlínský": ["Kroměříž", "Uherské Hradiště", "Vsetín", "Zlín"],
+    "Moravskoslezský": ["Bruntál", "Frýdek-Místek", "Karviná", "Nový Jičín", "Opava", "Ostrava-město"],
+}
+KRAJ_OKRESU = {o: k for k, okresy in KRAJE.items() for o in okresy}
+
+
+def knihy_ke_cteni():
+    """Matriky z Porta fontium a VČA starší než 100 let pro strom na webu: kraj, okres a fara podle tools/web.py."""
+    import yaml
+    import web
+    fary, ruian = web.nacti_fary(), web.nacti_ruian()
+    out = []
+    for archiv in ARCHIVY:
+        for p in sorted((KNIHY / archiv).glob("*/kniha.yaml")):
+            d = p.parent
+            meta = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+            if str(meta.get("druh") or "matrika") != "matrika" or prilis_mlada(f"{archiv}/{d.name}"):
+                continue
+            _, jmeno = web.fara_knihy(archiv, d, meta)
+            okres = ""
+            if jmeno and web.klic_fary(jmeno) in fary:
+                okres = fary[web.klic_fary(jmeno)][0]
+            elif jmeno and len(ruian.get(web.klic_obce(jmeno), ())) == 1:
+                okres = next(iter(ruian[web.klic_obce(jmeno)]))
+            ocr = meta.get("ocr") or []
+            dolad = any(str(o.get("soubor", "")).startswith("ocr-pp6") for o in (ocr if isinstance(ocr, list) else [ocr])
+                        if isinstance(o, dict))
+            out.append({"id": f"{archiv}/{d.name}", "nazev": str(meta.get("nazev") or d.name), "fara": jmeno or "",
+                        "okres": okres, "kraj": KRAJ_OKRESU.get(okres, ""), "roky": str(meta.get("roky") or ""),
+                        "obsah": str(meta.get("obsah") or "")[:400], "url": str(meta.get("url") or ""),
+                        "precteno": dolad})
+    return out
+
+
+def gh_api(cesta, token):
+    req = urllib.request.Request(f"https://api.github.com/{cesta}", headers={
+        "Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json", "User-Agent": "matriky-index"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.load(r)
+
+
+def stavy_z_githubu(repo, token):
+    """[{issue, title, state, labels, stav}] issues se štítkem „čtu“ a jejich stav z komentáře workflow."""
+    out = []
+    for strana in range(1, 20):
+        issues = gh_api(f"repos/{repo}/issues?labels=%C4%8Dtu&state=all&per_page=100&page={strana}", token)
+        for i in issues:
+            if i.get("pull_request"):
+                continue
+            stav = {}
+            if i.get("comments"):
+                kom = []
+                for s in range(1, 20):
+                    dalsi = gh_api(f"repos/{repo}/issues/{i['number']}/comments?per_page=100&page={s}", token)
+                    kom += dalsi
+                    if len(dalsi) < 100:
+                        break
+                stav, _ = stav_z_komentaru(kom)
+            out.append({"issue": i["number"], "title": i.get("title") or "", "state": i.get("state"),
+                        "labels": [x["name"] for x in i.get("labels") or []], "stav": stav})
+        if len(issues) < 100:
+            break
+    return out
+
+
+def cmd_web(a):
+    """Data a stránka cesty 3 pro web indexu (GitHub Pages): cist.html, strom knih se stavem čtení, ruce hledající
+    čtenáře, výsledky, podklady formulářů a kontrolní řádky z vydání podkladů, adresa prostředníka."""
+    site = Path(a.site)
+    (site / "data").mkdir(parents=True, exist_ok=True)
+    if a.issues:
+        issues = cti_json(a.issues, [])
+    elif os.environ.get("GH_TOKEN"):
+        issues = stavy_z_githubu(a.repo, os.environ["GH_TOKEN"])
+    else:
+        issues = []
+    vydani = Path(a.vydani) if a.vydani else None
+    knihy = knihy_ke_cteni()
+    podle_id = {k["id"]: k for k in knihy}
+    ruce, vysledky = [], []
+    for i in issues:
+        stav = i.get("stav") or {}
+        kniha = stav.get("kniha") or next((m for m in re.findall(r"[a-z]+/[a-z0-9-]+", i.get("title") or "")
+                                           if m in podle_id), None)
+        if not kniha or kniha not in podle_id:
+            continue
+        k = podle_id[kniha]
+        if i.get("state") == "open":
+            if stav.get("priprava"):
+                k["stav"] = "pripraveno"
+            elif "připravit" in i.get("labels", []):
+                k["stav"] = "pripravuje"
+            else:
+                k["stav"] = "ceka"
+            k["issue"] = i["issue"]
+        for r, info in sorted((stav.get("ruce") or {}).items()):
+            if not RUKA.match(r):
+                continue
+            formular = asset(kniha, f"{r}-formular.json")
+            if (i.get("state") == "open" and info.get("ladit") and info.get("doporuceni") != "bez tréninku"
+                    and not info.get("prepis") and not info.get("vysledek")
+                    and (vydani is None or (vydani / formular).exists())):
+                ruce.append({"kniha": kniha, "ruka": r, "issue": i["issue"], "radku": info.get("radku", 0),
+                             "useky": info.get("useky", ""), "formular": f"prepis/{formular}"})
+            v, p = info.get("vysledek") or {}, info.get("prepis") or {}
+            if p or v:
+                kontrola = asset(kniha, f"{r}-kontrola.json")
+                vysledky.append({
+                    "kniha": kniha, "ruka": r, "issue": i["issue"], "prepsal": p.get("prepsal", ""),
+                    "datum": p.get("datum", ""), "trenink": p.get("trenink"), "kontrola": p.get("kontrola"),
+                    "stav": v.get("stav", "prijato" if p else ""), "cteni": v.get("cteni", ""),
+                    "presnost": v.get("presnost") or {}, "radku": v.get("radku"),
+                    "zverejneno": i.get("state") == "closed" or bool(k.get("precteno")),
+                    "kontrolni": f"vysledky/{kontrola}" if vydani is not None and (vydani / kontrola).exists() else ""})
+    pis(site / "data" / "cteni-knihy.json", json.dumps(knihy, ensure_ascii=False, separators=(",", ":")))
+    pis(site / "data" / "cteni-ruce.json", json.dumps(ruce, ensure_ascii=False, separators=(",", ":")))
+    pis(site / "data" / "cteni-vysledky.json", json.dumps(vysledky, ensure_ascii=False, separators=(",", ":")))
+    relay = os.environ.get("CTENI_RELAY", "")
+    pis(site / "data" / "cteni-config.json", json.dumps({
+        "relay": relay if relay.startswith("https://") else "",
+        "turnstile": os.environ.get("TURNSTILE_SITEKEY", ""), "repo": a.repo}))
+    shutil.copy(INDEX / "web" / "cist.html", site / "cist.html")
+    (site / "vzor").mkdir(exist_ok=True)
+    for f in (INDEX / "tools" / "ocr" / "vzor").glob("*.png"):
+        shutil.copy(f, site / "vzor" / f.name)
+    if vydani is not None:
+        for cil, vzor in (("prepis", "*-formular.json"), ("prepis", "*-snimky.json"), ("vysledky", "*-kontrola.json")):
+            (site / cil).mkdir(exist_ok=True)
+            for f in vydani.glob(vzor):
+                shutil.copy(f, site / cil / f.name)
+    print(f"cesta 3 na webu: {len(knihy)} knih ve stromu, {len(ruce)} rukou hledá čtenáře, {len(vysledky)} výsledků")
     return 0
 
 
@@ -905,14 +1184,20 @@ def main():
     p("sablony-pred", cmd_sablony_pred, "stara", "prace")
     p("sablony-po", cmd_sablony_po, "stara", "prace")
     p("priprava", cmd_priprava, "prace", "stav", "vystup", kniha={"required": True}, issue={"required": True},
-      run={"required": True}, repo={"required": True})
+      run={"required": True}, repo={"required": True},
+      formulare={"action": "store_true", "help": "i podklady formulářů pro web (potřebuje Pillow)"})
     p("prepis", cmd_prepis, "komentar", "prace", "stav", "vystup", kniha={"required": True},
       issue={"required": True}, repo={"required": True},
       soubor={"nargs": "+", "help": "místní soubor místo přílohy (zkouška mimo GitHub)"})
     p("plan", cmd_plan, "stav", "vystup")
     p("trenuj", cmd_trenuj, "stav", "ruka", "prace", "vystup", kniha={"required": True},
       bez_treninku={"action": "store_true"}, soubor={"help": "místní soubor místo přílohy (zkouška mimo GitHub)"},
+      komentar={"help": "komentář s vloženým přepisem (JSON z API), když přepis přišel z formuláře na webu"},
       epochy={"type": int, "help": "počet epoch tréninku (výchozí jako ocr.py dokonci)"})
+    p("formular", cmd_formular, "prace", "ruka", "vystup", kniha={"required": True})
+    p("kontrola", cmd_kontrola, "prace", "ruka", "vystup", kniha={"required": True})
+    p("web", cmd_web, "site", repo={"required": True}, vydani={"help": "složka se staženým vydáním podkladů"},
+      issues={"help": "stav issues ze souboru místo z API (zkouška)"})
     p("vysledky", cmd_vysledky, "stav", "slozka", "vystup", issue={"required": True}, run={"required": True},
       repo={"required": True})
     p("pr", cmd_pr, "stav", "vystup", issue={"required": True}, repo={"required": True})

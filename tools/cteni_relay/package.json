@@ -1,0 +1,9 @@
+{
+  "name": "prepis-matriky",
+  "private": true,
+  "type": "module",
+  "description": "Prostředník mezi formulářem cesty 3 na webu indexu a GitHubem (Cloudflare Worker)",
+  "scripts": {
+    "zkouska": "node zkouska.js"
+  }
+}

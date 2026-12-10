@@ -7,10 +7,10 @@ body:
     attributes:
       value: |
         Díky! Přepis jedné ruky je 50 řádků na trénink a 20 na kontrolu, v prohlížeči, bez instalace – asi 1–2 hodiny.
-        Postup je v [CTENI-KNIHY.md](https://github.com/pe-pan/matriky-index/blob/main/CTENI-KNIHY.md#cesta-3-jen-přepis-řádků).
-        Až bude pro vás ruka připravená, dostanete sem odkaz na issue knihy „Čtu: …“. Tam stáhnete formulář
-        `prepis.html` a hotový `prepis.tsv` přiložíte do komentáře; trénink a čtení zbytku knihy pak u knih z Porta
-        fontium a VČA udělá GitHub, u ostatních ten, kdo knihu připravil.
+        Knihy z Porta fontium a Východočeských archivů si vyberete a přepíšete rovnou na stránce
+        [Přepis řádků](https://pe-pan.github.io/matriky-index/cist.html), bez tohoto formuláře. Ten je pro knihy
+        jiných archivů: až bude pro vás ruka připravená, dostanete sem odkaz na issue knihy „Čtu: …“. Postup je
+        v [CTENI-KNIHY.md](https://github.com/pe-pan/matriky-index/blob/main/CTENI-KNIHY.md#cesta-3-jen-přepis-řádků).
   - type: dropdown
     id: pismo
     attributes:

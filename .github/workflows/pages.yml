@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  issues: read
   pages: write
   id-token: write
 concurrency:
@@ -20,6 +21,18 @@ jobs:
           python-version: "3.12"
       - run: pip install pyyaml
       - run: python tools/web.py --out _site
+      # Cesta 3 (CTENI-KNIHY.md): stránka cist.html, stav knih z issues „Čtu:“ a podklady formulářů z vydání
+      # podklady-k-prepisu; výřezy jdou jen do webu, ne do gitu.
+      - name: Přepis řádků na webu (cist.html)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CTENI_RELAY: ${{ vars.CTENI_RELAY_URL }}
+          TURNSTILE_SITEKEY: ${{ vars.TURNSTILE_SITEKEY }}
+        run: |
+          mkdir -p ../vydani
+          gh release download podklady-k-prepisu --repo "$GITHUB_REPOSITORY" -p '*-formular.json' -p '*-snimky.json' \
+            -p '*-kontrola.json' -D ../vydani || echo "vydání podkladů zatím není"
+          python tools/cteni_issue.py web _site --repo "$GITHUB_REPOSITORY" --vydani ../vydani
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

@@ -104,7 +104,8 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 <header>
   <h1><a href="#">Index matrik</a></h1>
   <p>Co už někdo z matrik a dalších archivních knih přečetl – přepsané zápisy, strojový text a opravy na jednom místě.</p>
-  <nav class="menu"><a href="#knihy" data-cast="cast-knihy">Knihy a hledání ↓</a></nav>
+  <nav class="menu"><a href="#knihy" data-cast="cast-knihy">Knihy a hledání ↓</a>
+    <a href="cist.html">Přepsat řádky a pomoci přečíst knihu</a></nav>
 </header>
 <main id="app"><div class="panel">Načítám data…</div></main>
 <script>
@@ -703,7 +704,11 @@ function route() {
   if (h === "" || h === "knihy" || h === "mapa" || h.startsWith("mapa?")) return uvod(h.split("?")[1], h === "knihy");
   if (h.startsWith("misto/")) return misto(h.slice(6));
   if (h.startsWith("kniha/")) {
-    const parts = h.slice(6).split("/");
+    // ?cteni=<soubor> vybere strojové čtení, např. doladěný model ze stránky výsledku přepisu (cist.html)
+    const [cesta, dotaz] = h.slice(6).split("?");
+    const cteni = new URLSearchParams(dotaz || "").get("cteni");
+    if (cteni) window.ocrCteni = cteni;
+    const parts = cesta.split("/");
     return book(parts.slice(0, 2).join("/"), parts[2], parts.slice(3).join("/"));
   }
   if (h.startsWith("hledat/")) {

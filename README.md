@@ -125,8 +125,11 @@ tools/
   prehled.py      vygeneruje PREHLED.md
   z_issue.py      převod issue z formuláře Nové čtení na data (workflow cteni-z-issue.yml)
   cteni_issue.py  cesta 3 z CTENI-KNIHY.md na GitHubu: kniha a stav v issue „Čtu:“, kontrola přepisu z přílohy
-                  komentáře, plán a výsledky tréninku, popis pull requestu (workflow cteni-priprava.yml,
-                  cteni-prepis.yml, cteni-trenink.yml; společné kroky v cteni_gh.sh, zkouška zkouska_cteni_issue.py)
+                  nebo z formuláře na webu, podklady formulářů a data stránky web/cist.html, plán a výsledky
+                  tréninku, popis pull requestu (workflow cteni-priprava.yml, cteni-prepis.yml, cteni-trenink.yml,
+                  cteni-zverejneno.yml; společné kroky v cteni_gh.sh, zkouška zkouska_cteni_issue.py)
+  cteni_relay/    prostředník formuláře na webu (Cloudflare Worker): žádosti o knihu a přepisy čtenářů bez účtu
+                  na GitHubu vloží jako bot do issue, pošle e-maily; nastavení v cteni_relay/README.md
   ruian_body.py   definiční body částí obcí z RÚIAN pro mapu čtení (ciselniky/ruian_casti_obci_body.tsv)
   mista.py        tabulka míst a farních kostelů pro mapu čtení (ciselniky/mista.tsv, fary.tsv; návrhy z RÚIAN a Wikidat)
   web.py          vyrobí webovou stránku indexu do _site/ (GitHub Pages), i soubory po obcích s okresem podle RÚIAN
