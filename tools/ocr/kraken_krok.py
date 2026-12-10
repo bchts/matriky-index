@@ -17,6 +17,7 @@ import platform
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # konzole Windows neumí češtinu v cp1252
 
@@ -103,11 +104,24 @@ def trenuj(a):
                        + subprocess.list2cmdline(cmd) + "\r\n", encoding="utf-8")
         cmd = ["cmd", "/c", str(bat)]
     print(f"trénink: {len(tren)} řádků, {a.epochy} epoch, výstup {vystup}", flush=True)
+    zacatek = time.time()
     with open(ruka / "trenink.log", "w", encoding="utf-8") as log:
         r = subprocess.run(cmd, cwd=ruka, env=env, stdout=log, stderr=subprocess.STDOUT)
     if r.returncode:
-        sys.exit(f"trénink skončil chybou {r.returncode}, podrobnosti v {ruka / 'trenink.log'}")
-    nejlepsi = sorted(vystup.glob("best_*.safetensors"))
+        # na slabém počítači trvá trénink hodiny; pád v poslední epoše nemá zahodit mezistavy, které už jsou uložené
+        mezistavy = [c for c in vystup.glob("checkpoint_*-*.ckpt") if c.stat().st_mtime >= zacatek]
+        if not mezistavy:
+            sys.exit(f"trénink skončil chybou {r.returncode}, podrobnosti v {ruka / 'trenink.log'}")
+        nej = max(mezistavy, key=lambda c: float(c.stem.rsplit("-", 1)[1]))
+        best = nej.with_name(f"best_{nej.stem.rsplit('-', 1)[1]}.safetensors")
+        subprocess.run([sys.executable, "-c", "import sys; from kraken.ketos import cli; cli()", "convert", "-o",
+                        str(best), str(nej)], env=env, capture_output=True)
+        if not best.exists():
+            sys.exit(f"trénink skončil chybou {r.returncode} a mezistav {nej.name} nejde převést, podrobnosti v "
+                     f"{ruka / 'trenink.log'}")
+        print(f"trénink skončil chybou {r.returncode} (podrobnosti v {ruka / 'trenink.log'}); použit nejlepší uložený "
+              f"mezistav {nej.name}", flush=True)
+    nejlepsi = sorted(vystup.glob("best_*.safetensors"), key=lambda p: p.stat().st_mtime)
     if not nejlepsi:
         sys.exit(f"trénink nevytvořil model, podrobnosti v {ruka / 'trenink.log'}")
     shutil.copy(nejlepsi[-1], ruka / "model.safetensors")
