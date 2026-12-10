@@ -443,7 +443,8 @@ def cmd_priprava(a):
             info.update({k: stara[k] for k in ("prepis", "vysledek") if k in stara})
         elif stara.get("prepis"):
             upozorneni.append(f"Podklady ruky {r} se změnily; dřívější přepis ({stara['prepis']['prepsal']}) "
-                              "k nim nepatří a trénovat se z něj nebude. Je uložený v indexu (`prepisy-radku.tsv`).")
+                              "k nim nepatří a trénovat se z něj nebude; jeho řádky v `prepisy-radku.tsv` zůstávají. "
+                              "Ruka potřebuje nový přepis.")
         html_p = prace / "ruce" / r / "prepis.html"
         if ladit and html_p.exists():
             assets.append((html_p, asset(kniha, f"{r}-prepis.html")))
@@ -740,7 +741,7 @@ def cmd_plan(a):
             plan.append({"ruka": r, "bez": True})
     trenuj = [p["ruka"] for p in plan if not p["bez"]]
     bez = [p["ruka"] for p in plan if p["bez"]]
-    casti = ([f"trénink rukou {', '.join(trenuj)} (asi 2–3 h na ruku)"] if trenuj else []) + \
+    casti = ([f"trénink rukou {', '.join(trenuj)} (asi 1–3 h na ruku)"] if trenuj else []) + \
         ([f"čtení rukou {', '.join(bez)} startovním modelem"] if bez else [])
     pis(Path(a.vystup) / "plan.md", ("; ".join(casti) if casti else "") + "\n")
     vystup(plan=json.dumps(plan, separators=(",", ":")), pocet=str(len(plan)))

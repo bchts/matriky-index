@@ -182,7 +182,7 @@ patří do názvu issue, např. `Čtu: vca/62112025`. U knih z Porta fontium a V
 | příprava | správce | štítek `připravit` na issue | GitHub stáhne skeny (přes `tools/scan/slusne.py`; při 403, 429 nebo 503 skončí a napíše to do issue), spustí `ocr.py priprav` a do issue napíše tabulku rukou s odkazy na `prepis.html` a `useky.html`; přidá štítek `hledá čtenáře`. Na 300 snímků asi 1–2 h |
 | kontrola hranic | správce | `useky.html` z komentáře | je na hranici úseků opravdu jiná ruka? Opravu hranic workflow zatím neumí (viz níže) |
 | přepis | čtenář | `prepis.tsv` do komentáře | GitHub přílohu zkontroluje (jen jako data: sloupce, id řádků z přípravy, účel) a přepsané řádky hned zapíše do `prepisy-radku.tsv` v pull requestu z větve `cteni-<issue>`; odpoví komentářem |
-| trénink | správce | štítek `trénovat` | pro každou ruku s přepisem `ocr.py dokonci` (asi 2–3 h na ruku), ruce „bez tréninku“ přečte startovní model; výsledek, i „model nevede“, přidá do pull requestu a napíše do issue. Až má výsledek každá ruka k doladění, dostane pull request `Closes #<issue>` |
+| trénink | správce | štítek `trénovat` | pro každou ruku s přepisem `ocr.py dokonci` (asi 1–3 h na ruku), ruce „bez tréninku“ přečte startovní model; výsledek, i „model nevede“, přidá do pull requestu a napíše do issue. Až má výsledek každá ruka k doladění, dostane pull request `Closes #<issue>` |
 | sloučení | správce | pull request | kontrola dat je v komentáři pull requestu jako u ostatních; přepis jde sloučit i před tréninkem |
 
 Štítky `připravit` a `trénovat` smí dávat jen člověk s právem zápisu; workflow je po doběhnutí sundá, takže jdou dát
