@@ -74,9 +74,12 @@ Repozitář → Settings → Secrets and variables → Actions:
   (`…[bot]`).
 - Secrets: `CTENI_OZNAM` = stejný řetězec jako `OZNAM_TAJEMSTVI` u workeru.
 
-Štítky `připravit` a `trénovat` (jednou):
-`gh label create "připravit" --color 5319E7 --description "Správce: GitHub stáhne knihu a připraví podklady k přepisu (cesta 3 v CTENI-KNIHY.md)"`
-`gh label create "trénovat" --color 006B75 --description "Správce: GitHub doladí model na převzatých přepisech a přečte knihu (cesta 3 v CTENI-KNIHY.md)"`
+Štítky `připravit` a `trénovat` (jednou; každý příkaz zvlášť):
+
+```
+gh label create "připravit" --repo pe-pan/matriky-index --color 5319E7 --description "Správce: GitHub stáhne knihu a připraví podklady k přepisu (cesta 3 v CTENI-KNIHY.md)"
+gh label create "trénovat" --repo pe-pan/matriky-index --color 006B75 --description "Správce: GitHub doladí model na převzatých přepisech a přečte knihu (cesta 3 v CTENI-KNIHY.md)"
+```
 
 Pak spusťte workflow **Webová stránka (GitHub Pages)** ručně (Actions → Run workflow): `cist.html` dostane adresu
 prostředníka a klíč Turnstile a začne odesílat.
