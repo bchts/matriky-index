@@ -60,6 +60,10 @@ Pořadí je důležité: GitHub App → Cloudflare → proměnné repozitáře. 
    | `TURNSTILE_SECRET` | Secret | Secret Key z kroku 2 |
    | `OZNAM_TAJEMSTVI` | Secret | dlouhý náhodný řetězec ✎ (viz níže), stejný jako tajemství `CTENI_OZNAM` na GitHubu |
 
+   Každá změna proměnných, tajemství nebo vazeb vytvoří u Cloudflare novou verzi workeru, kterou je ještě potřeba
+   nasadit: záložka **Deployments** → u nejnovější verze ⋯ → **Deploy** (Promote) na 100 %. Dokud běží starší
+   verze, prostředník změny nevidí (bez `TURNSTILE_SECRET` odpovídá „odesílání ještě není zapnuté“).
+
    Náhodný řetězec v PowerShellu:
    `$b = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); -join ($b | % { $_.ToString('x2') })`
 
