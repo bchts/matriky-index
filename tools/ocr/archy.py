@@ -33,7 +33,7 @@ ap.add_argument("--min-sirka", type=int, default=300)
 ap.add_argument("--precteno", help="precteno.tsv knihy: návrhy přepisu a nápověda jmen ze zápisů v indexu")
 a = ap.parse_args()
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from navrhy import napovedy, navrhy  # noqa: E402
+from navrhy import napovedy, navrhy, strana_zapisu  # noqa: E402
 from roky import zapis_roky  # noqa: E402
 from spolecne import INDEX  # noqa: E402
 prace = Path(a.prace)
@@ -135,8 +135,19 @@ with open(cil / "prepis.tsv", "w", encoding="utf-8", newline="") as f:
         t, odkud = navrh.get(r["id"], ("", ""))
         w.writerow([r["id"], ucel, t, "", "", f"návrh: {odkud}" if t else ""])
 
+jmena_strany = {}
+for sn, datum, osoby in jmena:
+    jmena_strany.setdefault(strana_zapisu(sn), []).append(f"{datum} {osoby}".strip())
 radky_html = []
+predchozi = None
 for r, ucel in polozky:
+    strana = (r["snimek"], r["strana"])
+    if strana != predchozi and jmena_strany.get(strana):
+        # formulář dostane čtenář sám, bez napovedy.tsv: jména ze zápisů patří k řádkům jejich strany
+        radky_html.append(f'<div class="napoveda"><b>Snímek {r["snimek"]}{r["strana"]}: zápisy v indexu</b> '
+                          '(nápověda ke jménům; přepisujte podle obrázku)<br>'
+                          + "<br>".join(html.escape(j) for j in jmena_strany[strana]) + '</div>')
+    predchozi = strana
     ok, buf = cv2.imencode(".jpg", obraz(r), [cv2.IMWRITE_JPEG_QUALITY, 88])
     t, odkud = navrh.get(r["id"], ("", ""))
     kontrola_navrhu = (f'<div class="navrh">Předvyplněno ze zápisu v indexu ({html.escape(odkud)}); porovnejte '
@@ -165,14 +176,17 @@ stranka = f"""<!doctype html><meta charset="utf-8"><title>Přepis řádků – r
 border-bottom:1px solid #ddd}}img{{max-width:100%;display:block}}.t{{width:100%;font-size:18px;padding:4px;
 margin:4px 0}}.p{{width:60%}}.id{{color:#777;font-size:12px}}button{{font-size:16px;padding:6px 14px}}
 .vzor{{background:#f6f8fa;border:1px solid #d0d7de;padding:8px 12px;margin:12px 0}}.ok{{color:#1a7f37}}
-.chyba{{color:#cf222e}}.navrh{{background:#fff8c5;padding:2px 6px;font-size:14px}}</style>
+.chyba{{color:#cf222e}}.navrh{{background:#fff8c5;padding:2px 6px;font-size:14px}}
+.napoveda{{background:#ddf4ff;padding:4px 8px;margin-top:18px;font-size:14px}}</style>
 <h1>Přepis řádků – ruka {html.escape(a.ruka)}</h1>
 <p>Přepište každý řádek přesně, jak je napsán: stará ortografie (w, g za j, y, ss, cz, rz), velká a malá písmena
 a interpunkce podle rukopisu, zkratky nerozvádějte a pište i s tečkou, dlouhé s jako „s“, dělicí znaménko na konci
 řádku vynechte. V latině pište u/v, i/j a ij, æ a ę tak, jak jsou psané, a nadepsaná písmena do řádku (Stæ).
-Co nepřečtete jistě, označte „nejisté“ a do poznámky napište proč. Řádek, ve kterém je přeškrtnutý
-nebo cizí text nebo který je špatně vyříznutý, označte „vyřadit“. Rozpracovaný přepis se ukládá v tomto
-prohlížeči; hotový uložte tlačítkem a soubor <b>prepis.tsv</b> pošlete dál.</p>
+Zkratkovou čárku nebo vlnovku nad písmenem (Āna za Anna) vynechte, zkratku „et“ podobnou písmenu A nebo &amp; pište
+„et“. Co nepřečtete jistě, označte „nejisté“ a do poznámky napište proč. Řádek, ve kterém je přeškrtnutý
+nebo cizí text nebo který je špatně vyříznutý, označte „vyřadit“. Žluté řádky jsou předvyplněné ze zápisů v indexu,
+jen přibližně: přepište je podle obrázku. Modrý rámeček vypisuje zápisy strany z indexu jako nápovědu ke jménům.
+Rozpracovaný přepis se ukládá v tomto prohlížeči; hotový uložte tlačítkem a soubor <b>prepis.tsv</b> pošlete dál.</p>
 <div class="vzor"><b>Vzor</b> (z jiné knihy, do přepisu se neukládá)
 <img src="data:image/png;base64,{vzor('spravne.png')}">
 <input class="t" value="{VZOR_SPRAVNE}" readonly>

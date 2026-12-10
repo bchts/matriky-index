@@ -77,13 +77,24 @@ Co je k tomu potřeba podle systému:
 | krok | Windows | macOS | Linux |
 |---|---|---|---|
 | Git | `winget install Git.Git` | `xcode-select --install` (přinese i překladač) | `sudo apt install git` |
-| Python 3.12 | `winget install Python.Python.3.12` nebo [python.org](https://www.python.org/downloads/) („Add to PATH“) | [python.org](https://www.python.org/downloads/) nebo `brew install python@3.12` | `sudo apt install python3.12 python3.12-venv` |
-| překladač C++ (jen trénink) | `winget install Microsoft.VisualStudio.2022.BuildTools --override "--quiet --wait --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"` (několik GB) | z `xcode-select --install` | `sudo apt install build-essential` |
+| Python 3.12 | `winget install Python.Python.3.12` nebo [python.org 3.12.10](https://www.python.org/downloads/release/python-31210/) („Add to PATH“) | [python.org](https://www.python.org/downloads/) nebo `brew install python@3.12` | `sudo apt install python3.12 python3.12-venv` |
+| překladač C++ (jen trénink) | `winget install Microsoft.VisualStudio.2022.BuildTools --override "--quiet --wait --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"` (asi 6,5 GB disku) | z `xcode-select --install` | `sudo apt install build-essential` |
+
+Po instalaci Gitu a Pythonu otevřete **nové okno** příkazové řádky; v tom starém je `git` ani `py` nenajde.
+
+Na Windows, které se dlouho neaktualizovaly (Windows 11 z roku 2022), je winget starý: `winget --version` ukáže
+v1.2 a `winget install` spadne bez hlášky. Aktualizujte v Microsoft Storu aplikaci „Instalační služba aplikace“ (App
+Installer), nebo nainstalujte vše z webu: Git z [git-scm.com](https://git-scm.com/download/win), Python 3.12.10
+z [python.org](https://www.python.org/downloads/release/python-31210/) („Windows installer (64-bit)“; novější
+Python 3.13 nebo 3.14 instalační skript nevezme) a překladač z
+[visualstudio.microsoft.com/visual-cpp-build-tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/)
+(v instalátoru zaškrtněte „Vývoj desktopových aplikací pomocí C++“).
 
 Instalační skript vytvoří prostředí v `~/matriky-ocr/venv` (asi 1,7 GB balíků: kraken s PyTorchem pro procesor,
 TužkaOCR), stáhne startovní model PP-OCRv6 (13 MB) a na konci prostředí vyzkouší. Stačí počítač se 4 a více jádry,
-8 GB paměti a asi 3 GB disku (+1–2 GB na knihu); grafická karta není potřeba. Další příkazy spouštějte Pythonem
-z prostředí: `~/matriky-ocr/venv/bin/python` (Windows `%USERPROFILE%\matriky-ocr\venv\Scripts\python.exe`).
+8 GB paměti a asi 3 GB disku (+ asi 7 MB na snímek knihy, kniha o 300 snímcích 2,2 GB; na Windows +6,5 GB
+překladač); grafická karta není potřeba. Další příkazy spouštějte Pythonem z prostředí: `~/matriky-ocr/venv/bin/python`
+(Windows `%USERPROFILE%\matriky-ocr\venv\Scripts\python.exe`).
 
 ### Postup po krocích
 
@@ -93,14 +104,16 @@ tools/ocr/ocr.py`; `<kniha>` = `<archiv>/<složka knihy>` jako v `knihy/`.
 | # | krok | kdo | jak | výsledek | čas |
 |---|---|---|---|---|---|
 | 1 | výběr knihy | 🧑 | podle oddílu [Výběr knihy](#výběr-knihy) | issue „Čtu: <archiv>/<kniha>“ | |
-| 2 | stažení, řádky, úseky písařů, podklady | 🤖 | `ocr.py priprav <kniha>` | `~/matriky-ocr/<kniha>/`: `useky.html`, `useky.tsv`, `shoda.tsv`, `ruce/<ruka>/prepis.html`, `arch_*.jpg` | stažení desítky minut, řádky 5 min / 130 snímků |
+| 2 | stažení, řádky, úseky písařů, podklady | 🤖 | `ocr.py priprav <kniha>` | `~/matriky-ocr/<kniha>/`: `useky.html`, `useky.tsv`, `shoda.tsv`, `ruce/<ruka>/prepis.html`, `arch_*.jpg` | stažení minuty až desítky minut (VČA 319 snímků za 3 min); řádky 5 min / 130 snímků na 16 jádrech, 3 h / 319 snímků na 2 jádrech |
 | 3 | kontrola hranic písařů | 🧑 💬 | `useky.html`: je na hranici opravdu jiná ruka? Opravy v `useky.tsv` (sloupec `ruka` sloučí úseky, `od`/`do` posune hranici, `ladit`), pak `ocr.py archy <kniha> <ruka>`. Kniha řazená po obcích střídá písaře v každém oddílu znovu a jinou ruku uvnitř úseku hranice neukážou: projděte i snímky, kde se mění hustota řádků (výpis `priprav`) nebo rok skočí zpět | potvrzené ruce | 10–20 min |
 | 4 | přepis 50 + 20 řádků každé ruky, kterou `shoda.tsv` doporučuje doladit | 🧑 💬 | `prepis.html` v prohlížeči (oddíl [Cesta 3](#cesta-3-jen-přepis-řádků)); `prepis.tsv` patří do `ruce/<ruka>/` | `prepis.tsv` | 1–2 h člověk / 25–45 min Claude |
 | 5 | trénink, kontrola, čtení, zápis | 🤖 | `ocr.py dokonci <kniha> <ruka> --prepsal "<jméno>"` | `knihy/<kniha>/ocr-pp6-…tsv` a položka v `kniha.yaml`; nebo „model nevede“ a zapíše se jen řádek pokusu do `doladeni.tsv`. Ruka „bez tréninku“: `ocr.py dokonci <kniha> <ruka> --bez-treninku` zapíše čtení startovním modelem (`ocr-pp6start-…tsv`) | asi 1 h na 16 jádrech, 2 h na 4 |
 | 6 | zápisy přečtené při přepisu | 🧑 💬 | celé zápisy, které čtenář při přepisu přečetl, do `precteno.tsv` podle [README](README.md#precteno-tsv--zápisy-přečtené-očima) | nové řádky `precteno.tsv` | |
 | 7 | odeslání | 🧑 | `python tools/kontrola.py`, pull request podle [CONTRIBUTING](CONTRIBUTING.md); do popisu ruce, přesnost z kontroly, model | pull request | |
 
-Každý krok jde přerušit a spustit znovu; hotové části se přeskočí. Stav knihy: `ocr.py stav <kniha>`.
+Každý krok jde přerušit a spustit znovu; hotové části se přeskočí. Stav knihy: `ocr.py stav <kniha>`. Skripty brání
+uspání počítače, ne restartu: na Windows na dobu kroků 2 a 5 pozastavte aktualizace (Nastavení › Windows Update ›
+Pozastavit aktualizace), jinak po noční aktualizaci počítač restartuje a krok začne znovu.
 
 **Když model nevede** (krok 5 zapíše jen pokus do `doladeni.tsv`, čtení ne; i ten řádek pošlete, ať knihu nikdo
 nezkouší znovu stejně; s novým startovním modelem ji `kandidati.py` nabídne znovu; vést znamená být na kontrolních řádcích aspoň o 2 body přesnosti
@@ -133,11 +146,16 @@ jeden přepsaný správně a jeden s chybou, kterou si můžete zkusit opravit. 
 - přepište doslovně, jak je napsáno: stará ortografie (w, g za j, y, ss, cz, rz, au), velká a malá písmena
   a interpunkce podle rukopisu; zkratky nerozvádějte a pište i s tečkou; dlouhé s jako „s“; dělicí znaménko na
   konci řádku vynechte; v latině pište u/v, i/j a ij, æ a ę tak, jak jsou psané, a nadepsaná písmena do řádku (Stæ);
+  zkratkovou čárku nebo vlnovku nad písmenem (Āna za Anna) vynechte, zkratku „et“ podobnou písmenu A nebo & pište
+  „et“;
 - co nepřečtete jistě, označte „nejisté“ a do poznámky napište proč; řádek s přeškrtnutým nebo cizím textem nebo
   špatně vyříznutý označte „vyřadit“;
 - žlutě označené řádky jsou předvyplněné ze zápisů, které už někdo do indexu přečetl: porovnejte je s výřezem,
   opravte a zaškrtněte „zkontrolováno“ (oprava textu ho zaškrtne sama); nezkontrolovaný řádek se do tréninku
-  nevezme;
+  nevezme. Předvyplnění z citátu je jen přibližné: často chybí začátek nebo konec řádku (slovo rozdělené mezi
+  řádky), interpunkce je jiná a slova bývají přiřazená k sousednímu řádku, takže řádek přepište podle výřezu;
+- modrý rámeček nad prvním řádkem strany vypisuje zápisy té strany z indexu: jména, která se vám na výřezu
+  špatně čtou, v něm najdete, ale přepisujte, jak je napsáno na výřezu;
 - práce se ukládá průběžně v prohlížeči; hotovou uložte tlačítkem „Uložit prepis.tsv“ a přiložte do issue knihy
   (zabalenou do zipu). Tlačítkem „načíst“ otevřete i rozpracovaný nebo Claudův přepis k opravě.
 
