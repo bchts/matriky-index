@@ -1,0 +1,21 @@
+archiv: "vca"
+kniha: "966bdbfe"
+nazev: "Sbírka matrik Východočeského kraje, sign.: 585 (poř.č. 2345), 1794-1817"
+farnost: "Habry"
+url: "https://aron.vychodoceskearchivy.cz/apu/966bdbfe-35ee-4886-ba98-1f488e237cd5"
+obsah: "snímek = číslo snímku na portálu; strojový text celé knihy (PERO OCR)"
+import:
+  prefix: "habry585"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "3539ea35-44c7-4578-87a8-da8d34765173"
+  model: "Kurrent (German, Czech)"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-10"
+  export: "habry585.pagexml.zip"
+  snimky: "1–147"
+  stranek: 147
+  radku: 24822
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
