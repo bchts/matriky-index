@@ -1,0 +1,22 @@
+archiv: "vca"
+kniha: "c5bae249"
+nazev: "Sbírka matrik Východočeského kraje, sign.: 2422 (poř.č. 10213), 1728-1829"
+url: "https://aron.vychodoceskearchivy.cz/apu/c5bae249-3c3f-40c4-9379-721430e32440"
+obsah: "římskokatolický index NAROZENÝCH, ZEMŘELÝCH, farnost Skuhrov (Kopaniny, Olešná, Radostín od 1761, Sedletín, Skuhrov, Veselá) + filiální obvod Dolní Krupá do 1760 (Břevnice, Dolní Krupá, Horní Krupá, Chrast, Knyk, Kráty, Kyjov, Lažany, Rozsochatec, Údolí, Zbožice) + filiální obvod Lučice 1761-1786 (D"
+farnost: "Skuhrov"
+roky: "1728-1829"
+import:
+  prefix: "vca2422"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "a0ceb7d8-0f8f-49cf-922a-43cc93847c01"
+  model: "Kurrent"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-11"
+  export: "vca2422.pagexml.zip"
+  snimky: "1–94"
+  stranek: 94
+  radku: 31342
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
