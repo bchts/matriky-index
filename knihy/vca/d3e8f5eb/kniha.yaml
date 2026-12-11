@@ -5,3 +5,18 @@ roky: "1787–1823"
 url: "https://aron.vychodoceskearchivy.cz/apu/d3e8f5eb-afe5-46b7-9255-76815d690aee"
 obsah: "snímek = číslo snímku na portálu; zatím jen jednotlivé zápisy"
 poznamka: "zápisy přečtené při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"
+import:
+  prefix: "vca2396"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "fd2d173a-0508-4e5e-a7a4-4eeaed8a7805"
+  model: "Kurrent"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-11"
+  export: "vca2396.pagexml.zip"
+  snimky: "1–34"
+  stranek: 34
+  radku: 9253
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
