@@ -4,7 +4,7 @@ Stav k 11. 12. 2026 (generuje `python tools/prehled.py`).
 
 - **2440 knih** (matrika 2312, sčítání lidu 59, pozemková kniha 29, policejní přihlášky 13, indikační skica stabilního katastru 8, soupis poddaných 5, berní rula 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, urbář 1, rejstřík 1, kronika 1, náhrobky 1)
 - **16 369 stran** převedených strojově (PERO OCR), **3 203 023 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **148 763 zápisů přečtených očima**: narození 61558, sňatky 24510, úmrtí 56490, převody gruntů 155, soupisy 4147, katastrální mapy 40, jiné 1863
+- **148 765 zápisů přečtených očima**: narození 61558, sňatky 24510, úmrtí 56490, převody gruntů 155, soupisy 4147, katastrální mapy 40, jiné 1865
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -822,7 +822,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Sbírka matrik Východočeského kraje, sign.: 115-6 (poř.č. 7999), 1752-1774 – římskokatolická matrika NAROZENÝCH, ODDANÝCH, farnost Nový Bydžov (Barchůvek, Bydžovská Lhotka, Chudonice, Libeň, Luková, Měník, Nový Bydžov, Vysočany, Zadražany, Zachrašťany, Zábědov) + filiální obvod Metličany (Humburky, Králíky, Metličany, Prasek, Sloupno, Zdechovice) O do 11.1774, fol. 428-446 n](https://aron.vychodoceskearchivy.cz/apu/d6a16708-3a03-4cef-bd29-2f4d55fbce61) | matrika | 1752–1774 |  |  | 11 (N 6 O 5) |
 | [Horní Roveň N, O, Z 1706–1780, sign. 517](https://aron.vychodoceskearchivy.cz/apu/d8cdf2e7-3972-478e-a29b-616801efa265) | matrika | 1706–1780 |  |  | 13 (N 8 O 5) |
 | [Sbírka matrik Východočeského kraje, sign.: 104-8 (poř.č. 7204), 1784-1828 – římskokatolická matrika ZEMŘELÝCH, Mlázovice (od 8.1784), Šárovcova Lhota (od 7.1784), Mezihoří (od 2.1785)](https://aron.vychodoceskearchivy.cz/apu/d92f78e0-8c61-48ba-b4a3-6175ec652644) | matrika | 1784–1828 |  |  | 4 (Z 4) |
-| [Sbírka matrik Východočeského kraje, sign.: 1334 (poř.č. 6524), 1622-1784 – index NAROZENÝCH fary Litomyšl, příjmení A–G](https://aron.vychodoceskearchivy.cz/apu/d989c621-72be-4ccd-904e-719b3cd2e49a) | matrika |  |  |  | 12 (J 12) |
+| [Sbírka matrik Východočeského kraje, sign.: 1334 (poř.č. 6524), 1622-1784 – index NAROZENÝCH fary Litomyšl, příjmení A–G](https://aron.vychodoceskearchivy.cz/apu/d989c621-72be-4ccd-904e-719b3cd2e49a) | matrika |  |  |  | 14 (J 14) |
 | [Sbírka matrik Východočeského kraje, sign.: M-6 1596, 1862-1883 – Jevíčko ODDANÝCH](https://aron.vychodoceskearchivy.cz/apu/d9be9617-abc3-459a-b55f-835ae87cafcb) | matrika | 1862–1883 |  |  | 2 (O 2) |
 | [Okresní úřad Nový Bydžov, inv. č.: 1030, 1869-1870 – Loučná Hora čp. 1-53](https://aron.vychodoceskearchivy.cz/apu/d9ce5151-e5e4-4941-aa54-c4dc8357e709) | sčítání lidu | 1869–1870 |  |  | 1 (S 1) |
 | [Sbírka matrik Východočeského kraje, sign.: 179-3 (poř.č. 12515), 1772-1791 – římskokatolická matrika NAROZENÝCH, římskokatolický index NAROZENÝCH, farnost (Bříza, Čistěves, Dlouhé Dvory, Chlum, Lípa, Neděliště, Rosnice, Rozběřice, Světí, Všestary) 3.1772-9.1784, Všestary (10.1784-8.1791), Bříza (1785-10.1791), Rosnice (10.1784-11.1791), Rozběřice (9.1784-11.1791), Chlum (12.](https://aron.vychodoceskearchivy.cz/apu/da2acc3e-73c8-4715-a573-eefefede4745) | matrika | 1772–1791 |  |  | 2 (N 2) |
