@@ -987,6 +987,10 @@ KRAJE = {
     "Moravskoslezský": ["Bruntál", "Frýdek-Místek", "Karviná", "Nový Jičín", "Opava", "Ostrava-město"],
 }
 KRAJ_OKRESU = {o: k for k, okresy in KRAJE.items() for o in okresy}
+# Německy psaná kniha podle popisu (značky jazyka jako tools/ocr/kandidati.py a německé názvy matrik): na kurentu
+# doladěný model zatím nevedl (CTENI-KNIHY.md, Jaké písmo).
+NEMECKY = re.compile(r"německ|deutsch|kurent|taufbuch|trauungsbuch|sterbebuch|geburtsbuch|tauf-|trauungs-|sterbe-",
+                     re.I)
 
 
 def knihy_ke_cteni():
@@ -1010,8 +1014,11 @@ def knihy_ke_cteni():
             ocr = meta.get("ocr") or []
             dolad = any(str(o.get("soubor", "")).startswith("ocr-pp6") for o in (ocr if isinstance(ocr, list) else [ocr])
                         if isinstance(o, dict))
+            roky = [int(r) for r in re.findall(r"(?<!\d)(1[0-9]{3})(?!\d)", str(meta.get("roky") or ""))]
+            popis = f"{meta.get('nazev') or ''} {meta.get('obsah') or ''} {meta.get('poznamka') or ''}"
             out.append({"id": f"{archiv}/{d.name}", "nazev": str(meta.get("nazev") or d.name), "fara": jmeno or "",
                         "okres": okres, "kraj": KRAJ_OKRESU.get(okres, ""), "roky": str(meta.get("roky") or ""),
+                        "od": min(roky) if roky else None, "nemecky": bool(NEMECKY.search(popis)),
                         "obsah": str(meta.get("obsah") or "")[:400], "url": str(meta.get("url") or ""),
                         "precteno": dolad})
     return out

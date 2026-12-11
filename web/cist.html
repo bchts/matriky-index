@@ -57,6 +57,7 @@ ul.knihy li { padding: 10px 0; border-bottom: 1px solid var(--line); }
 .stitek { display: inline-block; font-size: 15px; padding: 1px 10px; border-radius: 12px; background: var(--accent-bg); color: var(--accent);
   margin-left: 6px; white-space: nowrap; }
 .stitek.ok { background: var(--ok-bg); color: var(--ok); }
+.stitek.varovani { background: var(--chyba-bg); color: var(--chyba); }
 .zadost { margin-top: 10px; padding: 12px; border: 2px dashed var(--accent); border-radius: 10px; }
 .radek { margin: 22px 0; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
 .radek .cislo { color: var(--muted); font-size: 16px; }
@@ -198,11 +199,22 @@ function stavKnihy(k) {
   if (k.stav === "ceka") return `<span class="stitek">čeká na správce</span>`;
   return "";
 }
+// Jak dobře knihu model přečte: ověřené je české a latinské písmo 17. a 18. století, na německém kurentu
+// doladěný model nevedl a písmo 19. století zatím nikdo nezkoušel (CTENI-KNIHY.md, Jaké písmo).
+const vhodna = k => !k.nemecky && k.od != null && k.od < 1800;
+function pismoKnihy(k) {
+  if (k.nemecky) return `<span class="stitek varovani">psaná německy: počítač ji zatím čte hůř</span>`;
+  if (k.od == null || k.od >= 1800) return `<span class="stitek">19. století: zatím nevyzkoušeno</span>`;
+  return `<span class="stitek ok">písmo, které počítač čte nejlépe</span>`;
+}
+const spravce = id => id.startsWith("portafontium/");
 function knihaHtml(k) {
   const akce = k.precteno ? `<a href="./#kniha/${esc(k.id)}/ocr">prohlédnout přečtený text</a>`
     : k.stav === "pripraveno" ? `<a class="tlacitko" href="#cist/${esc(k.id)}">Číst</a>`
     : k.stav ? "" : `<button data-chci="${esc(k.id)}">Chci číst tuto knihu</button>`;
   return `<li><b>${esc(nazevKnihy(k))}</b> ${stavKnihy(k)}<br>
+    <div class="small">${pismoKnihy(k)}${spravce(k.id) && !k.precteno && !k.stav
+      ? ` <span class="stitek">připraví správce, může trvat dny</span>` : ""}</div>
     <span class="small muted">${esc(k.nazev)}</span>
     ${k.obsah ? `<details class="small"><summary>co v knize je</summary>${esc(k.obsah)}</details>` : ""}
     <div class="small">${k.url ? `<a href="${esc(k.url)}" target="_blank" rel="noopener">Prohlédnout knihu v archivu ↗</a>` : ""}</div>
@@ -214,16 +226,29 @@ function vybrat() {
       <h2>1. Vybrat knihu</h2>
       <p>Napište obec nebo farnost, nebo knihu najděte podle kraje a okresu. Nabízíme matriky ze dvou archivů, které umíme
         stáhnout: Porta fontium (Plzeňsko) a Východočeské archivy.</p>
+      <details class="small" open><summary><b>Které knihy jdou nejlépe</b></summary><ul>
+        <li><span class="stitek ok">písmo, které počítač čte nejlépe</span> česká a latinská kurzíva 17. a 18. století:
+          po vašem přepisu počítač přečte zhruba 80–88 % znaků.</li>
+        <li><span class="stitek varovani">psaná německy</span> německý kurent počítač zatím čte hůř než jiné nástroje;
+          váš přepis se uloží, ale čtení celé knihy nejspíš nepomůže.</li>
+        <li><span class="stitek">19. století</span> pozdější písmo zatím nikdo nezkoušel; může to vyjít, nebo ne.</li>
+        <li>Knihy <b>Východočeských archivů</b> se připraví samy za několik hodin. U knih z <b>Porta fontium</b> přípravu
+          schvaluje správce (stahování z tohoto archivu jen s jeho souhlasem), takže to může trvat i dny.</li>
+      </ul></details>
       <input type="search" id="hledat" placeholder="Obec nebo farnost, např. Velká Jesenice" aria-label="Hledat obec nebo farnost">
+      <label class="zaskrt small" style="margin-top:8px"><input type="checkbox" id="jenVhodne"> ukázat jen knihy, které
+        počítač čte nejlépe</label>
     </div>
     <div class="panel" id="strom"></div>`;
   const strom = document.getElementById("strom");
   const kresli = dotaz => {
     const q = norm(dotaz).trim();
-    const vybrane = q ? KNIHY.filter(k => norm(`${k.fara} ${k.nazev} ${k.obsah}`).includes(q)) : KNIHY;
+    const jen = document.getElementById("jenVhodne").checked;
+    const vybrane = KNIHY.filter(k => (!jen || vhodna(k)) && (!q || norm(`${k.fara} ${k.nazev} ${k.obsah}`).includes(q)));
     if (q) {
       strom.innerHTML = vybrane.length ? `<p>Nalezeno knih: ${num(vybrane.length)}.</p><ul class="knihy">${vybrane.slice(0, 80).map(knihaHtml).join("")}</ul>`
-        : `<p>Takovou obec ani farnost v nabízených knihách nenacházíme. Zkuste jiný tvar jména, nebo sousední farnost.</p>`;
+        : `<p>Takovou obec ani farnost v nabízených knihách nenacházíme. Zkuste jiný tvar jména, nebo sousední farnost${
+          jen ? ", nebo zrušte zaškrtnutí „ukázat jen knihy, které počítač čte nejlépe“" : ""}.</p>`;
       return;
     }
     const kraje = {};
@@ -240,6 +265,7 @@ function vybrat() {
   };
   let t;
   document.getElementById("hledat").oninput = e => { clearTimeout(t); t = setTimeout(() => kresli(e.target.value), 200); };
+  document.getElementById("jenVhodne").onchange = () => kresli(document.getElementById("hledat").value);
   strom.onclick = e => {
     const b = e.target.closest("button[data-chci]");
     if (b) zadost(b.dataset.chci, b.closest("li").querySelector(".misto-zadosti"), b);
@@ -252,9 +278,16 @@ async function zadost(id, misto, tlacitko) {
   const k = kniha(id);
   misto.innerHTML = `<div class="zadost">
     <p><b>Žádost o knihu ${esc(nazevKnihy(k))}</b></p>
-    <p class="small">Kniha se připraví za několik hodin (stáhne se z archivu a počítač v ní najde řádky a písaře).
-      ${id.startsWith("portafontium/") ? "U knih z Porta fontium přípravu spouští správce, může to trvat déle." : ""}
-      Mezitím si ji můžete prohlédnout v archivu; čím víc knihu znáte, tím líp se vám pak bude číst.</p>
+    ${k && k.nemecky ? `<div class="zprava chyba small">Tato kniha je podle popisu psaná německy. Německý kurent počítač
+      zatím čte hůř než jiné nástroje: váš přepis se do indexu uloží, ale čtení celé knihy nejspíš nevyjde. Máte-li na
+      výběr, zvolte raději knihu psanou česky nebo latinsky z 17. nebo 18. století.</div>` : ""}
+    ${k && !k.nemecky && (k.od == null || k.od >= 1800) ? `<div class="zprava small" style="background:var(--accent-bg)">Kniha
+      je z 19. století; takové písmo jsme zatím nezkoušeli. Váš přepis se uloží v každém případě, ale jestli se podle něj
+      počítač naučí číst celou knihu, uvidíme až po učení.</div>` : ""}
+    <p class="small">${spravce(id) ? "Knihy z Porta fontium připravuje správce: stahování z tohoto archivu spouští jen on, "
+      + "takže to může trvat i několik dní." : "Kniha se připraví za několik hodin (stáhne se z archivu a počítač v ní "
+      + "najde řádky a písaře)."} Mezitím si ji můžete prohlédnout v archivu; čím víc knihu znáte, tím líp se vám pak
+      bude číst.</p>
     <label>Vaše jméno (nepovinné)<input type="text" class="jmeno" autocomplete="name"></label>
     <label style="display:block;margin-top:8px">E-mail, chcete-li zprávu, až bude kniha připravená (nepovinné)
       <input type="email" class="email" autocomplete="email"></label>
