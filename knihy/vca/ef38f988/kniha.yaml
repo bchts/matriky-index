@@ -6,3 +6,18 @@ farnost: "Skuhrov"
 roky: "1753–1784"
 url: "https://aron.vychodoceskearchivy.cz/apu/ef38f988-f2c2-4854-8315-6d0250448f55"
 poznamka: "zápisy přečtené očima při práci na rodokmenu (ppfeifer); jen vybrané zápisy, ne celá kniha"
+import:
+  prefix: "vca2415"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "01e3fac8-b1b4-4dc7-ba5e-50adb0677fe0"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-11"
+  export: "vca2415.pagexml.zip"
+  snimky: "1–287"
+  stranek: 287
+  radku: 73267
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
