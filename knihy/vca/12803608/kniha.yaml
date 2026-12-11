@@ -1,0 +1,22 @@
+archiv: "vca"
+kniha: "12803608"
+nazev: "Sbírka matrik Východočeského kraje, sign.: 2322 (poř.č. 1219), 1760-1829"
+url: "https://aron.vychodoceskearchivy.cz/apu/12803608-b31f-4aba-9fcb-8b68016017e1"
+obsah: "římskokatolický index NAROZENÝCH, ZEMŘELÝCH, ODDANÝCH, farnost Česká Bělá (Březina, Česká Bělá, Kojetín, Krátká Ves, Počátky, Ronovec, Vlachov)"
+farnost: "Česká Bělá"
+roky: "1760-1829"
+import:
+  prefix: "vca2322"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "f625cbad-f522-4eea-b496-cb0eec91c1f5"
+  model: "Kurrent"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-11"
+  export: "vca2322.pagexml.zip"
+  snimky: "1–113"
+  stranek: 113
+  radku: 15403
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
