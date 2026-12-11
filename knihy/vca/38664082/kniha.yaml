@@ -6,3 +6,18 @@ roky: "1812–1840"
 url: "https://aron.vychodoceskearchivy.cz/apu/38664082-e22d-4f16-8751-982173c390cf"
 obsah: "snímek = číslo snímku na portálu; zatím jen jednotlivé zápisy"
 poznamka: "zápisy přečtené při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"
+import:
+  prefix: "vca2394"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "f0ed71c5-9ab0-4735-99be-8a5b57baef21"
+  model: "Kurrent"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-11"
+  export: "vca2394.pagexml.zip"
+  snimky: "1–203"
+  stranek: 203
+  radku: 73065
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
