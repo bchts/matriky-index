@@ -1,0 +1,21 @@
+archiv: "vca"
+kniha: "2835a135"
+nazev: "Sbírka matrik Východočeského kraje, sign.: 587 (poř.č. 2348), 1758-1801"
+farnost: "Habry"
+url: "https://aron.vychodoceskearchivy.cz/apu/2835a135-cfad-4022-a569-4b68c7b1a0f5"
+obsah: "snímek = číslo snímku na portálu; strojový text celé knihy (PERO OCR)"
+import:
+  prefix: "habry587"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "a4e14df5-3311-4526-8956-859a79ad9889"
+  model: "Kurrent (German, Czech)"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-10"
+  export: "habry587.pagexml.zip"
+  snimky: "1–76"
+  stranek: 76
+  radku: 18316
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"

@@ -1,0 +1,21 @@
+archiv: "vca"
+kniha: "81a64ffa"
+nazev: "Sbírka matrik Východočeského kraje, sign.: 584 (poř.č. 2344), 1784-1802"
+farnost: "Habry"
+url: "https://aron.vychodoceskearchivy.cz/apu/81a64ffa-4b43-4ddc-a30f-16da86b5f2d2"
+obsah: "snímek = číslo snímku na portálu; strojový text celé knihy (PERO OCR)"
+import:
+  prefix: "habry584"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "0ebbc286-a38a-4ab2-9b23-f3da46a73dcb"
+  model: "Kurrent (German, Czech)"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-10"
+  export: "habry584.pagexml.zip"
+  snimky: "1–117"
+  stranek: 117
+  radku: 13517
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"

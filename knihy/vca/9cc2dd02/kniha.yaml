@@ -5,3 +5,18 @@ farnost: "Habry"
 url: "https://aron.vychodoceskearchivy.cz/apu/9cc2dd02-19e9-4637-9890-9c585b60851b"
 obsah: "snímek = číslo snímku na portálu; zatím jen jednotlivé zápisy"
 poznamka: "zápisy přečtené při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"
+import:
+  prefix: "habry580"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "3639109f-bf35-4cd2-a471-b51255357c60"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-10"
+  export: "habry580.pagexml.zip"
+  snimky: "1–56"
+  stranek: 56
+  radku: 8682
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"

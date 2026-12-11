@@ -4,3 +4,18 @@ nazev: "Sbírka matrik Východočeského kraje, sign.: 576 (poř.č. 2331), 1810
 url: "https://aron.vychodoceskearchivy.cz/apu/ab4035f0-6a16-43f7-bce3-19e4e368653d"
 obsah: "snímek = číslo snímku na portálu; zatím jen jednotlivé zápisy"
 poznamka: "zápisy přečtené při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"
+import:
+  prefix: "habry576"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "5e91c563-27d5-4c58-b3ae-92715286870c"
+  model: "Kurrent (German, Czech)"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-10"
+  export: "habry576.pagexml.zip"
+  snimky: "1–131"
+  stranek: 131
+  radku: 25895
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"

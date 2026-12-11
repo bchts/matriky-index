@@ -6,3 +6,18 @@ farnost: "Habry"
 roky: "1719–1758"
 url: "https://aron.vychodoceskearchivy.cz/apu/de8fd559-3801-4ae3-a6ac-7f5317c9a38b"
 poznamka: "zápisy přečtené očima při práci na rodokmenu (ppfeifer); jen vybrané zápisy, ne celá kniha"
+import:
+  prefix: "habry572"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "b49f8a06-623c-4505-9cd0-7af6c02812fe"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-10"
+  export: "habry572.pagexml.zip"
+  snimky: "1–436"
+  stranek: 436
+  radku: 72430
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
