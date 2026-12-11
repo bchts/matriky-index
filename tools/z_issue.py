@@ -24,7 +24,7 @@ HLAVICKA = ["snimek", "datum", "typ", "obec", "osoby", "ostatni", "jistota", "ce
 POLE_ZAPISY = "Knihy a zápisy"
 POLE_CETL = "Kdo a čím četl"
 MAX_ZAPISU = 10000
-ZWSP = "​"
+ZWSP = "\u200b"
 
 UUID = r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
 # (archiv, vzor odkazu, složka z id, kanonická url z id). Id je celé id knihy na portálu; složka nové knihy se
@@ -44,7 +44,7 @@ PORTALY = [
      lambda i: i[:8].lower(), "https://aron.vychodoceskearchivy.cz/apu/{}"),
     ("zaopava", re.compile(rf"digi\.archives\.cz/da/(?:permalink\?xid=|permalink/|vysledekDetail/)({UUID})", re.I),
      lambda i: i[:8].lower(), "https://digi.archives.cz/da/permalink?xid={}"),
-    ("ahmp", re.compile(r"katalog\.ahmp\.cz/pragapublica/permalink\?xid=([0-9a-f]{32})", re.I),
+    ("ahmp", re.compile(r"(?:digi|katalog)\.ahmp\.cz/pragapublica/permalink\?xid=([0-9a-f]{32})", re.I),
      lambda i: i[:8].lower(), "https://katalog.ahmp.cz/pragapublica/permalink?xid={}"),
 ]
 ARCHIV_KNIHA = re.compile(r"^([a-z]+)/([A-Za-z0-9][A-Za-z0-9._-]{0,79})(?=\s|$)")

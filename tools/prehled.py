@@ -21,8 +21,13 @@ ARCHIVY = {
     "mza": "Moravský zemský archiv – Acta Publica",
     "konskripce": "Národní archiv – pražské policejní přihlášky (konskripce)",
     "familysearch": "FamilySearch – digitalizované fondy českých archivů",
+    "zaopava": "Zemský archiv v Opavě",
+    "nacr": "Národní archiv",
+    "cuzk": "ČÚZK – indikační skici stabilního katastru",
+    "ndk": "Národní digitální knihovna",
+    "zob": "Židovská obec Brno – fotodokumentace židovských hřbitovů (cemeteries.zob.cz)",
 }
-TYPY = {"N": "narození", "O": "sňatky", "Z": "úmrtí", "P": "převody gruntů", "S": "soupisy", "J": "jiné"}
+TYPY = {"N": "narození", "O": "sňatky", "Z": "úmrtí", "P": "převody gruntů", "S": "soupisy", "K": "katastrální mapy", "J": "jiné"}
 
 
 def rows(path):
