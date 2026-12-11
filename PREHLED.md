@@ -2,9 +2,9 @@
 
 Stav k 11. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **2443 knih** (matrika 2315, sčítání lidu 59, pozemková kniha 29, policejní přihlášky 13, indikační skica stabilního katastru 8, soupis poddaných 5, berní rula 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, urbář 1, rejstřík 1, kronika 1, náhrobky 1)
+- **2445 knih** (matrika 2317, sčítání lidu 59, pozemková kniha 29, policejní přihlášky 13, indikační skica stabilního katastru 8, soupis poddaných 5, berní rula 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, urbář 1, rejstřík 1, kronika 1, náhrobky 1)
 - **16 369 stran** převedených strojově (PERO OCR), **3 203 023 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **149 641 zápisů přečtených očima**: narození 62283, sňatky 24619, úmrtí 56497, převody gruntů 155, soupisy 4147, katastrální mapy 40, jiné 1900
+- **149 645 zápisů přečtených očima**: narození 62284, sňatky 24622, úmrtí 56497, převody gruntů 155, soupisy 4147, katastrální mapy 40, jiné 1900
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -1082,7 +1082,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Kolín, židovská matrika Z 1847–1865 (NA HBMa inv. 835)](https://zayt.org/collections/jewish-registers-1784-1949/z-835) | matrika | 1847–1865 |  |  | 5 (J 2 Z 3) |
 | [Kolín, židovská matrika Z 1866–1915, 1917–1949, NA HBMa inv. 836](https://zayt.org/collections/jewish-registers-1784-1949/z-836) | matrika | 1866–1915 |  |  | 1 (Z 1) |
 
-## SOA Praha – eBadatelna (333)
+## SOA Praha – eBadatelna (335)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -1135,12 +1135,13 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Slabce 09 (Modřejovice: N 1784–1821, O 1784–1821, Z 1784–1821)](https://ebadatelna.soapraha.cz/d/11973/) | matrika | 1784–1821 |  |  | 5 (N 3 O 2) |
 | [Slabce 04 (Hracholusky, Hřebečníky, Hvozd, Kostelík, …: N 1760–1784, O 1760–1784, Z 1760–1784)](https://ebadatelna.soapraha.cz/d/11978/) | matrika | 1760–1784 |  |  | 3 (N 1 O 1 Z 1) |
 | [Slabce 03 (Hracholusky, Hřebečníky, Hvozd, Kostelík, …: N 1732–1760, O 1732–1760, Z 1732–1760)](https://ebadatelna.soapraha.cz/d/11979/) | matrika | 1732–1760 |  |  | 2 (N 1 O 1) |
-| [Slabce 02 (Hracholusky, Hřebečníky, Kostelík, Modřejovice, Slabce, Svinařov, Týřovice, Malý Újezd, …: N 1710–1731, O 1710–1731, Z 1710–1731)](https://ebadatelna.soapraha.cz/d/11980/) | matrika | 1710–1731 |  |  | 1 (N 1) |
+| [Slabce 02 (Hracholusky, Hřebečníky, Kostelík, Modřejovice, Slabce, Svinařov, Týřovice, Malý Újezd, …: N 1710–1731, O 1710–1731, Z 1710–1731)](https://ebadatelna.soapraha.cz/d/11980/) | matrika | 1710–1731 |  |  | 3 (N 1 O 2) |
 | [Slabce 01 (Hracholusky, Hřebečníky, Kostelík, Modřejovice, Slabce, Svinařov, Týřovice, Malý Újezd, …: N 1669–1710, O 1669–1710, Z 1669–1707)](https://ebadatelna.soapraha.cz/d/11981/) | matrika | 1669–1710 |  |  | 1 (N 1) |
 | [Sluštice 10 – N 1785–1832, Z 1785–1838, O 1785–1850](https://ebadatelna.soapraha.cz/d/12201/) | matrika | 1785–1850 |  |  | 1 (N 1) |
 | [Smečno 14 (Smečno: N 1784–1814)](https://ebadatelna.soapraha.cz/d/12244/) | matrika | 1784–1814 |  |  | 1 (N 1) |
 | [Smečno 24 (Smečno: O 1784–1849)](https://ebadatelna.soapraha.cz/d/12256/) | matrika | 1784–1849 |  |  | 1 (O 1) |
 | [Smečno 23 (Smečno: O 1757–1784)](https://ebadatelna.soapraha.cz/d/12257/) | matrika | 1757–1784 |  |  | 1 (O 1) |
+| [Smečno 22, oddaní 1722–1756](https://ebadatelna.soapraha.cz/d/12258/) | matrika |  |  |  | 1 (O 1) |
 | [Smečno 08 (12262)](https://ebadatelna.soapraha.cz/d/12262/) | matrika |  |  |  | 2 (N 2) |
 | [Solopysky 24 – Z 1816–1886 (po vsích)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/12278) | matrika | 1816–1886 |  |  | 1 (Z 1) |
 | [Solopysky 06 – N 1816–1834](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/12288) | matrika | 1816–1834 |  |  | 1 (N 1) |
@@ -1310,6 +1311,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Kácov 16, Z 1784–1816](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/6225) | matrika | 1784–1816 |  |  | 1 (Z 1) |
 | [Kladno 11, N 1854–1859](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/6377) | matrika |  |  |  | 1 (N 1) |
 | [Klučenice 05, N 1818–1840](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/6506) | matrika |  |  |  | 2 (N 2) |
+| [Kněževes 02, narození 1735–1809](https://ebadatelna.soapraha.cz/d/6567/) | matrika |  |  |  | 1 (N 1) |
 | [Kněževes 03 (eBadatelna 6568)](https://ebadatelna.soapraha.cz/d/6568/) | matrika | 1735–1810 | 42 | 9474 |  |
 | [Kounice 10, O 1800–1867](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7073) | matrika |  |  |  | 1 (O 1) |
 | [Kovanice 05 – N 1826–1847](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7145) | matrika | 1826–1847 |  |  | 10 (N 10) |
