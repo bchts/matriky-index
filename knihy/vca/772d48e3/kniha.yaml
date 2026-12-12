@@ -1,0 +1,22 @@
+archiv: "vca"
+kniha: "772d48e3"
+nazev: "Sbírka matrik Východočeského kraje, sign.: 2320 (poř.č. 1208), 1752-1835"
+url: "https://aron.vychodoceskearchivy.cz/apu/772d48e3-a656-4b5e-b042-2194d8f272a5"
+obsah: "římskokatolická matrika NAROZENÝCH, farnost Česká Bělá (s Kojetínem) do 1784, pak Česká Bělá + Vlachov"
+farnost: "Česká Bělá"
+roky: "1752-1835"
+import:
+  prefix: "vca2320"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "c384633f-5854-4ef0-b675-8f9797061430"
+  model: "Czech_Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-12"
+  export: "vca2320.pagexml.zip"
+  snimky: "1–269"
+  stranek: 269
+  radku: 75125
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
