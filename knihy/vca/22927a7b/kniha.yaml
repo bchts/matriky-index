@@ -13,7 +13,7 @@ ocr:
 - soubor: "ocr-pero.tsv"
   nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
   dokument: "3faee32d-46e0-4ef0-9d7d-70b8d429955b"
-  model: "Czech_Handwritten"
+  model: "Czech Handwritten"
   nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
   datum: "2026-12-12"
   export: "vca2369.pagexml.zip"
